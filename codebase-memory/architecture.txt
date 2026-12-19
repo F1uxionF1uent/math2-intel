@@ -1,0 +1,313 @@
+project: tmp-math2_graphify_src
+total_nodes: 8195
+total_edges: 8854
+node_labels: 13  (cols: label count)
+  Variable 7567
+  File 163
+  Module 163
+  Section 90
+  Function 87
+  Method 60
+  Folder 34
+  Class 19
+  Package 6
+  Process 2
+  Route 2
+  Branch 1
+  Project 1
+edge_types: 17  (cols: type count)
+  DEFINES 8106
+  CALLS 199
+  CONTAINS_FILE 163
+  USAGE 146
+  DEFINES_METHOD 55
+  WRITES 40
+  REFERENCES_FILE 39
+  CONTAINS_FOLDER 29
+  MENTIONS 26
+  TESTS 19
+  IMPORTS 8
+  SEMANTICALLY_RELATED 8
+  DEPENDS_ON 6
+  SPAWNS 4
+  TESTS_FILE 3
+  HTTP_CALLS 2
+  HAS_BRANCH 1
+languages: 4  (cols: language files)
+  YAML 121
+  Python 11
+  TOML 2
+  Bash 1
+packages: 6  (cols: name nodes fan_in fan_out)
+  attrs 1 0 0
+  jsonschema 1 0 0
+  jsonschema-specifications 1 0 0
+  pyyaml 1 0 0
+  referencing 1 0 0
+  rpds-py 1 0 0
+entry_points: 6  (cols: qn file)
+  tmp-math2_graphify_src.github.scripts.check_curricula.main .github/scripts/check_curricula.py
+  tmp-math2_graphify_src.github.scripts.check_nodes.main .github/scripts/check_nodes.py
+  tmp-math2_graphify_src.github.scripts.check_reviews.main .github/scripts/check_reviews.py
+  tmp-math2_graphify_src.github.scripts.gen_edges.main .github/scripts/gen_edges.py
+  tmp-math2_graphify_src.compute.AAY.AAYEQE.check.main compute/AAY/AAYEQE/check.py
+  tmp-math2_graphify_src.scripts.link_items.main scripts/link_items.py
+routes: 2  (cols: method path handler)
+  - /work/certificate -
+  GET https://storage.googleapis.com/gvisor/releases/release/{}/{}/gvisor.tar.bz2 -
+hotspots: 10  (cols: qn fan_in)
+  tmp-math2_graphify_src.github.scripts.check_nodes.check 15
+  builtins.list.append 15
+  builtins.len 14
+  builtins.print 6
+  tmp-math2_graphify_src.github.scripts.check_nodes.provisional_errors 3
+  tmp-math2_graphify_src.compute.AAY.AAYEQE.check.main 3
+  tmp-math2_graphify_src.scripts.link_items.key 2
+  tmp-math2_graphify_src.github.scripts.check_curricula.item_errors 2
+  tmp-math2_graphify_src.github.scripts.check_curricula.schema_errors 2
+  tmp-math2_graphify_src.github.scripts.check_nodes.main 2
+boundaries: 10  (cols: from to calls)
+  scripts list 13
+  scripts len 10
+  scripts str 7
+  AAY list 6
+  scripts print 4
+  test Math2 3
+  AAY int 2
+  AAY len 2
+  scripts int 2
+  link_items len 2
+layers: 12  (cols: name layer reason)
+  - api "has HTTP route definitions"
+  AAY entry "has entry points, only outbound calls"
+  Math2 leaf "only inbound calls, no outbound"
+  com/gvisor/releases/release/{}/{}/gvisor api "has HTTP route definitions"
+  int core "high fan-in (4 in, 0 out)"
+  len core "high fan-in (14 in, 0 out)"
+  link_items entry "has entry points, only outbound calls"
+  list core "high fan-in (19 in, 0 out)"
+  print core "high fan-in (4 in, 0 out)"
+  scripts entry "has entry points, only outbound calls"
+  str core "high fan-in (7 in, 0 out)"
+  test entry "only outbound calls"
+clusters: 12  (cols: id label members cohesion top_nodes packages edge_types)
+  11 github 23 0.6129 append;len;print;subgroups;review_errors len;print;list;compute;github CALLS
+  44 github 18 0.7045 check;write;register;test_good_nodes;test_tag_not_in_register github CALLS
+  10 github 14 0.6774 str;run_check;main;write;schema_errors github;str CALLS
+  49 github 11 0.7692 errors_for;test_each_kind_is_valid;test_each_kind_needs_its_fields;test_statement_needs_role;test_field_of_another_kind github CALLS
+  16 scripts 8 0.5714 key;read_nodes;main;pick;link_file dict;scripts CALLS
+  55 github 7 0.8 run_check;write;test_good;test_errors;test_path github CALLS
+  5 lean 6 1 propagate;run;rup;check;find lean CALLS
+  12 github 6 0.75 int;compose;read_sty;arg_count;test_same_macros int;range;compute;github CALLS
+  19 lean 5 1 evalBox;checkFrom;Box.add;Box.mul;check lean CALLS
+  1 lean 4 1 value;value_neg;value_zero;propagate_sound lean CALLS
+  30 lean 3 1 sound;prime_1000003;checkFrom_sound lean CALLS
+  52 lean 3 1 checkFrom;Step.valid;check lean CALLS
+file_tree_refs: 7  (cols: id prefix)
+  0 topics/skeletons/
+  1 manifests/ingest/
+  2 .github/workflows/
+  3 .github/scripts/
+  4 .github/actions/
+  5 .github/ISSUE_TEMPLATE/
+  6 lean/Math2/Cert/
+file_tree_ref_rule: @N+suffix=prefix+suffix
+file_tree: 197  (cols: path type children)
+  .github dir 7
+  .github/ISSUE_TEMPLATE dir 4
+  @5+config.yml file 0
+  @5+fidelity.yml file 0
+  @5+new-node.yml file 0
+  @5+node-error.yml file 0
+  .github/PULL_REQUEST_TEMPLATE.md file 0
+  .github/actions dir 3
+  @4+arxiv-records dir 1
+  @4+arxiv-records/action.yml file 0
+  @4+lean dir 1
+  @4+lean/action.yml file 0
+  @4+m2 dir 1
+  @4+m2/action.yml file 0
+  .github/dependabot.yml file 0
+  .github/scripts dir 10
+  @3+check_curricula.py file 0
+  @3+check_nodes.py file 0
+  @3+check_reviews.py file 0
+  @3+gen_edges.py file 0
+  @3+requirements.txt file 0
+  @3+test_check_curricula.py file 0
+  @3+test_check_nodes.py file 0
+  @3+test_check_reviews.py file 0
+  @3+test_macros.py file 0
+  @3+test_schema.py file 0
+  .github/workflows dir 10
+  @2+audit.yml file 0
+  @2+bump.yml file 0
+  @2+check.yml file 0
+  @2+codeql.yml file 0
+  @2+compute.yml file 0
+  @2+import.yml file 0
+  @2+mint.yml file 0
+  @2+pages.yml file 0
+  @2+release.yml file 0
+  @2+scorecard.yml file 0
+  .github/zizmor.yml file 0
+  ATTRIBUTION.md file 0
+  CONTRIBUTING.md file 0
+  CURATION.md file 0
+  README.md file 0
+  REUSE.toml file 0
+  compute dir 1
+  compute/AAY dir 1
+  compute/AAY/AAYEQE dir 1
+  compute/AAY/AAYEQE/check.py file 0
+  corpus dir 1
+  corpus/plan.yaml file 0
+  lean dir 5
+  lean/Math2 dir 2
+  lean/Math2.lean file 0
+  lean/Math2/Cert dir 3
+  @6+Interval.lean file 0
+  @6+LRAT.lean file 0
+  @6+Pratt.lean file 0
+  lean/Math2/Meta dir 2
+  lean/Math2/Meta/Attr.lean file 0
+  lean/Math2/Meta/Match.lean file 0
+  lean/lake-manifest.json file 0
+  lean/lakefile.toml file 0
+  lean/test dir 2
+  lean/test/Math2Test dir 1
+  lean/test/Math2Test.lean file 0
+  lean/test/Math2Test/Cert.lean file 0
+  macros dir 1
+  macros/m2.katex.json file 0
+  manifests dir 6
+  manifests/images.yaml file 0
+  manifests/ingest dir 28
+  @1+active_calculus.yaml file 0
+  @1+ams-series.yaml file 0
+  @1+applied_combinatorics.yaml file 0
+  @1+arxiv.yaml file 0
+  @1+austin_ula.yaml file 0
+  @1+bmo.yaml file 0
+  @1+ernst_ibl.yaml file 0
+  @1+hott_book.yaml file 0
+  @1+imo.yaml file 0
+  @1+komal.yaml file 0
+  @1+kvant.yaml file 0
+  @1+lebl_diffyqs.yaml file 0
+  @1+lebl_ra.yaml file 0
+  @1+lebl_scv.yaml file 0
+  @1+levin_dmoi.yaml file 0
+  @1+mathlib_100.yaml file 0
+  @1+mathlib_1000.yaml file 0
+  @1+mathlib_overview.yaml file 0
+  @1+mathlib_undergrad.yaml file 0
+  @1+napkin.yaml file 0
+  @1+nptel.yaml file 0
+  @1+ocw.yaml file 0
+  @1+open_logic.yaml file 0
+  @1+oyc.yaml file 0
+  @1+putnam.yaml file 0
+  @1+springer-series.yaml file 0
+  @1+thousand_plus.yaml file 0
+  @1+wikidata.yaml file 0
+  manifests/records-arxiv.yaml file 0
+  manifests/records.yaml file 0
+  manifests/releases dir 1
+  manifests/releases/next.yaml file 0
+  manifests/sources.yaml file 0
+  notation dir 2
+  notation/conventions.yaml file 0
+  notation/global.yaml file 0
+  projects dir 1
+  projects/README.md file 0
+  queues dir 1
+  queues/adopt dir 1
+  queues/adopt/wikipedia-hold.md file 0
+  reviews dir 3
+  reviews/PRACTICE.md file 0
+  reviews/README.md file 0
+  reviews/samples dir 1
+  reviews/samples/2026-11-arxiv-research.md file 0
+  schema dir 9
+  schema/cards.v1.yaml file 0
+  schema/computation.v1.json file 0
+  schema/curriculum.v1.json file 0
+  schema/edges.md file 0
+  schema/node.v1.json file 0
+  schema/outcomes.v1.yaml file 0
+  schema/review.v1.json file 0
+  schema/skeleton.v1.json file 0
+  schema/volume.v1.json file 0
+  scripts dir 2
+  scripts/deploy-cloudflare.sh file 0
+  scripts/link_items.py file 0
+  topics dir 4
+  topics/areas.yaml file 0
+  topics/curricula dir 1
+  topics/curricula/seed.yaml file 0
+  topics/msc2020.yaml file 0
+  topics/skeletons dir 60
+  @0+03.yaml file 0
+  @0+05.yaml file 0
+  @0+06.yaml file 0
+  @0+08.yaml file 0
+  @0+11.yaml file 0
+  @0+12.yaml file 0
+  @0+13.yaml file 0
+  @0+14.yaml file 0
+  @0+15.yaml file 0
+  @0+16.yaml file 0
+  @0+17.yaml file 0
+  @0+18.yaml file 0
+  @0+19.yaml file 0
+  @0+20.yaml file 0
+  @0+22.yaml file 0
+  @0+26.yaml file 0
+  @0+28.yaml file 0
+  @0+30.yaml file 0
+  @0+31.yaml file 0
+  @0+32.yaml file 0
+  @0+33.yaml file 0
+  @0+34.yaml file 0
+  @0+35.yaml file 0
+  @0+37.yaml file 0
+  @0+39.yaml file 0
+  @0+40.yaml file 0
+  @0+41.yaml file 0
+  @0+42.yaml file 0
+  @0+43.yaml file 0
+  @0+44.yaml file 0
+  @0+45.yaml file 0
+  @0+46.yaml file 0
+  @0+47.yaml file 0
+  @0+49.yaml file 0
+  @0+51.yaml file 0
+  @0+52.yaml file 0
+  @0+53.yaml file 0
+  @0+54.yaml file 0
+  @0+55.yaml file 0
+  @0+57.yaml file 0
+  @0+58.yaml file 0
+  @0+60.yaml file 0
+  @0+62.yaml file 0
+  @0+65.yaml file 0
+  @0+68.yaml file 0
+  @0+70.yaml file 0
+  @0+74.yaml file 0
+  @0+76.yaml file 0
+  @0+78.yaml file 0
+  @0+80.yaml file 0
+  @0+81.yaml file 0
+  @0+82.yaml file 0
+  @0+83.yaml file 0
+  @0+85.yaml file 0
+  @0+86.yaml file 0
+  @0+90.yaml file 0
+  @0+91.yaml file 0
+  @0+92.yaml file 0
+  @0+93.yaml file 0
+  @0+94.yaml file 0
+  volumes dir 1
+  volumes/groups-sampler.yaml file 0
+

@@ -1,0 +1,12 @@
+function: read_register
+direction: inbound
+self_recursive: false
+recursive: false
+self_call_policy: omitted
+callers_total: 3
+callers_total_relation: eq
+callers: 3  (cols: qn hop)
+  tmp-math2_graphify_src.github.scripts.check_nodes.register_errors 1
+  tmp-math2_graphify_src.github.scripts.check_reviews.main 1
+  tmp-math2_graphify_src.github.scripts.check_nodes.check 2
+

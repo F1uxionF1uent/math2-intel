@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "tamnd/math2 — Architecture (commit 35d5da104)",
+    "output": "math2_archify.html",
+    "locale": "en",
+    "quality_profile": "standard",
+    "visual_preset": "editorial",
+    "animation": "trace",
+    "viewBox": [1260, 740],
+    "views": [
+      {
+        "id": "contribution-flow",
+        "label": "Contribution flow",
+        "focus": ["contributor", "ci_check", "check_nodes", "schemas", "ci_mint", "sharded_store", "pages_deploy"],
+        "note": "Primary flow from a pull request with provisional IDs through validation, maintainer minting, and wiki publishing."
+      },
+      {
+        "id": "formal-and-toolchain",
+        "label": "Toolchain & formal",
+        "focus": ["m2_toolchain", "ci_check", "ci_mint", "lean_pkg", "mathlib_ext", "compute_cert", "sharded_store"],
+        "note": "How the external m2 v0.6.33 binary and Lean 4 / Mathlib attach formal proofs (E5) and compute certificates (E4)."
+      },
+      {
+        "id": "taxonomy-and-ingest",
+        "label": "Taxonomy & ingest",
+        "focus": ["ext_sources", "manifests", "taxonomy", "check_nodes", "sharded_store", "pages_deploy"],
+        "note": "External sources flow through manifests and MSC2020 skeletons into the sharded inventory and published wiki."
+      }
+    ],
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": { "label": "Published wiki" },
+        "backend": { "label": "Validation & formal modules" },
+        "database": { "label": "Sharded data plane" },
+        "messagebus": { "label": "GitHub Actions CI/CD" },
+        "external": { "label": "External repos & contributors" }
+      }
+    }
+  },
+  "components": [
+    { "id": "contributor", "type": "external", "label": "Contributor PR", "sublabel": "Provisional ~id", "pos": [20, 210], "size": [140, 62], "tag": "ENTRY" },
+    { "id": "ci_check", "type": "messagebus", "label": "check.yml", "sublabel": "PR & main gate", "pos": [220, 210], "size": [140, 62], "tag": "CI GATE" },
+    { "id": "ci_mint", "type": "messagebus", "label": "mint.yml", "sublabel": "Assign base32 tags", "pos": [440, 210], "size": [150, 62], "tag": "MINT" },
+    { "id": "sharded_store", "type": "database", "label": "Sharded Data", "sublabel": "nodes/ (29,391) · records/", "pos": [680, 210], "size": [175, 62], "tag": "DATA PLANE" },
+    { "id": "pages_deploy", "type": "frontend", "label": "Wiki Publishing", "sublabel": "Cloudflare & GH Pages", "pos": [960, 210], "size": [170, 62], "tag": "SITE" },
+    { "id": "check_nodes", "type": "backend", "label": "Python Validators", "sublabel": "check_nodes.py hub", "pos": [220, 390], "size": [155, 62], "tag": "PYTHON" },
+    { "id": "schemas", "type": "backend", "label": "JSON/YAML Schemas", "sublabel": "node.v1.json · edges.md", "pos": [440, 390], "size": [165, 62], "tag": "CONTRACTS" },
+    { "id": "taxonomy", "type": "database", "label": "Taxonomy", "sublabel": "seed.yaml · 60 skeletons", "pos": [680, 390], "size": [175, 62], "tag": "CURRICULUM" },
+    { "id": "manifests", "type": "backend", "label": "Manifests", "sublabel": "sources.yaml · next.yaml", "pos": [680, 560], "size": [175, 62], "tag": "CONFIG" },
+    { "id": "m2_toolchain", "type": "external", "label": "math2-agent (m2)", "sublabel": "Go v0.6.33 pinned", "pos": [220, 60], "size": [155, 62], "tag": "TOOLCHAIN" },
+    { "id": "lean_pkg", "type": "backend", "label": "lean/ & compute/", "sublabel": "Lean 4 · E4/E5 certs", "pos": [960, 390], "size": [170, 62], "tag": "FORMAL" },
+    { "id": "mathlib_ext", "type": "external", "label": "Mathlib v4.35.0", "sublabel": "Formal declarations", "pos": [960, 560], "size": [170, 62], "tag": "UPSTREAM" },
+    { "id": "ext_sources", "type": "external", "label": "External Sources", "sublabel": "Wikidata · arXiv · WP", "pos": [440, 560], "size": [165, 62], "tag": "INGEST" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "GitHub Actions CI/CD", "wraps": ["ci_check", "ci_mint"], "pad": 26 },
+    { "kind": "region", "label": "Validation & Schema Layer", "wraps": ["check_nodes", "schemas"], "pad": 26 },
+    { "kind": "security-group", "label": "Repository Content & Formal Plane", "wraps": ["sharded_store", "taxonomy", "manifests", "lean_pkg"], "pad": 26 }
+  ],
+  "connections": [
+    { "id": "pr-to-check", "from": "contributor", "to": "ci_check", "label": "open PR", "variant": "emphasis", "fromSide": "right", "toSide": "left", "labelDy": -10 },
+    { "id": "check-to-mint", "from": "ci_check", "to": "ci_mint", "label": "approved", "variant": "emphasis", "fromSide": "right", "toSide": "left", "labelDy": -10 },
+    { "id": "mint-to-store", "from": "ci_mint", "to": "sharded_store", "label": "commit tags", "variant": "emphasis", "fromSide": "right", "toSide": "left", "labelDy": -10 },
+    { "id": "store-to-pages", "from": "sharded_store", "to": "pages_deploy", "label": "build wiki", "variant": "emphasis", "fromSide": "right", "toSide": "left", "labelDy": -10 },
+    { "id": "m2-to-check", "from": "m2_toolchain", "to": "ci_check", "label": "m2 audit", "fromSide": "bottom", "toSide": "top", "labelDx": -28 },
+    { "id": "m2-to-mint", "from": "m2_toolchain", "to": "ci_mint", "label": "m2 mint", "fromSide": "right", "toSide": "top", "labelDy": -12 },
+    { "id": "check-to-py", "from": "ci_check", "to": "check_nodes", "label": "run checks", "fromSide": "bottom", "toSide": "top", "labelDx": -34 },
+    { "id": "py-to-schemas", "from": "check_nodes", "to": "schemas", "label": "validates", "fromSide": "right", "toSide": "left", "labelDy": -10 },
+    { "id": "schemas-to-taxonomy", "from": "schemas", "to": "taxonomy", "label": "constrains", "fromSide": "right", "toSide": "left", "labelDy": -10 },
+    { "id": "taxonomy-to-store", "from": "taxonomy", "to": "sharded_store", "label": "links nodes", "variant": "dashed", "fromSide": "top", "toSide": "bottom", "labelDx": 34 },
+    { "id": "sources-to-manifests", "from": "ext_sources", "to": "manifests", "label": "snapshots", "fromSide": "right", "toSide": "left", "labelDy": -10 },
+    { "id": "manifests-to-taxonomy", "from": "manifests", "to": "taxonomy", "label": "ingest cfg", "fromSide": "top", "toSide": "bottom", "labelDx": 34 },
+    { "id": "mathlib-to-lean", "from": "mathlib_ext", "to": "lean_pkg", "label": "lake build", "fromSide": "top", "toSide": "bottom", "labelDx": 34 },
+    { "id": "lean-to-store", "from": "lean_pkg", "to": "sharded_store", "label": "@[m2 \"TAG\"]", "variant": "dashed", "fromSide": "top", "toSide": "right", "labelDx": 28, "labelDy": -14 }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Primary Contribution Flow", "items": ["PRs add provisional ~id nodes in nodes/~/", "check.yml runs Python validators & m2 audit -changed", "Maintainer triggers mint.yml to assign permanent base32 tags", "Merging to main publishes math2.tamnd.com & GH Pages"] },
+    { "dot": "violet", "title": "Validation & Schema Core", "items": ["schema/node.v1.json is the single source of truth", "check_nodes.py is shared by check_curricula.py & check_reviews.py", "41 Python unit tests pass with zero Go dependency"] },
+    { "dot": "amber", "title": "Data Plane & External Links", "items": ["29,391 nodes, 144,535 records, 41,143 registers, 7,558 prov files", "m2 v0.6.33 pinned in manifests/releases/next.yaml", "Lean 4 / Mathlib v4.35.0 backs E5 proofs; compute/ backs E4"] }
+  ]
+}

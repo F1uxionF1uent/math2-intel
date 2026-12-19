@@ -1,0 +1,31 @@
+project: tmp-math2_graphify_src
+signal: best_effort
+indexed_at: 2026-12-19T17:19:34Z
+metadata:
+  generation: 2026-12-19T17:19:34Z
+  index_mode: full
+  recorded_at: 2026-12-19T17:19:34Z
+  recording_status: complete
+  ignored_files_stored: 0
+  ignored_files_total: 0
+  hash_records_complete: true
+  unresolved_calls_complete: true
+  coverage_version: 24
+  generation_matches: true
+  store_generation: uab71becc1f40b54eg2
+paths: 5  (cols: requested_path path status freshness content_verified recommended_action coverage)
+  .github/scripts/check_nodes.py .github/scripts/check_nodes.py unresolved_calls metadata_match true read_source_and_verify_calls "[{\"path\":\".github/scripts/check_nodes.py\",\"kind\":\"unresolved_calls\",\"match\":\"exact\",\"detail\":\"[{\\\"caller\\\":\\\"tmp-math2_graphify_src.github.scripts.check_nodes.register_errors\\\",\\\"leaf\\\":\\\"__truediv__\\\",\\\"start_byte\\\":5270,\\\"end_byte\\\":5300,\\\"source_origin\\\":0,\\\"reason\\\":\\\"operator_method_not_in_registry\\\"}]\"}]"
+  .github/scripts/check_curricula.py .github/scripts/check_curricula.py unresolved_calls metadata_match true read_source_and_verify_calls "[{\"path\":\".github/scripts/check_curricula.py\",\"kind\":\"unresolved_calls\",\"match\":\"exact\",\"detail\":\"[{\\\"caller\\\":\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\",\\\"leaf\\\":\\\"__truediv__\\\",\\\"start_byte\\\":5161,\\\"end_byte\\\":5190,\\\"source_origin\\\":0,\\\"reason\\\":\\\"operator_method_not_in_registry\\\"},{\\\"caller\\\":\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\",\\\"leaf\\\":\\\"__truediv__\\\",\\\"start_byte\\\":5161,\\\"end_byte\\\":5176,\\\"source_origin\\\":0,\\\"reason\\\":\\\"operator_method_not_in_registry\\\"},{\\\"caller\\\":\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\",\\\"leaf\\\":\\\"__truediv__\\\",\\\"start_byte\\\":5550,\\\"end_byte\\\":5579,\\\"source_origin\\\":0,\\\"reason\\\":\\\"operator_method_not_in_registry\\\"},{\\\"caller\\\":\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\",\\\"leaf\\\":\\\"__truediv__\\\",\\\"start_byte\\\":5550,\\\"end_byte\\\":5565,\\\"source_origin\\\":0,\\\"reason\\\":\\\"operator_method_not_in_registry\\\"},{\\\"caller\\\":\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\",\\\"leaf\\\":\\\"__truediv__\\\",\\\"start_byte\\\":5727,\\\"end_byte\\\":5759,\\\"source_origin\\\":0,\\\"reason\\\":\\\"operator_method_not_in_registry\\\"},{\\\"caller\\\":\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\",\\\"leaf\\\":\\\"__truediv__\\\",\\\"start_byte\\\":5727,\\\"end_byte\\\":5742,\\\"source_origin\\\":0,\\\"reason\\\":\\\"operator_method_not_in_registry\\\"}]\"}]"
+  .github/scripts/check_reviews.py .github/scripts/check_reviews.py unresolved_calls metadata_match true read_source_and_verify_calls "[{\"path\":\".github/scripts/check_reviews.py\",\"kind\":\"unresolved_calls\",\"match\":\"exact\",\"detail\":\"[{\\\"caller\\\":\\\"tmp-math2_graphify_src.github.scripts.check_reviews.main\\\",\\\"leaf\\\":\\\"__truediv__\\\",\\\"start_byte\\\":2423,\\\"end_byte\\\":2459,\\\"source_origin\\\":0,\\\"reason\\\":\\\"operator_method_not_in_registry\\\"},{\\\"caller\\\":\\\"tmp-math2_graphify_src.github.scripts.check_reviews.main\\\",\\\"leaf\\\":\\\"__truediv__\\\",\\\"start_byte\\\":2423,\\\"end_byte\\\":2441,\\\"source_origin\\\":0,\\\"reason\\\":\\\"operator_method_not_in_registry\\\"},{\\\"caller\\\":\\\"tmp-math2_graphify_src.github.scripts.check_reviews.main\\\",\\\"leaf\\\":\\\"__truediv__\\\",\\\"start_byte\\\":2522,\\\"end_byte\\\":2538,\\\"source_origin\\\":0,\\\"reason\\\":\\\"operator_method_not_in_registry\\\"}]\"}]"
+  lean/Math2/Meta/Attr.lean lean/Math2/Meta/Attr.lean partial metadata_match true read_ranges_and_verify_scope "[{\"path\":\"lean/Math2/Meta/Attr.lean\",\"kind\":\"parse_partial\",\"match\":\"exact\",\"ranges\":[{\"start\":1,\"end\":3},{\"start\":17,\"end\":17},{\"start\":40,\"end\":40},{\"start\":54,\"end\":54},{\"start\":57,\"end\":57},{\"start\":68,\"end\":68},{\"start\":70,\"end\":86},{\"start\":87,\"end\":87}]}]"
+  schema/node.v1.json schema/node.v1.json no_recorded_issue metadata_match true use_graph_with_best_effort_caveat []
+path_total: 5
+path_returned: 5
+path_has_more: false
+scopes: 0
+scope_total: 0
+scope_returned: 0
+scope_truncated: false
+has_more: false
+caveat: "Best-effort signal only. No recorded issue does not prove graph or source completeness; read flagged source and qualify claims when metadata is changed or unavailable."
+

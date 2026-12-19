@@ -1,0 +1,67 @@
+{
+  "tool": "codebase-memory-mcp",
+  "version": "0.13.0",
+  "repo": "tamnd/math2",
+  "commit": "35d5da104",
+  "scope": "Non-sharded layer (171 staged files; 166 indexed; excludes records/, registers/, nodes/, prov/)",
+  "index_time_ms": 2013,
+  "nodes": 8195,
+  "edges": 8854,
+  "languages": {
+    "YAML": 121,
+    "Python": 11,
+    "TOML": 2,
+    "Bash": 1
+  },
+  "parse_partial_count": 7,
+  "parse_partial_pct": 4.2,
+  "unresolved_calls_count": 7,
+  "entry_points": [
+    ".github/scripts/check_nodes.py:main",
+    ".github/scripts/check_curricula.py:main",
+    ".github/scripts/check_reviews.py:main",
+    ".github/scripts/gen_edges.py:main",
+    "compute/AAY/AAYEQE/check.py:main",
+    "scripts/link_items.py:main"
+  ],
+  "top_hotspots": [
+    {
+      "symbol": "check_nodes.check",
+      "fan_in": 15
+    },
+    {
+      "symbol": "check_nodes.provisional_errors",
+      "fan_in": 3
+    },
+    {
+      "symbol": "compute.AAY.AAYEQE.check.main",
+      "fan_in": 3
+    },
+    {
+      "symbol": "link_items.key",
+      "fan_in": 2
+    },
+    {
+      "symbol": "check_curricula.item_errors",
+      "fan_in": 2
+    },
+    {
+      "symbol": "check_curricula.schema_errors",
+      "fan_in": 2
+    }
+  ],
+  "trace_read_register_inbound": [
+    {
+      "caller": "check_nodes.register_errors",
+      "hop": 1
+    },
+    {
+      "caller": "check_reviews.main",
+      "hop": 1
+    },
+    {
+      "caller": "check_nodes.check",
+      "hop": 2
+    }
+  ]
+}

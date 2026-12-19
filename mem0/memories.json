@@ -1,0 +1,214 @@
+{
+  "user_id": "F1uxionF1uent",
+  "repo": "tamnd/math2",
+  "results": [
+    {
+      "id": "a0ede800-54fb-434f-8417-6a6ca51880fd",
+      "memory": "tamnd/math2 is a versioned knowledge graph of mathematics (HEAD 35d5da104) with 29,391 nodes in nodes/, 144,535 files in records/, 41,143 in registers/, and 7,558 in prov/.",
+      "hash": "a5acb17d18452e8e8b0062e344fb2105",
+      "user_id": "F1uxionF1uent",
+      "agent_id": "math2-explorer",
+      "categories": [
+        "architecture",
+        "repo"
+      ],
+      "metadata": {
+        "layer": "data-plane",
+        "source": "git/fs"
+      },
+      "created_at": "2026-12-19T17:16:54.213881+00:00",
+      "updated_at": "2026-12-19T17:16:54.213881+00:00"
+    },
+    {
+      "id": "86e53b14-836e-44ab-963f-5270f172f1e3",
+      "memory": "The Go toolchain m2 v0.6.33 (pinned in manifests/releases/next.yaml) builds and checks math2; Go 1.27.5 and m2 v0.6.33 are installed in this workspace and `m2 check` passes all 29,391 files with 0 findings.",
+      "hash": "233407bfce7726d1f0dda73138f7b561",
+      "user_id": "F1uxionF1uent",
+      "agent_id": "math2-explorer",
+      "categories": [
+        "tooling",
+        "m2"
+      ],
+      "metadata": {
+        "layer": "toolchain",
+        "source": "manifests/releases/next.yaml"
+      },
+      "created_at": "2026-12-19T17:16:54.220510+00:00",
+      "updated_at": "2026-12-19T17:16:54.220510+00:00"
+    },
+    {
+      "id": "90187164-73c7-48f3-ae45-1e9b91388c2e",
+      "memory": "README.md still states the repo is at milestone M1 with 'its first two nodes', which is outdated relative to the 29,391 live node files in nodes/.",
+      "hash": "aa189864bce533b4724e110211217bba",
+      "user_id": "F1uxionF1uent",
+      "agent_id": "math2-explorer",
+      "categories": [
+        "docs",
+        "bug"
+      ],
+      "metadata": {
+        "layer": "docs",
+        "source": "README.md"
+      },
+      "created_at": "2026-12-19T17:16:54.227064+00:00",
+      "updated_at": "2026-12-19T17:16:54.227064+00:00"
+    },
+    {
+      "id": "21a55479-3a1a-4e02-97d3-91675d1aa1fb",
+      "memory": "CONTRIBUTING.md requires new nodes to use provisional ids (~<8 hex>) in nodes/~/; the `tags` CI check intentionally fails until a maintainer runs the `mint` workflow to assign permanent Crockford base32 tags in registers/tags.reg.",
+      "hash": "c0bd80e3e41e58b327ed7d6748d0f0d5",
+      "user_id": "F1uxionF1uent",
+      "agent_id": "math2-explorer",
+      "categories": [
+        "workflow",
+        "contributing"
+      ],
+      "metadata": {
+        "layer": "ci",
+        "source": "CONTRIBUTING.md"
+      },
+      "created_at": "2026-12-19T17:16:54.234036+00:00",
+      "updated_at": "2026-12-19T17:16:54.234036+00:00"
+    },
+    {
+      "id": "1351c8d6-1569-45d6-9b49-fa73d92b4794",
+      "memory": "The repo uses three license zones defined in REUSE.toml: nodes/topics/reviews (CC BY-SA 4.0), lean/compute/.github (Apache-2.0), and manifests/registers/prov/schema (CC0 1.0).",
+      "hash": "3c41120a8a2498f36111f28b99546cec",
+      "user_id": "F1uxionF1uent",
+      "agent_id": "math2-explorer",
+      "categories": [
+        "licensing",
+        "governance"
+      ],
+      "metadata": {
+        "layer": "governance",
+        "source": "REUSE.toml"
+      },
+      "created_at": "2026-12-19T17:16:54.239737+00:00",
+      "updated_at": "2026-12-19T17:16:54.239737+00:00"
+    },
+    {
+      "id": "32f4ec77-9b15-4436-a58a-a6b2afc44b9d",
+      "memory": ".github/scripts/check_nodes.py is the core Python validator hub; both check_curricula.py and check_reviews.py share its YAML Loader and check_reviews.py calls read_register(). All 41 Python unit tests pass in 0.292s.",
+      "hash": "02b6bd659760f7e81995035c75c2cf21",
+      "user_id": "F1uxionF1uent",
+      "agent_id": "math2-explorer",
+      "categories": [
+        "python",
+        "validation",
+        "hub"
+      ],
+      "metadata": {
+        "layer": "scripts",
+        "source": "graphify"
+      },
+      "created_at": "2026-12-19T17:16:54.245647+00:00",
+      "updated_at": "2026-12-19T17:16:54.245647+00:00"
+    },
+    {
+      "id": "c657497f-0d40-4780-994b-dfada655ff7f",
+      "memory": "schema/node.v1.json (42 KB) is the single source of truth for the 11 node kinds and the x-m2-edges list, from which .github/scripts/gen_edges.py generates schema/edges.md.",
+      "hash": "257d0cc0ebba79a3245eb77306a70232",
+      "user_id": "F1uxionF1uent",
+      "agent_id": "math2-explorer",
+      "categories": [
+        "schema",
+        "edges"
+      ],
+      "metadata": {
+        "layer": "schemas",
+        "source": "schema/node.v1.json"
+      },
+      "created_at": "2026-12-19T17:16:54.252198+00:00",
+      "updated_at": "2026-12-19T17:16:54.252198+00:00"
+    },
+    {
+      "id": "6ce8a851-64fb-4a16-9446-cd9bba907a22",
+      "memory": "topics/curricula/seed.yaml has 14 undergraduate courses and 2,416 items: 1,771 have Mathlib declarations (decl) and only 13 items are missing a `node` field (11 of those already have decl + Wikipedia links).",
+      "hash": "ed0423b176c75431031c7426f76793ca",
+      "user_id": "F1uxionF1uent",
+      "agent_id": "math2-explorer",
+      "categories": [
+        "curriculum",
+        "seed",
+        "tasks"
+      ],
+      "metadata": {
+        "layer": "taxonomy",
+        "source": "topics/curricula/seed.yaml"
+      },
+      "created_at": "2026-12-19T17:16:54.258121+00:00",
+      "updated_at": "2026-12-19T17:16:54.258121+00:00"
+    },
+    {
+      "id": "5a02f76f-7576-4152-9e3f-d9532fd4a276",
+      "memory": "topics/skeletons/ has 60 draft MSC2020 skeletons totaling 12,761 items (61 missing node, 2,324 with Mathlib decl). None of the 60 skeletons have been reviewed by a domain human yet.",
+      "hash": "fc151b234c2ac0e74b54864a65af1529",
+      "user_id": "F1uxionF1uent",
+      "agent_id": "math2-explorer",
+      "categories": [
+        "skeletons",
+        "msc2020",
+        "tasks"
+      ],
+      "metadata": {
+        "layer": "taxonomy",
+        "source": "README.md"
+      },
+      "created_at": "2026-12-19T17:16:54.263886+00:00",
+      "updated_at": "2026-12-19T17:16:54.263886+00:00"
+    },
+    {
+      "id": "a6d1d9df-c556-436f-a36d-931ec0686cba",
+      "memory": "Open beginner-friendly issues in tamnd/math2 include #6 (Test the contribution guide with a new contributor), #418-#421 (Rewrite logic/model/group theory areas in textbook prose), and #230 (review row F7D2CCQPDW).",
+      "hash": "06a6e598da37f30e55414951803ab494",
+      "user_id": "F1uxionF1uent",
+      "agent_id": "math2-explorer",
+      "categories": [
+        "issues",
+        "onboarding",
+        "tasks"
+      ],
+      "metadata": {
+        "layer": "github",
+        "source": "github-api"
+      },
+      "created_at": "2026-12-19T17:16:54.270256+00:00",
+      "updated_at": "2026-12-19T17:16:54.270256+00:00"
+    },
+    {
+      "id": "0586006e-901b-4516-8af0-1080b46ea29a",
+      "memory": "tamnd/math2 has 0 fidelity reviews in reviews/ right now; new reviewers start with reviews/PRACTICE.md and every commit touching reviews/ must be digitally signed.",
+      "hash": "82bcce44f3fb52b93458b79abeb0cf1e",
+      "user_id": "F1uxionF1uent",
+      "agent_id": "math2-explorer",
+      "categories": [
+        "reviews",
+        "fidelity"
+      ],
+      "metadata": {
+        "layer": "reviews",
+        "source": "reviews/PRACTICE.md"
+      },
+      "created_at": "2026-12-19T17:16:54.278244+00:00",
+      "updated_at": "2026-12-19T17:16:54.278244+00:00"
+    },
+    {
+      "id": "bbd9bec8-854f-4d9e-bf38-1ed71034d7cb",
+      "memory": "GitHub CLI gh v2.108.0 is authenticated as F1uxionF1uent with scopes read:org, repo, workflow; permission on tamnd/math2 is READ (fork + PR workflow), and no fork exists yet.",
+      "hash": "c5d9a8c762a76b6e2093babdc8c7b280",
+      "user_id": "F1uxionF1uent",
+      "agent_id": "math2-explorer",
+      "categories": [
+        "github",
+        "auth"
+      ],
+      "metadata": {
+        "layer": "auth",
+        "source": "gh auth status"
+      },
+      "created_at": "2026-12-19T17:16:54.286279+00:00",
+      "updated_at": "2026-12-19T17:16:54.286279+00:00"
+    }
+  ]
+}

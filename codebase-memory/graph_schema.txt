@@ -1,0 +1,37 @@
+node_labels: 13  (cols: label count)
+  Variable 7567
+  File 163
+  Module 163
+  Section 90
+  Function 87
+  Method 60
+  Folder 34
+  Class 19
+  Package 6
+  Process 2
+  Route 2
+  Branch 1
+  Project 1
+edge_types: 17  (cols: type count)
+  DEFINES 8106
+  CALLS 199
+  CONTAINS_FILE 163
+  USAGE 146
+  DEFINES_METHOD 55
+  WRITES 40
+  REFERENCES_FILE 39
+  CONTAINS_FOLDER 29
+  MENTIONS 26
+  TESTS 19
+  IMPORTS 8
+  SEMANTICALLY_RELATED 8
+  DEPENDS_ON 6
+  SPAWNS 4
+  TESTS_FILE 3
+  HTTP_CALLS 2
+  HAS_BRANCH 1
+total: 30
+returned: 30
+has_more: false
+adr_present: false
+

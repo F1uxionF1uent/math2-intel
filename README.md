@@ -1,0 +1,31 @@
+# math2-intel
+
+Static, zero-token Codebase Intelligence hub for [`tamnd/math2`](https://github.com/tamnd/math2) (pinned to commit `35d5da104`).
+All artifacts were extracted from the public repository's non-sharded layer (code, schemas, workflows, Lean/compute modules, manifests, taxonomy, and docs) with no secrets, tokens, or personal credentials.
+
+## Browse Online
+
+Open the GitHub Pages hub: **https://f1uxionf1uent.github.io/math2-intel/**
+
+## Browse Locally (No LLM / No API Key)
+
+```sh
+git clone https://github.com/F1uxionF1uent/math2-intel.git && cd math2-intel && python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+## Contents
+
+| Directory | Tool | Key Files |
+|---|---|---|
+| `archify/` | Archify | `index.html` (verified 9/9 interactive architecture diagram), `math2.architecture.json` |
+| `understand-anything/` | Understand Anything | `index.html` (Persian/bilingual 6-layer dashboard + onboarding tour), `knowledge-graph.json` |
+| `graphify/` | Graphify (`0.9.112`) | `graph.html` (interactive AST graph), `GRAPH_REPORT.md`, `graph.json` |
+| `codebase-memory/` | `codebase-memory-mcp` (`0.13.0`) | `summary.json`, `architecture.txt`, `graph_schema.txt`, `coverage.txt`, `trace_read_register.txt` |
+| `mem0/` | Mem0-compatible local store | `memories.json`, `mem0_local.db` (12 verified repository facts) |
+
+## Related Repositories
+
+- Upstream: [`tamnd/math2`](https://github.com/tamnd/math2)
+- Clean contribution fork: [`F1uxionF1uent/math2`](https://github.com/F1uxionF1uent/math2)

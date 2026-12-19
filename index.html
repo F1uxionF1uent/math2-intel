@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>math2-intel — Codebase Intelligence Hub</title>
+<style>
+  :root {
+    --bg: #0b1020; --panel: #131a30; --panel-2: #19223d; --border: #2a355b;
+    --text: #e8ecf7; --muted: #9aa7c7; --accent: #6aa9ff; --green: #3ddc97; --amber: #f7b955;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65;
+  }
+  .ltr { direction: ltr; unicode-bidi: embed; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  header {
+    padding: 28px 20px; border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #10172b 0%, #162140 100%);
+    text-align: center;
+  }
+  header h1 { margin: 0 0 8px; font-size: 1.6rem; }
+  header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 18px 56px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card h2 { margin: 0; font-size: 1.12rem; color: var(--accent); }
+  .card p { margin: 0; font-size: 0.9rem; color: var(--muted); flex: 1; }
+  .stat { font-size: 0.8rem; color: var(--green); }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; }
+  a.btn {
+    text-decoration: none; font-size: 0.84rem; padding: 7px 12px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+  }
+  a.btn.primary { background: var(--accent); color: #081020; border-color: var(--accent); font-weight: 700; }
+  pre {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; overflow-x: auto; font-size: 0.86rem; color: var(--green);
+  }
+  footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 28px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="ltr">math2-intel</span> — مرکز هوش کد <span class="ltr">tamnd/math2</span></h1>
+  <p>خروجی کامل ۵ ابزار تحلیل معماری، گراف دانش و حافظه روی کامیت <span class="ltr">35d5da104</span> (بدون داده‌های حجیم شاردشده و بدون هیچ توکن یا کلید محرمانه)</p>
+</header>
+<main>
+  <div class="grid">
+    <section class="card">
+      <h2>Archify</h2>
+      <div class="stat">۹/۹ بررسی موفق · ۰ خطا · ۰ تقاطع</div>
+      <p>دیاگرام معماری تعاملی با ۳ نمای تمرکز (جریان مشارکت، زنجیره ابزار/Lean، ورود منابع و رده‌بندی).</p>
+      <div class="links">
+        <a class="btn primary" href="archify/index.html">باز کردن دیاگرام</a>
+        <a class="btn ltr" href="archify/math2.architecture.json">JSON IR</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Understand Anything</h2>
+      <div class="stat">۶ لایه · ۳۴ گره · ۳۴ یال · تور ۶ مرحله‌ای</div>
+      <p>داشبورد تعاملی فارسی/دوزبانه با فیلتر پیچیدگی، جستجو، بازرس وابستگی‌ها و تور راهنمای شروع برای مشارکت‌کننده جدید.</p>
+      <div class="links">
+        <a class="btn primary" href="understand-anything/index.html">باز کردن داشبورد</a>
+        <a class="btn ltr" href="understand-anything/knowledge-graph.json">knowledge-graph.json</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Graphify</h2>
+      <div class="stat">۳٬۰۴۳ گره · ۳٬۱۴۱ یال · ۳۸۷ خوشه</div>
+      <p>گراف خام AST حاصل از ۱۴۲ فایل کد، اسکیما و پیکربندی مخزن برای کشف سریع نمادها و وابستگی‌ها.</p>
+      <div class="links">
+        <a class="btn primary" href="graphify/graph.html">باز کردن گراف</a>
+        <a class="btn ltr" href="graphify/GRAPH_REPORT.md">GRAPH_REPORT.md</a>
+        <a class="btn ltr" href="graphify/graph.json">graph.json</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>codebase-memory-mcp</h2>
+      <div class="stat">۸٬۱۹۵ گره · ۸٬۸۵۴ یال · ۱۶۶ فایل ایندکس‌شده</div>
+      <p>خروجی معماری، نقاط داغ (`check_nodes.check`)، بررسی پوشش ایندکس و ردیابی فراخوانی‌های `read_register`.</p>
+      <div class="links">
+        <a class="btn primary ltr" href="codebase-memory/summary.json">summary.json</a>
+        <a class="btn ltr" href="codebase-memory/architecture.txt">architecture.txt</a>
+        <a class="btn ltr" href="codebase-memory/coverage.txt">coverage.txt</a>
+        <a class="btn ltr" href="codebase-memory/trace_read_register.txt">trace</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Mem0 (Local Store)</h2>
+      <div class="stat">۱۲ حافظه تأییدشده · سازگار با اسکیمای Mem0</div>
+      <p>فهرست فشرده حقایق معماری، قواعد مشارکت (`~id` / `mint`)، ابزارها و تسک‌های باز مناسب شروع.</p>
+      <div class="links">
+        <a class="btn primary ltr" href="mem0/memories.json">memories.json</a>
+        <a class="btn ltr" href="mem0/mem0_local.db">mem0_local.db</a>
+      </div>
+    </section>
+  </div>
+
+  <h2 style="margin-top:28px;font-size:1.1rem;color:var(--accent)">اجرای محلی بدون توکن LLM</h2>
+  <pre class="ltr">git clone https://github.com/F1uxionF1uent/math2-intel.git &amp;&amp; cd math2-intel &amp;&amp; python3 -m http.server 8000</pre>
+
+  <footer>
+    مخزن اصلی: <a class="ltr" href="https://github.com/tamnd/math2">tamnd/math2</a> ·
+    فورک مشارکت: <a class="ltr" href="https://github.com/F1uxionF1uent/math2">F1uxionF1uent/math2</a>
+  </footer>
+</main>
+</body>
+</html>

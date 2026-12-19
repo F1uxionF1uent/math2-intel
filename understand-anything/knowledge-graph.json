@@ -1,0 +1,915 @@
+{
+  "version": "1.0.0",
+  "kind": "codebase",
+  "project": {
+    "name": "tamnd/math2",
+    "languages": [
+      "Python",
+      "YAML",
+      "JSON Schema",
+      "Lean 4",
+      "Shell",
+      "Markdown",
+      "GAP"
+    ],
+    "frameworks": [
+      "GitHub Actions",
+      "Lake / Mathlib",
+      "Cloudflare Pages",
+      "m2 toolchain v0.6.33"
+    ],
+    "description": "گراف دانش نسخه‌بندی‌شده ریاضیات (Math 2.0) — تحلیل متمرکز لایه کد، اسکیما، ابزارها، گردش‌کارها و مستندات (بدون ۲۲۲ هزار فایل داده شاردشده در records/registers/nodes/prov).",
+    "analyzedAt": "2026-12-19T17:11:18Z",
+    "gitCommitHash": "35d5da104"
+  },
+  "nodes": [
+    {
+      "id": "doc:readme",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "معرفی کلی Math 2.0، ساختار فایل نودها، شناسه تگ‌های Crockford base32، سطوح شواهد (E0–E5) و وفاداری (F0–F3)، و نمای کلی گردش‌کار انتشار. (نکته: بخش وضعیت هنوز از M1 / دو نود اول یاد می‌کند در حالی که مخزن اکنون ۲۹٬۳۹۱ نود دارد.)",
+      "tags": [
+        "entry-point",
+        "documentation",
+        "onboarding"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "doc:contributing",
+      "type": "document",
+      "name": "CONTRIBUTING.md",
+      "filePath": "CONTRIBUTING.md",
+      "summary": "راهنمای گام‌به‌گام مشارکت: ایجاد نود با شناسه موقت (`~<8 hex>`)، قواعد نگارش و LaTeX، پیشنهاد ماکرو در notation، فرآیند `mint` قبل از مرج، و سیاست استفاده از ابزارهای هوش مصنوعی.",
+      "tags": [
+        "entry-point",
+        "onboarding",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "doc:curation",
+      "type": "document",
+      "name": "CURATION.md",
+      "filePath": "CURATION.md",
+      "summary": "راهنمای تصمیم‌گیری انسانی درباره پیشنهادهای هم‌ترازی (`same_as`، `close_to`، `aligned`، `duplicate`) تولیدشده توسط `m2 align` و نقش‌های تایید/کیوریتور.",
+      "tags": [
+        "curation",
+        "alignment",
+        "governance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "doc:reviews-guide",
+      "type": "document",
+      "name": "reviews/README.md & PRACTICE.md",
+      "filePath": "reviews/PRACTICE.md",
+      "summary": "راهنمای بازبینی وفاداری (Fidelity Review) که تطابق بیان غیررسمی و تعریف Lean را بررسی می‌کند. هر تغییر در `reviews/` باید با امضای دیجیتال کامیت شود.",
+      "tags": [
+        "reviews",
+        "fidelity",
+        "onboarding"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "doc:reuse",
+      "type": "config",
+      "name": "REUSE.toml",
+      "filePath": "REUSE.toml",
+      "summary": "تعیین سه منطقه مجوز مخزن: `nodes/topics/reviews` با CC BY-SA 4.0، کدهای `lean/compute/.github` با Apache-2.0، و فراداده‌های `manifests/registers/prov/schema` با CC0 1.0.",
+      "tags": [
+        "licensing",
+        "governance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "schema:node",
+      "type": "schema",
+      "name": "schema/node.v1.json",
+      "filePath": "schema/node.v1.json",
+      "summary": "اسکیمای مرکزی (۴۲ کیلوبایت) برای اعتبارسنجی front matter و ساختار ۱۱ نوع نود ریاضی (`concept`, `definition`, `statement`, `proof`, ...). همچنین فهرست `x-m2-edges` را نگه می‌دارد که `edges.md` از آن تولید می‌شود.",
+      "tags": [
+        "schema",
+        "core",
+        "json-schema"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "schema:edges",
+      "type": "document",
+      "name": "schema/edges.md",
+      "filePath": "schema/edges.md",
+      "summary": "مستند تولیدشده به‌صورت خودکار از `x-m2-edges` در `schema/node.v1.json` توسط اسکریپت `gen_edges.py` برای توصیف روابط مجاز میان نودها.",
+      "tags": [
+        "schema",
+        "generated",
+        "edges"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "schema:curriculum",
+      "type": "schema",
+      "name": "schema/curriculum.v1.json",
+      "filePath": "schema/curriculum.v1.json",
+      "summary": "اسکیمای اعتبارسنجی فایل‌های برنامه درسی (`topics/curricula/*.yaml`) شامل منابع، درس‌ها، ترتیب آموزشی و فیلدهای اختیاری `decl` و `node`.",
+      "tags": [
+        "schema",
+        "curriculum",
+        "json-schema"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "schema:skeleton",
+      "type": "schema",
+      "name": "schema/skeleton.v1.json",
+      "filePath": "schema/skeleton.v1.json",
+      "summary": "اسکیمای اعتبارسنجی ۶۰ اسکلت موضوعی `MSC2020` در `topics/skeletons/NN.yaml` برای سنجش پوشش `C2`.",
+      "tags": [
+        "schema",
+        "msc2020",
+        "json-schema"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "schema:review",
+      "type": "schema",
+      "name": "schema/review.v1.json",
+      "filePath": "schema/review.v1.json",
+      "summary": "اسکیمای فایل‌های بازبینی وفاداری (`reviews/<shard>/<tag>.yaml`) متصل به هش بیان غیررسمی و نوع Lean.",
+      "tags": [
+        "schema",
+        "reviews",
+        "json-schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "schema:cards",
+      "type": "schema",
+      "name": "schema/cards.v1.yaml & outcomes.v1.yaml",
+      "filePath": "schema/cards.v1.yaml",
+      "summary": "تعریف کارت‌های کیفی نود (بخش‌ها و یال‌های لازم برای هر سطح نگارش `W1..W4`) و قوانین تصمیم‌گیری خودکار روی ردیف‌های inventory.",
+      "tags": [
+        "schema",
+        "quality",
+        "inventory"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "schema:volume-comp",
+      "type": "schema",
+      "name": "schema/volume.v1.json & computation.v1.json",
+      "filePath": "schema/volume.v1.json",
+      "summary": "اسکیمای بسته‌بندی جلدهای درسی (`volumes/`) و گواهی محاسبات (`compute/`).",
+      "tags": [
+        "schema",
+        "volumes",
+        "compute"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "script:check-nodes",
+      "type": "file",
+      "name": ".github/scripts/check_nodes.py",
+      "filePath": ".github/scripts/check_nodes.py",
+      "lineRange": [
+        1,
+        267
+      ],
+      "summary": "هسته اعتبارسنجی بدون نیاز به `m2` (۲۶۷ خط): تگ‌ها، شاردها، `schema/node.v1.json`، بخش‌های بدنه، پیوندهای شکسته، رجیستر `registers/tags.reg` و پرچم `--no-provisional` برای گیت PR.",
+      "tags": [
+        "python",
+        "validator",
+        "hub"
+      ],
+      "complexity": "complex",
+      "languageNotes": "شامل کلاس `Loader` و تابع `read_register()` که توسط `check_curricula.py` و `check_reviews.py` نیز به‌طور مشترک استفاده می‌شوند."
+    },
+    {
+      "id": "script:check-curricula",
+      "type": "file",
+      "name": ".github/scripts/check_curricula.py",
+      "filePath": ".github/scripts/check_curricula.py",
+      "lineRange": [
+        1,
+        137
+      ],
+      "summary": "اعتبارسنجی برنامه درسی `seed.yaml` و ۶۰ اسکلت `topics/skeletons/` بر اساس اسکیماها، کدهای `MSC2020`، یکتایی نام‌ها، منابع و وجود فایل نود. (۱۵٬۱۷۷ آیتم در اجرای فعلی، ۰ خطا.)",
+      "tags": [
+        "python",
+        "validator",
+        "curriculum"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "script:check-reviews",
+      "type": "file",
+      "name": ".github/scripts/check_reviews.py",
+      "filePath": ".github/scripts/check_reviews.py",
+      "lineRange": [
+        1,
+        69
+      ],
+      "summary": "بررسی ساختاری فایل‌های `reviews/` با `schema/review.v1.json`، تطابق شارد/شناسه، وجود نود هدف و ثبت بودن نام بازبین در `registers/reviewers.reg`.",
+      "tags": [
+        "python",
+        "validator",
+        "reviews"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "script:gen-edges",
+      "type": "file",
+      "name": ".github/scripts/gen_edges.py",
+      "filePath": ".github/scripts/gen_edges.py",
+      "lineRange": [
+        1,
+        50
+      ],
+      "summary": "تولید یا بررسی به‌روز بودن `schema/edges.md` از روی لیست `x-m2-edges` داخل `schema/node.v1.json`.",
+      "tags": [
+        "python",
+        "generator",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "script:tests",
+      "type": "file",
+      "name": ".github/scripts/test_*.py (41 tests)",
+      "filePath": ".github/scripts/test_check_nodes.py",
+      "summary": "مجموعه تست‌های واحد پایتون (`test_check_nodes.py`، `test_check_curricula.py`، `test_check_reviews.py`، `test_macros.py`، `test_schema.py`). در محیط فعلی هر ۴۱ تست در ۰.۲۹ ثانیه پاس شدند.",
+      "tags": [
+        "python",
+        "tests",
+        "hub"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "script:link-items",
+      "type": "file",
+      "name": "scripts/link_items.py",
+      "filePath": "scripts/link_items.py",
+      "lineRange": [
+        1,
+        143
+      ],
+      "summary": "تطبیق هوشمند آیتم‌های بدون `node` در `seed.yaml` و اسکلت‌ها با فایل‌های موجود در `nodes/` بر اساس نام نرمال‌شده/alias (بدون تکیه بر عنوان ویکی‌پدیا).",
+      "tags": [
+        "python",
+        "automation",
+        "linking"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "script:deploy-cf",
+      "type": "file",
+      "name": "scripts/deploy-cloudflare.sh",
+      "filePath": "scripts/deploy-cloudflare.sh",
+      "lineRange": [
+        1,
+        76
+      ],
+      "summary": "اسکریپت شل انتشار خودکار ویکی `math2.tamnd.com` روی Cloudflare Pages (قابل اجرا هر ۵ دقیقه با cron) همراه با کش رندر ریاضی و محدودیت حافظه `GOMEMLIMIT=2GiB`.",
+      "tags": [
+        "shell",
+        "deploy",
+        "cloudflare"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "wf:check",
+      "type": "pipeline",
+      "name": ".github/workflows/check.yml",
+      "filePath": ".github/workflows/check.yml",
+      "summary": "گیت اصلی CI روی هر PR و push به `main`: اجرای چک‌های پایتون، `m2 audit -changed` (در PR) یا audit کامل (در `main`) و گیت عدم وجود شناسه موقت (`tags`).",
+      "tags": [
+        "ci",
+        "github-actions",
+        "gate"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "wf:mint",
+      "type": "pipeline",
+      "name": ".github/workflows/mint.yml",
+      "filePath": ".github/workflows/mint.yml",
+      "summary": "اجرای دستی توسط نگه‌دارنده پس از بازبینی PR: با `m2 mint` شناسه‌های موقت `~xxxxxxxx` را به تگ‌های دائمی تبدیل و در `registers/tags.reg` ثبت می‌کند.",
+      "tags": [
+        "ci",
+        "mint",
+        "tags"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "wf:audit-import",
+      "type": "pipeline",
+      "name": "audit.yml & import.yml",
+      "filePath": ".github/workflows/import.yml",
+      "summary": "اتوماسیون روزانه و هفتگی: `audit.yml` گزارش audit را در `reports/audit/` به‌روز می‌کند؛ `import.yml` هر دوشنبه منابع خارجی (`m2 ingest`/`m2 corpus import`) را در PR وارد می‌کند.",
+      "tags": [
+        "ci",
+        "scheduled",
+        "inventory"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "wf:pages-release",
+      "type": "pipeline",
+      "name": "pages.yml & release.yml",
+      "filePath": ".github/workflows/release.yml",
+      "summary": "انتشار ویکی روی Cloudflare Pages و آینه GitHub Pages (`pages.yml`) و برش/بازسازی/تگ‌گذاری انتشارهای تقویمی ماهانه `YYYY.MM` (`release.yml`).",
+      "tags": [
+        "ci",
+        "release",
+        "pages"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "wf:bump-compute",
+      "type": "pipeline",
+      "name": "bump.yml & compute.yml",
+      "filePath": ".github/workflows/bump.yml",
+      "summary": "ارتقای هفتگی نسخه Lean/Mathlib (`bump.yml`) و اجرای/تأیید گواهی محاسبات سندباکس‌شده (`compute.yml`).",
+      "tags": [
+        "ci",
+        "lean",
+        "compute"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "action:m2-lean",
+      "type": "pipeline",
+      "name": ".github/actions/{m2,lean,arxiv-records}",
+      "filePath": ".github/actions/m2/action.yml",
+      "summary": "سه Composite Action مشترک برای نصب نسخه پین‌شده `m2` از `manifests/releases/next.yaml`، راه‌اندازی Lean و دریافت رکوردهای arXiv.",
+      "tags": [
+        "ci",
+        "reusable-action"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "lean:pkg",
+      "type": "module",
+      "name": "lean/ (Lean 4 + Mathlib)",
+      "filePath": "lean/Math2.lean",
+      "summary": "پکیج Lean 4 (`lakefile.toml`، `lean-toolchain`) شامل ویژگی `@[m2 \"TAG\"]` (`Math2/Meta/Attr.lean`)، تطبیق‌گر (`Match.lean`) و گواهی‌های `Interval.lean`، `LRAT.lean` و `Pratt.lean`.",
+      "tags": [
+        "lean4",
+        "mathlib",
+        "formal"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "compute:sample",
+      "type": "module",
+      "name": "compute/AAY/AAYEQE/{check.py,main.g}",
+      "filePath": "compute/AAY/AAYEQE/check.py",
+      "summary": "نمونه ماژول محاسباتی همراه با اسکریپت بررسی (`check.py`) و کد GAP (`main.g`) برای شواهد سطح `E4 certified`.",
+      "tags": [
+        "compute",
+        "certificate",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "topic:seed",
+      "type": "resource",
+      "name": "topics/curricula/seed.yaml",
+      "filePath": "topics/curricula/seed.yaml",
+      "summary": "برنامه درسی هسته کارشناسی (۱۴ درس، ۲٬۴۱۶ آیتم): ۱٬۷۷۱ آیتم دارای `decl` در Mathlib هستند و تنها **۱۳ آیتم** هنوز نود (`node`) ندارند — یکی از بهترین نقاط شروع مشارکت.",
+      "tags": [
+        "curriculum",
+        "seed",
+        "yaml"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "topic:skeletons",
+      "type": "resource",
+      "name": "topics/skeletons/ (60 MSC classes)",
+      "filePath": "topics/skeletons/20.yaml",
+      "summary": "۶۰ اسکلت پیش‌نویس برای کلاس‌های سطح بالای `MSC2020` (۱۲٬۷۶۱ آیتم، ۶۱ مورد بدون `node`، ۲٬۳۲۴ دارای `decl`). هیچ‌کدام هنوز توسط متخصص انسانی بازبینی نشده‌اند.",
+      "tags": [
+        "skeletons",
+        "msc2020",
+        "yaml"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "topic:msc",
+      "type": "resource",
+      "name": "topics/msc2020.yaml & areas.yaml",
+      "filePath": "topics/msc2020.yaml",
+      "summary": "منبع مرجع کدهای رده‌بندی ریاضی `MSC2020` و نگاشت حوزه‌های موضوعی که توسط `check_curricula.py` برای اعتبارسنجی اسکلت‌ها استفاده می‌شود.",
+      "tags": [
+        "taxonomy",
+        "msc2020"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "notation:register",
+      "type": "config",
+      "name": "notation/ & macros/",
+      "filePath": "notation/global.yaml",
+      "summary": "رجیستر نمادهای ریاضی (`global.yaml` و `conventions.yaml`). خروجی‌های `macros/m2.sty` و `macros/m2.katex.json` توسط `m2 notation build` تولید می‌شوند و نباید دستی ویرایش شوند.",
+      "tags": [
+        "notation",
+        "latex",
+        "katex"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "manifest:sources",
+      "type": "config",
+      "name": "manifests/sources.yaml & ingest/*.yaml",
+      "filePath": "manifests/sources.yaml",
+      "summary": "تعریف منابع خارجی، مجوزها، اسنپ‌شات‌ها و ۲۸ فایل تنظیمات ورود داده (`wikidata`, `mathlib_*`, `arxiv`, `imo`, `open_logic`, ...).",
+      "tags": [
+        "manifests",
+        "sources",
+        "ingest"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "manifest:next",
+      "type": "config",
+      "name": "manifests/releases/next.yaml",
+      "filePath": "manifests/releases/next.yaml",
+      "summary": "نسخه دقیق ابزار `m2` که CI استفاده می‌کند (`m2: v0.6.33`) — همان نسخه‌ای که در این محیط نصب و تست شد.",
+      "tags": [
+        "manifests",
+        "release",
+        "pin"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "data:sharded-external",
+      "type": "service",
+      "name": "Sharded Data Stores (excluded from AST)",
+      "filePath": "nodes/",
+      "summary": "لایه عظیم داده شاردشده (خارج از این تحلیل سبک برای سرعت بالا): `records/` (۱۴۴٬۵۳۵ فایل)، `registers/` (۴۱٬۱۴۳ فایل)، `nodes/` (۲۹٬۳۹۱ نود) و `prov/` (۷٬۵۵۸ فایل).",
+      "tags": [
+        "data-plane",
+        "sharded",
+        "excluded"
+      ],
+      "complexity": "complex",
+      "domainMeta": {
+        "entryPoint": "m2 check / m2 audit",
+        "entryType": "cli",
+        "entities": [
+          "nodes/ (29,391)",
+          "records/ (144,535)",
+          "registers/ (41,143)",
+          "prov/ (7,558)"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "doc:readme",
+      "target": "doc:contributing",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.9,
+      "description": "ارجاع مستقیم برای شروع مشارکت"
+    },
+    {
+      "source": "doc:readme",
+      "target": "doc:curation",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.7,
+      "description": "راهنمای تصمیم‌گیری هم‌ترازی"
+    },
+    {
+      "source": "doc:contributing",
+      "target": "wf:mint",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.9,
+      "description": "توضیح تبدیل شناسه موقت به تگ دائمی"
+    },
+    {
+      "source": "doc:contributing",
+      "target": "script:check-nodes",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "بررسی جایگزین بدون m2"
+    },
+    {
+      "source": "doc:reviews-guide",
+      "target": "schema:review",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "ساختار فایل بازبینی وفاداری"
+    },
+    {
+      "source": "schema:node",
+      "target": "schema:edges",
+      "type": "transforms",
+      "direction": "forward",
+      "weight": 0.95,
+      "description": "لیست x-m2-edges منبع تولید edges.md است"
+    },
+    {
+      "source": "script:gen-edges",
+      "target": "schema:node",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.95,
+      "description": "خواندن x-m2-edges"
+    },
+    {
+      "source": "script:gen-edges",
+      "target": "schema:edges",
+      "type": "writes_to",
+      "direction": "forward",
+      "weight": 0.95,
+      "description": "بازتولید schema/edges.md"
+    },
+    {
+      "source": "script:check-nodes",
+      "target": "schema:node",
+      "type": "validates",
+      "direction": "forward",
+      "weight": 1.0,
+      "description": "اعتبارسنجی front matter نودها"
+    },
+    {
+      "source": "script:check-curricula",
+      "target": "schema:curriculum",
+      "type": "validates",
+      "direction": "forward",
+      "weight": 0.95,
+      "description": "اعتبارسنجی seed.yaml"
+    },
+    {
+      "source": "script:check-curricula",
+      "target": "schema:skeleton",
+      "type": "validates",
+      "direction": "forward",
+      "weight": 0.95,
+      "description": "اعتبارسنجی ۶۰ اسکلت MSC"
+    },
+    {
+      "source": "script:check-curricula",
+      "target": "topic:msc",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.9,
+      "description": "تطابق کدهای MSC2020"
+    },
+    {
+      "source": "script:check-reviews",
+      "target": "schema:review",
+      "type": "validates",
+      "direction": "forward",
+      "weight": 0.95,
+      "description": "اعتبارسنجی فایل‌های reviews/"
+    },
+    {
+      "source": "script:check-curricula",
+      "target": "script:check-nodes",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "استفاده مشترک از YAML Loader"
+    },
+    {
+      "source": "script:check-reviews",
+      "target": "script:check-nodes",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.9,
+      "description": "فراخوانی read_register() و Loader"
+    },
+    {
+      "source": "script:tests",
+      "target": "script:check-nodes",
+      "type": "tested_by",
+      "direction": "backward",
+      "weight": 0.95,
+      "description": "تست قوانین نود، تگ و پیوندها"
+    },
+    {
+      "source": "script:tests",
+      "target": "script:check-curricula",
+      "type": "tested_by",
+      "direction": "backward",
+      "weight": 0.85,
+      "description": "تست برنامه درسی و اسکلت‌ها"
+    },
+    {
+      "source": "script:tests",
+      "target": "script:check-reviews",
+      "type": "tested_by",
+      "direction": "backward",
+      "weight": 0.8,
+      "description": "تست اسکیما و رجیستر بازبین‌ها"
+    },
+    {
+      "source": "script:link-items",
+      "target": "topic:seed",
+      "type": "transforms",
+      "direction": "forward",
+      "weight": 0.9,
+      "description": "پر کردن فیلد node برای آیتم‌های بی‌نود"
+    },
+    {
+      "source": "script:link-items",
+      "target": "topic:skeletons",
+      "type": "transforms",
+      "direction": "forward",
+      "weight": 0.9,
+      "description": "پیونددهی آیتم‌های اسکلت به نودها"
+    },
+    {
+      "source": "script:link-items",
+      "target": "data:sharded-external",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "جستجو در نام/alias نودهای موجود"
+    },
+    {
+      "source": "wf:check",
+      "target": "script:check-nodes",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 1.0,
+      "description": "اعتبارسنجی پایتون و --no-provisional"
+    },
+    {
+      "source": "wf:check",
+      "target": "script:check-curricula",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.9,
+      "description": "بررسی seed و اسکلت‌ها"
+    },
+    {
+      "source": "wf:check",
+      "target": "action:m2-lean",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.95,
+      "description": "نصب m2 برای audit"
+    },
+    {
+      "source": "action:m2-lean",
+      "target": "manifest:next",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.95,
+      "description": "خواندن نسخه پین‌شده m2: v0.6.33"
+    },
+    {
+      "source": "wf:mint",
+      "target": "action:m2-lean",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.9,
+      "description": "اجرای m2 mint"
+    },
+    {
+      "source": "wf:mint",
+      "target": "data:sharded-external",
+      "type": "writes_to",
+      "direction": "forward",
+      "weight": 0.95,
+      "description": "تغییر شناسه موقت و ثبت در tags.reg"
+    },
+    {
+      "source": "wf:audit-import",
+      "target": "manifest:sources",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.9,
+      "description": "فهرست منابع هفتگی"
+    },
+    {
+      "source": "wf:audit-import",
+      "target": "data:sharded-external",
+      "type": "writes_to",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "به‌روزرسانی records/ و inventory"
+    },
+    {
+      "source": "wf:bump-compute",
+      "target": "lean:pkg",
+      "type": "validates",
+      "direction": "forward",
+      "weight": 0.9,
+      "description": "ارتقای Mathlib و تست"
+    },
+    {
+      "source": "wf:bump-compute",
+      "target": "compute:sample",
+      "type": "validates",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "تأیید گواهی محاسبه"
+    },
+    {
+      "source": "wf:pages-release",
+      "target": "script:deploy-cf",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "مسیر جایگزین انتشار روی Cloudflare Pages"
+    },
+    {
+      "source": "wf:pages-release",
+      "target": "notation:register",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "استفاده از ماکروهای KaTeX در سایت"
+    },
+    {
+      "source": "lean:pkg",
+      "target": "data:sharded-external",
+      "type": "validates",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "پیوند @[m2 \"TAG\"] به نودها"
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer-docs",
+      "name": "مستندات و حاکمیت (Docs & Governance)",
+      "description": "نقطه شروع برای مشارکت‌کنندگان، قوانین مجوز، بازبینی وفاداری و کیوریتوری هم‌ترازی.",
+      "nodeIds": [
+        "doc:readme",
+        "doc:contributing",
+        "doc:curation",
+        "doc:reviews-guide",
+        "doc:reuse"
+      ]
+    },
+    {
+      "id": "layer-schemas",
+      "name": "اسکیماها و قرارداد داده (Schemas & Contracts)",
+      "description": "تعریف ساختاری نودها، یال‌ها، برنامه‌های درسی، اسکلت‌ها و بازبینی‌ها (منبع واحد حقیقت).",
+      "nodeIds": [
+        "schema:node",
+        "schema:edges",
+        "schema:curriculum",
+        "schema:skeleton",
+        "schema:review",
+        "schema:cards",
+        "schema:volume-comp"
+      ]
+    },
+    {
+      "id": "layer-scripts",
+      "name": "اسکریپت‌های اعتبارسنجی و انتشار (Python & Shell)",
+      "description": "ابزارهای سبک بدون نیاز به Go/m2 برای بررسی صحت مخزن، لینک‌دهی آیتم‌ها و انتشار ویکی.",
+      "nodeIds": [
+        "script:check-nodes",
+        "script:check-curricula",
+        "script:check-reviews",
+        "script:gen-edges",
+        "script:tests",
+        "script:link-items",
+        "script:deploy-cf"
+      ]
+    },
+    {
+      "id": "layer-ci",
+      "name": "گردش‌کارهای خودکار (CI/CD & GitHub Actions)",
+      "description": "گیت بررسی PR، تبدیل تگ‌ها (`mint`)، ورود هفتگی منابع، انتشار ویکی و برش رلیز ماهانه.",
+      "nodeIds": [
+        "wf:check",
+        "wf:mint",
+        "wf:audit-import",
+        "wf:pages-release",
+        "wf:bump-compute",
+        "action:m2-lean"
+      ]
+    },
+    {
+      "id": "layer-formal",
+      "name": "لایه رسمی و محاسباتی (Lean 4 & Compute)",
+      "description": "تعریف‌های رسمی Lean 4/Mathlib برای شواهد E5 و گواهی‌های محاسباتی برای شواهد E4.",
+      "nodeIds": [
+        "lean:pkg",
+        "compute:sample"
+      ]
+    },
+    {
+      "id": "layer-taxonomy",
+      "name": "رده‌بندی، نمادگذاری و مانیفست‌ها (Taxonomy & Manifests)",
+      "description": "فهرست درس‌های پایه (`seed.yaml`)، ۶۰ اسکلت MSC2020، رجیستر نمادها، منابع ورودی و اشاره به لایه داده شاردشده.",
+      "nodeIds": [
+        "topic:seed",
+        "topic:skeletons",
+        "topic:msc",
+        "notation:register",
+        "manifest:sources",
+        "manifest:next",
+        "data:sharded-external"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "تصویر بزرگ و قواعد بازی",
+      "description": "اول `README.md` و `REUSE.toml` را بخوانید تا بفهمید هر نود یک فایل Markdown با تگ ۶ کاراکتری Crockford base32 است و سه منطقه مجوز (`CC BY-SA 4.0`، `Apache-2.0` و `CC0 1.0`) دارد.",
+      "nodeIds": [
+        "doc:readme",
+        "doc:reuse"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "مسیر ارسال اولین تغییر (از پیش‌نویس تا Merge)",
+      "description": "`CONTRIBUTING.md` را مرور کنید: نود جدید با شناسه موقت (`~xxxxxxxx`) ساخته می‌شود، چک‌های `check.yml` اجرا می‌شوند و در پایان نگه‌دارنده با `mint.yml` تگ دائمی می‌زند.",
+      "nodeIds": [
+        "doc:contributing",
+        "wf:check",
+        "wf:mint"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "قراردادهای ساختاری و اسکیماها",
+      "description": "`schema/node.v1.json` قلب قرارداد داده است و حتی `schema/edges.md` به‌صورت خودکار از بخش `x-m2-edges` آن تولید می‌شود.",
+      "nodeIds": [
+        "schema:node",
+        "schema:edges",
+        "script:gen-edges"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "اعتبارسنجی پایتون و هسته وابستگی‌ها",
+      "description": "`check_nodes.py` مرکز لایه اسکریپت‌هاست؛ `check_curricula.py` و `check_reviews.py` هر دو از آن `Loader` و `read_register()` را می‌خوانند. قبل از PR همیشه ۴۱ تست واحد را اجرا کنید.",
+      "nodeIds": [
+        "script:check-nodes",
+        "script:check-curricula",
+        "script:check-reviews",
+        "script:tests"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "پیدا کردن تسک واقعی برای شروع",
+      "description": "`topics/curricula/seed.yaml` فقط ۱۳ آیتم بدون نود دارد و ۶۰ اسکلت `topics/skeletons/` هنوز بازبینی انسانی نشده‌اند. همچنین `reviews/PRACTICE.md` نقطه شروع بازبینی وفاداری است.",
+      "nodeIds": [
+        "topic:seed",
+        "topic:skeletons",
+        "doc:reviews-guide"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "اتصال به موتور `m2` و لایه رسمی Lean",
+      "description": "`manifests/releases/next.yaml` نسخه ابزار `m2` (`v0.6.33`) را پین می‌کند و `lean/` ویژگی `@[m2 \"TAG\"]` را به شواهد رسمی Mathlib وصل می‌کند.",
+      "nodeIds": [
+        "manifest:next",
+        "action:m2-lean",
+        "lean:pkg"
+      ]
+    }
+  ]
+}
