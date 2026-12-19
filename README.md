@@ -22,8 +22,8 @@ Then open `http://localhost:8000`.
 | `archify/` | Archify | `index.html` (verified 9/9 interactive architecture diagram), `math2.architecture.json` |
 | `understand-anything/` | Understand Anything | `index.html` (Persian/bilingual 6-layer dashboard + onboarding tour), `knowledge-graph.json` |
 | `graphify/` | Graphify (`0.9.112`) | `graph.html` (interactive AST graph), `GRAPH_REPORT.md`, `graph.json` |
-| `codebase-memory/` | `codebase-memory-mcp` (`0.13.0`) | `summary.json`, `architecture.txt`, `graph_schema.txt`, `coverage.txt`, `trace_read_register.txt` |
-| `mem0/` | Mem0-compatible local store | `memories.json`, `mem0_local.db` (12 verified repository facts) |
+| `codebase-memory/` | `codebase-memory-mcp` (`0.13.0`) | `index.html` (interactive RTL dashboard), `summary.json`, `architecture.txt`, `graph_schema.txt`, `coverage.txt`, `trace_read_register.txt` |
+| `mem0/` | Mem0 (local + [Cloud Dashboard](https://app.mem0.ai/dashboard)) | `index.html` (interactive RTL dashboard), `memories.json`, `mem0_local.db` (12 local facts / **16 atomic cloud memories** under `user_id: math2-repo`) |
 
 ## Related Repositories
 
