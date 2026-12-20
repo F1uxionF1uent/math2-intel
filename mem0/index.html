@@ -58,6 +58,33 @@
   }
   details summary { cursor: pointer; color: var(--text); font-weight: 600; }
   .kv { display: grid; grid-template-columns: 78px 1fr; gap: 4px 8px; margin-top: 8px; word-break: break-all; }
+
+  /* Mobile 375px horizontal overflow fix */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  header, main, .toolbar, .chips, .grid, .card, details, .kv {
+    min-width: 0;
+    max-width: 100%;
+  }
+  header, .toolbar, .chips, .tags { flex-wrap: wrap; }
+  pre, code {
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  a, .ltr, .tag, .memory-text, .kv {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  input[type="search"] { min-width: 0; width: 100%; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+  @media (max-width: 600px) {
+    header { padding: 14px; }
+    main { padding: 14px 12px 40px; }
+    .card { padding: 12px; }
+    .kv { grid-template-columns: 70px minmax(0, 1fr); }
+  }
 </style>
 </head>
 <body>
