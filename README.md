@@ -34,6 +34,8 @@ Then open `http://localhost:8000`.
 | **GitMCP** | [gitmcp.io/tamnd/math2](https://gitmcp.io/tamnd/math2) | Live remote MCP server for the repo |
 | **Gitingest** | [gitingest.com/tamnd/math2](https://gitingest.com/tamnd/math2) | Text digest ready for AI chat |
 | **uithub** | [uithub.com/tamnd/math2](https://uithub.com/tamnd/math2) | Filterable LLM-ready repo view |
+| **Google Code Wiki** | [codewiki.google/github.com/tamnd/math2](https://codewiki.google/github.com/tamnd/math2) | Auto-generated Gemini wiki with architecture/class/sequence diagrams and chat, refreshed on changes |
+| **Repowise** | [repowise.dev](https://repowise.dev) · [CLI](https://github.com/repowise-dev/repowise) | Dependency-graph & git-history code index, wiki, health/dead-code/hotspots (offline: `repowise init --yes --no-prose`) |
 
 ## Related Repositories
 
