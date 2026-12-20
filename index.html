@@ -43,6 +43,16 @@
   }
   footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 28px; }
   footer a { color: var(--accent); }
+  .panel-box {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; margin-top: 22px; overflow-x: auto;
+  }
+  .panel-box h2 { margin: 0 0 10px; font-size: 1.08rem; color: var(--accent); }
+  table.status-tbl { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  table.status-tbl th, table.status-tbl td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: right; vertical-align: top; }
+  table.status-tbl th { color: var(--accent); background: var(--panel-2); }
+  .pill-ok { display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: rgba(61,220,151,0.14); color: var(--green); border: 1px solid rgba(61,220,151,0.4); }
+  .pill-custom { display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: rgba(247,185,85,0.14); color: var(--amber); border: 1px solid rgba(247,185,85,0.4); }
 </style>
 </head>
 <body>
@@ -124,6 +134,67 @@
       </div>
     </section>
   </div>
+
+
+  <section class="panel-box" id="static-vs-local-section">
+    <h2>داشبوردهای استاتیک در برابر رسمیِ محلی (<span class="ltr">Static vs. Official Local</span>)</h2>
+    <table class="status-tbl">
+      <thead>
+        <tr><th>ابزار</th><th>خروجی موجود در همین هاب</th><th>وضعیت / داشبورد رسمی</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ltr"><strong>Graphify</strong></td>
+          <td><span class="pill-ok">خروجی رسمی استاتیک</span> <code class="ltr" dir="ltr">graphify/graph.html</code></td>
+          <td>همین نسخه HTML مستقیماً توسط خود Graphify تولید شده و روی GitHub Pages و موبایل کامل است.</td>
+        </tr>
+        <tr>
+          <td class="ltr"><strong>Archify</strong></td>
+          <td><span class="pill-ok">خروجی رسمی استاتیک</span> <code class="ltr" dir="ltr">archify/index.html</code></td>
+          <td>دیاگرام تأییدشده (۹/۹) مستقیماً توسط CLI رسمی Archify ساخته شده است.</td>
+        </tr>
+        <tr>
+          <td class="ltr"><strong>Understand Anything</strong></td>
+          <td><span class="pill-custom">نسخه استاتیک RTL سفارشی</span> <code class="ltr" dir="ltr">understand-anything/index.html</code></td>
+          <td>داشبورد رسمی این ابزار به‌صورت سرور محلی Vite اجرا می‌شود (نه استاتیک) و فعلاً UI فارسی ندارد.</td>
+        </tr>
+        <tr>
+          <td class="ltr"><strong>codebase-memory-mcp</strong></td>
+          <td><span class="pill-custom">نمای استاتیک RTL سفارشی</span> <code class="ltr" dir="ltr">codebase-memory/index.html</code></td>
+          <td>ابزار اصلی یک سرور CLI/MCP محلی است؛ صفحه بالا خلاصه گزارش‌های خروجی‌شده (<code class="ltr" dir="ltr">JSON/TXT</code>) را نشان می‌دهد.</td>
+        </tr>
+        <tr>
+          <td class="ltr"><strong>Mem0</strong></td>
+          <td><span class="pill-custom">نمای استاتیک RTL سفارشی</span> <code class="ltr" dir="ltr">mem0/index.html</code></td>
+          <td>شامل پایگاه محلی (<code class="ltr" dir="ltr">mem0/mem0_local.db</code> و <code class="ltr" dir="ltr">mem0/memories.json</code>) به علاوه داشبورد زندهٔ <a class="ltr" href="https://app.mem0.ai/dashboard" target="_blank" rel="noopener">Mem0 Cloud</a> (<code class="ltr" dir="ltr">user_id: math2-repo</code>).</td>
+        </tr>
+        <tr>
+          <td class="ltr"><strong>Repowise</strong></td>
+          <td><span class="pill-ok">سرویس بیرونی / محلی</span></td>
+          <td>نسخه میزبانی‌شده (<a class="ltr" href="https://repowise.dev" target="_blank" rel="noopener">repowise.dev</a>) یا داشبورد محلی با <code class="ltr" dir="ltr">repowise init --yes --no-prose</code> و <code class="ltr" dir="ltr">repowise serve</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 style="margin-top:20px">اجرای داشبورد رسمی روی سیستم و گوشی</h2>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0 0 10px">
+      فایل گراف واقعی در این مخزن در مسیر <code class="ltr" dir="ltr">understand-anything/knowledge-graph.json</code> قرار دارد. برای اجرای داشبورد رسمی <strong>Understand Anything</strong> روی کامپیوتر، ابتدا آن را داخل پوشه <code class="ltr" dir="ltr">.ua/</code> کپی یا symlink کنید:
+    </p>
+    <pre class="ltr" dir="ltr">mkdir -p /path/to/math2-intel/.ua
+cp /path/to/math2-intel/understand-anything/knowledge-graph.json /path/to/math2-intel/.ua/knowledge-graph.json
+
+git clone https://github.com/Egonex-AI/Understand-Anything.git
+cd Understand-Anything
+pnpm install &amp;&amp; pnpm --filter @understand-anything/core build
+GRAPH_DIR=/path/to/math2-intel pnpm dev:dashboard</pre>
+    <ul style="font-size:0.88rem;color:var(--muted);margin:10px 0 0;padding-right:18px">
+      <li>در مرورگر سیستم، آدرس توکن‌دار چاپ‌شده در ترمینال (<code class="ltr" dir="ltr">http://127.0.0.1:5173/?token=...</code>) را باز کنید.</li>
+      <li>برای مشاهده روی <strong>گوشی</strong> در همان Wi-Fi (یا روی Tailscale)، به دستور بالا <code class="ltr" dir="ltr">-- --host</code> اضافه کنید (<code class="ltr" dir="ltr">GRAPH_DIR=/path/to/math2-intel pnpm dev:dashboard -- --host</code>) و در آدرس چاپ‌شده، فقط <code class="ltr" dir="ltr">127.0.0.1</code> را با IP محلی سیستم جایگزین کنید (بخش <code class="ltr" dir="ltr">?token=...</code> را حفظ کنید).</li>
+      <li><strong>codebase-memory-mcp:</strong> از طریق باینری محلی و سرویس CLI/MCP اجرا می‌شود؛ فایل‌های <code class="ltr" dir="ltr">codebase-memory/*.json|txt</code> خروجی‌های ثابت آن هستند.</li>
+      <li><strong>Mem0:</strong> داده‌های محلی در <code class="ltr" dir="ltr">mem0/mem0_local.db</code> و <code class="ltr" dir="ltr">mem0/memories.json</code>، و حافظه‌های زندهٔ ابری در <a class="ltr" href="https://app.mem0.ai/dashboard" target="_blank" rel="noopener">app.mem0.ai/dashboard</a> (<code class="ltr" dir="ltr">user_id: math2-repo</code>) قرار دارند.</li>
+      <li><strong>Repowise:</strong> برای داشبورد محلی از <code class="ltr" dir="ltr">repowise init --yes --no-prose</code> و سپس <code class="ltr" dir="ltr">repowise serve</code> استفاده کنید.</li>
+    </ul>
+  </section>
 
   <h2 style="margin-top:28px;font-size:1.1rem;color:var(--accent)">اجرای محلی بدون توکن LLM</h2>
   <pre class="ltr">git clone https://github.com/F1uxionF1uent/math2-intel.git &amp;&amp; cd math2-intel &amp;&amp; python3 -m http.server 8000</pre>
