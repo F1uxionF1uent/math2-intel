@@ -34,7 +34,6 @@ Then open `http://localhost:8000`.
 | **Understand Anything** | `understand-anything/index.html` | **Custom static RTL export** (the official UI runs as a local Vite dev server, not static, and has no Persian UI yet) |
 | **codebase-memory-mcp** | `codebase-memory/index.html` | **Custom static RTL snapshot** of exported JSON/TXT reports (official tool is a local CLI/MCP server) |
 | **Mem0** | `mem0/index.html` | **Custom static RTL viewer** over `mem0/memories.json` & `mem0/mem0_local.db`, plus live [Mem0 Cloud Dashboard](https://app.mem0.ai/dashboard) (`user_id: math2-repo`) |
-| **Repowise** | External link | Optional local server via `repowise init --yes --no-prose` and `repowise serve`, or hosted at [repowise.dev](https://repowise.dev) |
 
 ## Run the Official Local Dashboards (اجرای داشبورد رسمی روی سیستم و گوشی)
 
@@ -54,19 +53,16 @@ GRAPH_DIR=/path/to/math2-intel pnpm dev:dashboard
 - **On a phone** (same Wi-Fi or Tailscale): append `-- --host` (`GRAPH_DIR=/path/to/math2-intel pnpm dev:dashboard -- --host`) and replace `127.0.0.1` with your computer's local IP while keeping `?token=...`.
 - **codebase-memory-mcp**: run locally via its CLI/MCP binary; `codebase-memory/index.html` here is a static snapshot of exported JSON/TXT reports.
 - **Mem0**: offline files are `mem0/mem0_local.db` & `mem0/memories.json`; live cloud memories are at [app.mem0.ai/dashboard](https://app.mem0.ai/dashboard) (`user_id: math2-repo`).
-- **Repowise**: optional local dashboard via `repowise init --yes --no-prose` and `repowise serve` (local ports), or hosted [repowise.dev](https://repowise.dev).
 
 ## External Live References (مراجع زندهٔ بیرونی)
 
-| Site | Link | Description |
+Only publicly working, zero-login references verified live for `tamnd/math2`:
+
+| Site | Link | Verified Live Status |
 |---|---|---|
-| **DeepWiki** | [deepwiki.com/tamnd/math2](https://deepwiki.com/tamnd/math2) | AI-generated repository wiki *(already indexed)* |
-| **GitDiagram** | [gitdiagram.com/tamnd/math2](https://gitdiagram.com/tamnd/math2) | Interactive architecture diagram |
-| **GitMCP** | [gitmcp.io/tamnd/math2](https://gitmcp.io/tamnd/math2) | Live remote MCP server for the repo |
-| **Gitingest** | [gitingest.com/tamnd/math2](https://gitingest.com/tamnd/math2) | Text digest ready for AI chat |
-| **uithub** | [uithub.com/tamnd/math2](https://uithub.com/tamnd/math2) | Filterable LLM-ready repo view |
-| **Google Code Wiki** | [codewiki.google/github.com/tamnd/math2](https://codewiki.google/github.com/tamnd/math2) | Auto-generated Gemini wiki with architecture/class/sequence diagrams and chat, refreshed on changes |
-| **Repowise** | [repowise.dev](https://repowise.dev) · [CLI](https://github.com/repowise-dev/repowise) | Dependency-graph & git-history code index, wiki, health/dead-code/hotspots (offline: `repowise init --yes --no-prose`) |
+| **DeepWiki** | [deepwiki.com/tamnd/math2](https://deepwiki.com/tamnd/math2) | Indexed (`Last indexed: 19 December 2026`, `35d5da`) |
+| **GitDiagram** | [gitdiagram.com/tamnd/math2](https://gitdiagram.com/tamnd/math2) | Live interactive Mermaid architecture diagram |
+| **GitMCP** | [gitmcp.io/tamnd/math2](https://gitmcp.io/tamnd/math2) | Live remote MCP documentation server & chat |
 
 ## Related Repositories
 
