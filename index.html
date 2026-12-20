@@ -118,19 +118,14 @@
       </div>
     </section>
 
-    <section class="card">
+        <section class="card">
       <h2>مراجع زندهٔ بیرونی (<span class="ltr">External Live References</span>)</h2>
-      <div class="stat">۷ مرجع زنده و ابزار مشابه DeepWiki برای <span class="ltr">tamnd/math2</span></div>
-      <p>ویکی‌های خودکار (Gemini/DeepWiki)، دیاگرام، MCP، نمای چت هوش مصنوعی و تحلیل گراف وابستگی/سلامت کد با <code dir="ltr">repowise init --yes --no-prose</code>.</p>
+      <div class="stat">۳ سرویس عمومی تأییدشده برای <span class="ltr">tamnd/math2</span> (بدون نیاز به ورود)</div>
+      <p>تنها لینک‌هایی که واقعاً به‌صورت عمومی و بدون لاگین برای <code class="ltr" dir="ltr">tamnd/math2</code> کار می‌کنند و ایندکس شده‌اند.</p>
       <div class="links">
         <a class="btn primary ltr" href="https://deepwiki.com/tamnd/math2" target="_blank" rel="noopener">DeepWiki (ایندکس‌شده)</a>
         <a class="btn ltr" href="https://gitdiagram.com/tamnd/math2" target="_blank" rel="noopener">GitDiagram</a>
         <a class="btn ltr" href="https://gitmcp.io/tamnd/math2" target="_blank" rel="noopener">GitMCP</a>
-        <a class="btn ltr" href="https://gitingest.com/tamnd/math2" target="_blank" rel="noopener">Gitingest</a>
-        <a class="btn ltr" href="https://uithub.com/tamnd/math2" target="_blank" rel="noopener">uithub</a>
-        <a class="btn ltr" href="https://codewiki.google/github.com/tamnd/math2" target="_blank" rel="noopener">Google Code Wiki</a>
-        <a class="btn ltr" href="https://repowise.dev" target="_blank" rel="noopener">Repowise</a>
-        <a class="btn ltr" href="https://github.com/repowise-dev/repowise" target="_blank" rel="noopener">Repowise CLI</a>
       </div>
     </section>
   </div>
@@ -168,11 +163,6 @@
           <td><span class="pill-custom">نمای استاتیک RTL سفارشی</span> <code class="ltr" dir="ltr">mem0/index.html</code></td>
           <td>شامل پایگاه محلی (<code class="ltr" dir="ltr">mem0/mem0_local.db</code> و <code class="ltr" dir="ltr">mem0/memories.json</code>) به علاوه داشبورد زندهٔ <a class="ltr" href="https://app.mem0.ai/dashboard" target="_blank" rel="noopener">Mem0 Cloud</a> (<code class="ltr" dir="ltr">user_id: math2-repo</code>).</td>
         </tr>
-        <tr>
-          <td class="ltr"><strong>Repowise</strong></td>
-          <td><span class="pill-ok">سرویس بیرونی / محلی</span></td>
-          <td>نسخه میزبانی‌شده (<a class="ltr" href="https://repowise.dev" target="_blank" rel="noopener">repowise.dev</a>) یا داشبورد محلی با <code class="ltr" dir="ltr">repowise init --yes --no-prose</code> و <code class="ltr" dir="ltr">repowise serve</code>.</td>
-        </tr>
       </tbody>
     </table>
 
@@ -192,7 +182,6 @@ GRAPH_DIR=/path/to/math2-intel pnpm dev:dashboard</pre>
       <li>برای مشاهده روی <strong>گوشی</strong> در همان Wi-Fi (یا روی Tailscale)، به دستور بالا <code class="ltr" dir="ltr">-- --host</code> اضافه کنید (<code class="ltr" dir="ltr">GRAPH_DIR=/path/to/math2-intel pnpm dev:dashboard -- --host</code>) و در آدرس چاپ‌شده، فقط <code class="ltr" dir="ltr">127.0.0.1</code> را با IP محلی سیستم جایگزین کنید (بخش <code class="ltr" dir="ltr">?token=...</code> را حفظ کنید).</li>
       <li><strong>codebase-memory-mcp:</strong> از طریق باینری محلی و سرویس CLI/MCP اجرا می‌شود؛ فایل‌های <code class="ltr" dir="ltr">codebase-memory/*.json|txt</code> خروجی‌های ثابت آن هستند.</li>
       <li><strong>Mem0:</strong> داده‌های محلی در <code class="ltr" dir="ltr">mem0/mem0_local.db</code> و <code class="ltr" dir="ltr">mem0/memories.json</code>، و حافظه‌های زندهٔ ابری در <a class="ltr" href="https://app.mem0.ai/dashboard" target="_blank" rel="noopener">app.mem0.ai/dashboard</a> (<code class="ltr" dir="ltr">user_id: math2-repo</code>) قرار دارند.</li>
-      <li><strong>Repowise:</strong> برای داشبورد محلی از <code class="ltr" dir="ltr">repowise init --yes --no-prose</code> و سپس <code class="ltr" dir="ltr">repowise serve</code> استفاده کنید.</li>
     </ul>
   </section>
 
