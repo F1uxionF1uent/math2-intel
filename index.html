@@ -2,196 +2,472 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>math2-intel — Codebase Intelligence Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>math2-intel — نقشه و هوش کد tamnd/math2</title>
 <style>
   :root {
-    --bg: #0b1020; --panel: #131a30; --panel-2: #19223d; --border: #2a355b;
-    --text: #e8ecf7; --muted: #9aa7c7; --accent: #6aa9ff; --green: #3ddc97; --amber: #f7b955;
+    --bg: #0c111d;
+    --surface: #121826;
+    --text: #edf1f7;
+    --muted: #98a4bc;
+    --line: #232d42;
+    --accent: #74b0ff;
+    --accent-bg: rgba(116, 176, 255, 0.12);
+    --green: #38d39f;
+    --green-bg: rgba(56, 211, 159, 0.11);
+    --amber: #f5b951;
+    --amber-bg: rgba(245, 185, 81, 0.11);
+    --code-bg: #080c15;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.65;
+  body.light {
+    --bg: #f7f8fb;
+    --surface: #ffffff;
+    --text: #151b26;
+    --muted: #525f75;
+    --line: #dde3ee;
+    --accent: #1d5fd1;
+    --accent-bg: rgba(29, 95, 209, 0.08);
+    --green: #0f766e;
+    --green-bg: rgba(15, 118, 110, 0.08);
+    --amber: #b45309;
+    --amber-bg: rgba(180, 83, 9, 0.08);
+    --code-bg: #eef2f8;
   }
-  .ltr { direction: ltr; unicode-bidi: embed; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  header {
-    padding: 28px 20px; border-bottom: 1px solid var(--border);
-    background: linear-gradient(135deg, #10172b 0%, #162140 100%);
-    text-align: center;
+  *, *::before, *::after {
+    box-sizing: border-box;
   }
-  header h1 { margin: 0 0 8px; font-size: 1.6rem; }
-  header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-  main { max-width: 1040px; margin: 0 auto; padding: 24px 18px 56px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
-  .card {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-    padding: 18px; display: flex; flex-direction: column; gap: 10px;
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
   }
-  .card h2 { margin: 0; font-size: 1.12rem; color: var(--accent); }
-  .card p { margin: 0; font-size: 0.9rem; color: var(--muted); flex: 1; }
-  .stat { font-size: 0.8rem; color: var(--green); }
-  .links { display: flex; gap: 8px; flex-wrap: wrap; }
-  a.btn {
-    text-decoration: none; font-size: 0.84rem; padding: 7px 12px; border-radius: 9px;
-    border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+  main {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 18px 64px;
+    background: var(--surface);
+    min-height: 100vh;
+    border-inline: 1px solid var(--line);
   }
-  a.btn.primary { background: var(--accent); color: #081020; border-color: var(--accent); font-weight: 700; }
+  @media (max-width: 740px) {
+    main {
+      border-inline: none;
+      padding: 18px 16px 56px;
+    }
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .brand {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--accent);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .theme-toggle {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.35;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 1.15rem;
+    line-height: 1.4;
+    margin: 0 0 10px;
+    color: var(--accent);
+  }
+  h3 {
+    font-size: 0.98rem;
+    line-height: 1.4;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .chapter {
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .chapter:first-of-type {
+    padding-top: 0;
+  }
+  .chapter:last-of-type {
+    border-bottom: none;
+    padding-bottom: 12px;
+  }
+  .ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    direction: ltr;
+    unicode-bidi: isolate;
+    max-width: 100%;
+  }
+  code {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 0.82em;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
   pre {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-    padding: 14px; overflow-x: auto; font-size: 0.86rem; color: var(--green);
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    text-align: left;
   }
-  footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 28px; }
-  footer a { color: var(--accent); }
-  .panel-box {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-    padding: 18px; margin-top: 22px; overflow-x: auto;
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 10px;
+    font-size: 0.86rem;
+    color: var(--muted);
   }
-  .panel-box h2 { margin: 0 0 10px; font-size: 1.08rem; color: var(--accent); }
-  table.status-tbl { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-  table.status-tbl th, table.status-tbl td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: right; vertical-align: top; }
-  table.status-tbl th { color: var(--accent); background: var(--panel-2); }
-  .pill-ok { display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: rgba(61,220,151,0.14); color: var(--green); border: 1px solid rgba(61,220,151,0.4); }
-  .pill-custom { display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: rgba(247,185,85,0.14); color: var(--amber); border: 1px solid rgba(247,185,85,0.4); }
+  .meta-line a, .inline-link {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    overflow-wrap: anywhere;
+  }
+  .meta-line a:hover, .inline-link:hover {
+    border-bottom-color: var(--accent);
+  }
+  .item-list {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+  }
+  .item {
+    padding: 16px 0;
+    border-top: 1px dashed var(--line);
+  }
+  .item:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+  .item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .step-index {
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    line-height: 1.4;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+  .badge-native {
+    color: var(--green);
+    background: var(--green-bg);
+    border-color: rgba(56, 211, 159, 0.35);
+  }
+  .badge-custom {
+    color: var(--amber);
+    background: var(--amber-bg);
+    border-color: rgba(245, 185, 81, 0.35);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    background: transparent;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    max-width: 100%;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .btn-primary {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  ol.steps {
+    margin: 10px 0 0;
+    padding-right: 20px;
+    padding-left: 0;
+    font-size: 0.92rem;
+  }
+  ol.steps li {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+  }
+  .raw-list {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+  }
+  .raw-list li {
+    padding: 10px 0;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 12px;
+    font-size: 0.88rem;
+  }
+  .raw-list li:first-child {
+    border-top: none;
+  }
+  .raw-list a {
+    color: var(--accent);
+    text-decoration: none;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+  }
+  footer {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1><span class="ltr">math2-intel</span> — مرکز هوش کد <span class="ltr">tamnd/math2</span></h1>
-  <p>خروجی کامل ۵ ابزار تحلیل معماری، گراف دانش و حافظه روی کامیت <span class="ltr">35d5da104</span> (بدون داده‌های حجیم شاردشده و بدون هیچ توکن یا کلید محرمانه)</p>
-</header>
 <main>
-  <div class="grid">
-    <section class="card">
-      <h2>Archify</h2>
-      <div class="stat">۹/۹ بررسی موفق · ۰ خطا · ۰ تقاطع</div>
-      <p>دیاگرام معماری تعاملی با ۳ نمای تمرکز (جریان مشارکت، زنجیره ابزار/Lean، ورود منابع و رده‌بندی).</p>
-      <div class="links">
-        <a class="btn primary" href="archify/index.html">باز کردن دیاگرام</a>
-        <a class="btn ltr" href="archify/math2.architecture.json">JSON IR</a>
-      </div>
-    </section>
+  <header class="topbar">
+    <span class="brand">math2-intel · 35d5da104</span>
+    <button class="theme-toggle" id="themeBtn" type="button">تغییر تم</button>
+  </header>
 
-    <section class="card">
-      <h2>Understand Anything</h2>
-      <div class="stat">۶ لایه · ۳۴ گره · ۳۴ یال · تور ۶ مرحله‌ای</div>
-      <p>داشبورد تعاملی فارسی/دوزبانه با فیلتر پیچیدگی، جستجو، بازرس وابستگی‌ها و تور راهنمای شروع برای مشارکت‌کننده جدید.</p>
-      <div class="links">
-        <a class="btn primary" href="understand-anything/index.html">باز کردن داشبورد</a>
-        <a class="btn ltr" href="understand-anything/knowledge-graph.json">knowledge-graph.json</a>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Graphify</h2>
-      <div class="stat">۳٬۰۴۳ گره · ۳٬۱۴۱ یال · ۳۸۷ خوشه</div>
-      <p>گراف خام AST حاصل از ۱۴۲ فایل کد، اسکیما و پیکربندی مخزن برای کشف سریع نمادها و وابستگی‌ها.</p>
-      <div class="links">
-        <a class="btn primary" href="graphify/graph.html">باز کردن گراف</a>
-        <a class="btn ltr" href="graphify/GRAPH_REPORT.md">GRAPH_REPORT.md</a>
-        <a class="btn ltr" href="graphify/graph.json">graph.json</a>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>codebase-memory-mcp</h2>
-      <div class="stat">۸٬۱۹۵ گره · ۸٬۸۵۴ یال · ۱۶۶ فایل ایندکس‌شده</div>
-      <p>خروجی معماری، نقاط داغ (<code class="ltr">check_nodes.check</code>)، بررسی پوشش ایندکس و ردیابی فراخوانی‌های <code class="ltr">read_register</code>.</p>
-      <div class="links">
-        <a class="btn primary" href="codebase-memory/index.html">باز کردن داشبورد</a>
-        <a class="btn ltr" href="codebase-memory/summary.json">summary.json</a>
-        <a class="btn ltr" href="codebase-memory/architecture.txt">architecture.txt</a>
-        <a class="btn ltr" href="codebase-memory/coverage.txt">coverage.txt</a>
-        <a class="btn ltr" href="codebase-memory/trace_read_register.txt">trace</a>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Mem0 (Local + Cloud)</h2>
-      <div class="stat">۱۲ حافظه محلی · ۱۶ حافظه اتمی ابری (<span class="ltr">user_id: math2-repo</span>)</div>
-      <p>فهرست فشرده حقایق معماری، قواعد مشارکت (<code class="ltr">~id</code> / <code class="ltr">mint</code>)، ابزارها و تسک‌های باز مناسب شروع.</p>
-      <div class="links">
-        <a class="btn primary" href="mem0/index.html">باز کردن داشبورد</a>
-        <a class="btn" href="https://app.mem0.ai/dashboard" target="_blank" rel="noopener">داشبورد ابری Mem0</a>
-        <a class="btn ltr" href="mem0/memories.json">memories.json</a>
-        <a class="btn ltr" href="mem0/mem0_local.db">mem0_local.db</a>
-      </div>
-    </section>
-
-        <section class="card">
-      <h2>مراجع زندهٔ بیرونی (<span class="ltr">External Live References</span>)</h2>
-      <div class="stat">۳ سرویس عمومی تأییدشده برای <span class="ltr">tamnd/math2</span> (بدون نیاز به ورود)</div>
-      <p>تنها لینک‌هایی که واقعاً به‌صورت عمومی و بدون لاگین برای <code class="ltr" dir="ltr">tamnd/math2</code> کار می‌کنند و ایندکس شده‌اند.</p>
-      <div class="links">
-        <a class="btn primary ltr" href="https://deepwiki.com/tamnd/math2" target="_blank" rel="noopener">DeepWiki (ایندکس‌شده)</a>
-        <a class="btn ltr" href="https://gitdiagram.com/tamnd/math2" target="_blank" rel="noopener">GitDiagram</a>
-        <a class="btn ltr" href="https://gitmcp.io/tamnd/math2" target="_blank" rel="noopener">GitMCP</a>
-      </div>
-    </section>
-  </div>
-
-
-  <section class="panel-box" id="static-vs-local-section">
-    <h2>داشبوردهای استاتیک در برابر رسمیِ محلی (<span class="ltr">Static vs. Official Local</span>)</h2>
-    <table class="status-tbl">
-      <thead>
-        <tr><th>ابزار</th><th>خروجی موجود در همین هاب</th><th>وضعیت / داشبورد رسمی</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="ltr"><strong>Graphify</strong></td>
-          <td><span class="pill-ok">خروجی رسمی استاتیک</span> <code class="ltr" dir="ltr">graphify/graph.html</code></td>
-          <td>همین نسخه HTML مستقیماً توسط خود Graphify تولید شده و روی GitHub Pages و موبایل کامل است.</td>
-        </tr>
-        <tr>
-          <td class="ltr"><strong>Archify</strong></td>
-          <td><span class="pill-ok">خروجی رسمی استاتیک</span> <code class="ltr" dir="ltr">archify/index.html</code></td>
-          <td>دیاگرام تأییدشده (۹/۹) مستقیماً توسط CLI رسمی Archify ساخته شده است.</td>
-        </tr>
-        <tr>
-          <td class="ltr"><strong>Understand Anything</strong></td>
-          <td><span class="pill-custom">نسخه استاتیک RTL سفارشی</span> <code class="ltr" dir="ltr">understand-anything/index.html</code></td>
-          <td>داشبورد رسمی این ابزار به‌صورت سرور محلی Vite اجرا می‌شود (نه استاتیک) و فعلاً UI فارسی ندارد.</td>
-        </tr>
-        <tr>
-          <td class="ltr"><strong>codebase-memory-mcp</strong></td>
-          <td><span class="pill-custom">نمای استاتیک RTL سفارشی</span> <code class="ltr" dir="ltr">codebase-memory/index.html</code></td>
-          <td>ابزار اصلی یک سرور CLI/MCP محلی است؛ صفحه بالا خلاصه گزارش‌های خروجی‌شده (<code class="ltr" dir="ltr">JSON/TXT</code>) را نشان می‌دهد.</td>
-        </tr>
-        <tr>
-          <td class="ltr"><strong>Mem0</strong></td>
-          <td><span class="pill-custom">نمای استاتیک RTL سفارشی</span> <code class="ltr" dir="ltr">mem0/index.html</code></td>
-          <td>شامل پایگاه محلی (<code class="ltr" dir="ltr">mem0/mem0_local.db</code> و <code class="ltr" dir="ltr">mem0/memories.json</code>) به علاوه داشبورد زندهٔ <a class="ltr" href="https://app.mem0.ai/dashboard" target="_blank" rel="noopener">Mem0 Cloud</a> (<code class="ltr" dir="ltr">user_id: math2-repo</code>).</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h2 style="margin-top:20px">اجرای داشبورد رسمی روی سیستم و گوشی</h2>
-    <p style="font-size:0.9rem;color:var(--muted);margin:0 0 10px">
-      فایل گراف واقعی در این مخزن در مسیر <code class="ltr" dir="ltr">understand-anything/knowledge-graph.json</code> قرار دارد. برای اجرای داشبورد رسمی <strong>Understand Anything</strong> روی کامپیوتر، ابتدا آن را داخل پوشه <code class="ltr" dir="ltr">.ua/</code> کپی یا symlink کنید:
+  <section class="chapter">
+    <h1>نقشهٔ شناختی و معماری <span class="ltr">tamnd/math2</span></h1>
+    <p>
+      مخزن <span class="ltr">tamnd/math2</span> یک گراف دانش نسخه‌بندی‌شده از ریاضیات است که بیش از ۲۲۲ هزار فایل دادهٔ شاردشده دارد
+      (<code dir="ltr">nodes/</code> با ۲۹٬۳۹۱ نود، <code dir="ltr">records/</code>، <code dir="ltr">registers/</code> و <code dir="ltr">prov/</code>).
+      این صفحه برای مرور سریع و بدون توکن روی گوشی و دسکتاپ ساخته شده و تمرکز آن فقط روی
+      <strong>لایهٔ کد، اسکیما، اسکریپت‌های اعتبارسنجی، گردش‌کارهای CI و مستندات</strong> است — یعنی همان جایی که مشارکت فنی واقعی اتفاق می‌افتد.
     </p>
-    <pre class="ltr" dir="ltr">mkdir -p /path/to/math2-intel/.ua
+    <p class="muted">
+      همهٔ خروجی‌ها از کامیت <code dir="ltr">35d5da104</code> گرفته شده‌اند و هیچ کلید، توکن یا ایمیلی در این مخزن عمومی وجود ندارد.
+    </p>
+    <div class="meta-line">
+      <span>مخزن اصلی: <a class="ltr" href="https://github.com/tamnd/math2" target="_blank" rel="noopener">tamnd/math2</a></span>
+      <span>فورک تمیز مشارکت: <a class="ltr" href="https://github.com/F1uxionF1uent/math2" target="_blank" rel="noopener">F1uxionF1uent/math2</a></span>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2>۱. کاوش تعاملی (۵ داشبورد استاتیک به ترتیب مطالعه)</h2>
+    <p class="muted">
+      اگر برای اولین بار با مخزن آشنا می‌شوید، به همین ترتیب جلو بروید: ابتدا تصویر کلان معماری، سپس توضیح لایه‌ای و تور آشنایی، و بعد جزئیات کد، فراخوانی‌ها و حافظه‌ها.
+    </p>
+
+    <ul class="item-list">
+      <li class="item">
+        <div class="item-head">
+          <span class="step-index">۰۱</span>
+          <h3 class="ltr">Archify</h3>
+          <span class="badge badge-native">خروجی رسمی استاتیک</span>
+        </div>
+        <p class="muted">دیاگرام معماری تأییدشده (۹ از ۹ بررسی موفق، صفر خطا و صفر تقاطع) با سه نمای تمرکز: جریان مشارکت، زنجیره ابزار <code dir="ltr">m2</code> و Lean، و ورود منابع.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="archify/index.html">باز کردن دیاگرام Archify</a>
+        </div>
+      </li>
+
+      <li class="item">
+        <div class="item-head">
+          <span class="step-index">۰۲</span>
+          <h3 class="ltr">Understand Anything</h3>
+          <span class="badge badge-custom">نمای استاتیک RTL سفارشی</span>
+        </div>
+        <p class="muted">ترجمهٔ معماری به ۶ لایهٔ مفهومی، ۳۴ گره، ۳۴ یال و یک تور ۶ مرحله‌ای برای مشارکت‌کنندهٔ تازه‌وارد. نسخهٔ رسمی به‌صورت سرور محلی Vite اجرا می‌شود و رابط فارسی ندارد؛ این نسخهٔ استاتیک برای مرور روان روی گوشی ساخته شده است.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="understand-anything/index.html">باز کردن داشبورد Understand Anything</a>
+        </div>
+      </li>
+
+      <li class="item">
+        <div class="item-head">
+          <span class="step-index">۰۳</span>
+          <h3 class="ltr">Graphify</h3>
+          <span class="badge badge-native">خروجی رسمی استاتیک</span>
+        </div>
+        <p class="muted">گراف خام AST حاصل از ۱۴۲ فایل کد، اسکیما و پیکربندی (۳٬۰۴۳ گره، ۳٬۱۴۱ یال و ۳۸۷ خوشه) برای کشف مکانیکی نمادها و وابستگی‌های میان‌فایلی.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="graphify/graph.html">باز کردن گراف Graphify</a>
+        </div>
+      </li>
+
+      <li class="item">
+        <div class="item-head">
+          <span class="step-index">۰۴</span>
+          <h3 class="ltr">codebase-memory-mcp</h3>
+          <span class="badge badge-custom">نمای استاتیک RTL سفارشی</span>
+        </div>
+        <p class="muted">خلاصهٔ ایندکس سریع C روی ۱۶۶ فایل (۸٬۱۹۵ گره و ۸٬۸۵۴ یال در ۲ ثانیه) شامل نقاط داغ، ردیابی معکوس <code dir="ltr">read_register</code> و وضعیت پوشش <code dir="ltr">Lean 4</code>. ابزار اصلی یک سرور CLI/MCP محلی است.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="codebase-memory/index.html">باز کردن نمای codebase-memory</a>
+        </div>
+      </li>
+
+      <li class="item">
+        <div class="item-head">
+          <span class="step-index">۰۵</span>
+          <h3 class="ltr">Mem0</h3>
+          <span class="badge badge-custom">نمای محلی RTL + داشبورد ابری</span>
+        </div>
+        <p class="muted">۱۲ حقیقت معماری و قانون مشارکت (<code dir="ltr">~id</code>، <code dir="ltr">mint</code> و <code dir="ltr">check_nodes.py</code>) در قالب محلی آفلاین، همگام‌شده با ۱۶ حافظهٔ اتمی در <span class="ltr">Mem0 Cloud</span> تحت <code dir="ltr">user_id: math2-repo</code>.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mem0/index.html">باز کردن حافظهٔ محلی</a>
+          <a class="btn" href="https://app.mem0.ai/dashboard" target="_blank" rel="noopener">داشبورد ابری Mem0</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="chapter">
+    <h2>۲. مراجع زندهٔ بیرونی (تأییدشده و بدون نیاز به ورود)</h2>
+    <p class="muted">
+      فقط سرویس‌هایی که هنگام بررسی زنده واقعاً به‌صورت عمومی و بدون لاگین برای <code dir="ltr">tamnd/math2</code> کار کردند اینجا نگه داشته شده‌اند:
+    </p>
+    <ul class="item-list">
+      <li class="item">
+        <div class="item-head"><h3 class="ltr">DeepWiki</h3><span class="badge badge-native">ایندکس‌شده</span></div>
+        <p class="muted">ویکی هوش مصنوعی آماده و ایندکس‌شده روی کامیت <code dir="ltr">35d5da</code> برای مطالعه و پرسش‌وپاسخ آنلاین.</p>
+        <div class="actions">
+          <a class="btn btn-primary ltr" href="https://deepwiki.com/tamnd/math2" target="_blank" rel="noopener">deepwiki.com/tamnd/math2</a>
+        </div>
+      </li>
+      <li class="item">
+        <div class="item-head"><h3 class="ltr">GitDiagram</h3><span class="badge badge-native">زنده</span></div>
+        <p class="muted">تولید و نمایش تعاملی دیاگرام Mermaid معماری مخزن بدون نیاز به ورود یا کلید API.</p>
+        <div class="actions">
+          <a class="btn ltr" href="https://gitdiagram.com/tamnd/math2" target="_blank" rel="noopener">gitdiagram.com/tamnd/math2</a>
+        </div>
+      </li>
+      <li class="item">
+        <div class="item-head"><h3 class="ltr">GitMCP</h3><span class="badge badge-native">زنده</span></div>
+        <p class="muted">سرور مستندات MCP زنده و قابل اتصال به دستیارهای هوش مصنوعی همراه با چت آنلاین روی مخزن.</p>
+        <div class="actions">
+          <a class="btn ltr" href="https://gitmcp.io/tamnd/math2" target="_blank" rel="noopener">gitmcp.io/tamnd/math2</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="chapter">
+    <h2>۳. اجرای داشبورد رسمی روی سیستم و گوشی</h2>
+    <p>
+      اگر کامپیوتر در دسترس دارید و می‌خواهید رابط رسمی <strong>Understand Anything</strong> (سرور محلی Vite) را اجرا کنید، توجه داشته باشید که فایل گراف واقعی در این مخزن در مسیر
+      <code dir="ltr">understand-anything/knowledge-graph.json</code> قرار دارد. آن را به مسیر <code dir="ltr">.ua/knowledge-graph.json</code> کپی یا پیوند دهید:
+    </p>
+    <pre dir="ltr">mkdir -p /path/to/math2-intel/.ua
 cp /path/to/math2-intel/understand-anything/knowledge-graph.json /path/to/math2-intel/.ua/knowledge-graph.json
 
 git clone https://github.com/Egonex-AI/Understand-Anything.git
 cd Understand-Anything
 pnpm install &amp;&amp; pnpm --filter @understand-anything/core build
 GRAPH_DIR=/path/to/math2-intel pnpm dev:dashboard</pre>
-    <ul style="font-size:0.88rem;color:var(--muted);margin:10px 0 0;padding-right:18px">
-      <li>در مرورگر سیستم، آدرس توکن‌دار چاپ‌شده در ترمینال (<code class="ltr" dir="ltr">http://127.0.0.1:5173/?token=...</code>) را باز کنید.</li>
-      <li>برای مشاهده روی <strong>گوشی</strong> در همان Wi-Fi (یا روی Tailscale)، به دستور بالا <code class="ltr" dir="ltr">-- --host</code> اضافه کنید (<code class="ltr" dir="ltr">GRAPH_DIR=/path/to/math2-intel pnpm dev:dashboard -- --host</code>) و در آدرس چاپ‌شده، فقط <code class="ltr" dir="ltr">127.0.0.1</code> را با IP محلی سیستم جایگزین کنید (بخش <code class="ltr" dir="ltr">?token=...</code> را حفظ کنید).</li>
-      <li><strong>codebase-memory-mcp:</strong> از طریق باینری محلی و سرویس CLI/MCP اجرا می‌شود؛ فایل‌های <code class="ltr" dir="ltr">codebase-memory/*.json|txt</code> خروجی‌های ثابت آن هستند.</li>
-      <li><strong>Mem0:</strong> داده‌های محلی در <code class="ltr" dir="ltr">mem0/mem0_local.db</code> و <code class="ltr" dir="ltr">mem0/memories.json</code>، و حافظه‌های زندهٔ ابری در <a class="ltr" href="https://app.mem0.ai/dashboard" target="_blank" rel="noopener">app.mem0.ai/dashboard</a> (<code class="ltr" dir="ltr">user_id: math2-repo</code>) قرار دارند.</li>
-    </ul>
+    <ol class="steps">
+      <li>در مرورگر دسکتاپ، دقیقاً آدرس توکن‌دار چاپ‌شده در ترمینال (<code dir="ltr">http://127.0.0.1:5173/?token=...</code>) را باز کنید.</li>
+      <li>برای باز کردن روی <strong>گوشی</strong> در همان شبکهٔ Wi-Fi (یا روی Tailscale)، به انتهای دستور آخر <code dir="ltr">-- --host</code> اضافه کنید (<code dir="ltr">GRAPH_DIR=/path/to/math2-intel pnpm dev:dashboard -- --host</code>) و در لینک چاپ‌شده فقط <code dir="ltr">127.0.0.1</code> را با IP محلی سیستم جایگزین کنید — بخش <code dir="ltr">?token=...</code> را دست‌نخورده نگه دارید.</li>
+      <li>برای <strong>codebase-memory-mcp</strong>، باینری محلی روی سیستم اجرا می‌شود و سرویس CLI/MCP زنده ارائه می‌دهد؛ برای <strong>Mem0</strong> هم پایگاه محلی در <code dir="ltr">mem0/mem0_local.db</code> و نسخهٔ زندهٔ ابری در <a class="inline-link ltr" href="https://app.mem0.ai/dashboard" target="_blank" rel="noopener">app.mem0.ai/dashboard</a> در دسترس است.</li>
+    </ol>
   </section>
 
-  <h2 style="margin-top:28px;font-size:1.1rem;color:var(--accent)">اجرای محلی بدون توکن LLM</h2>
-  <pre class="ltr">git clone https://github.com/F1uxionF1uent/math2-intel.git &amp;&amp; cd math2-intel &amp;&amp; python3 -m http.server 8000</pre>
+  <section class="chapter">
+    <h2>۴. داده‌های خام و اجرای استاتیک آفلاین</h2>
+    <p class="muted">تمام فایل‌های زیر را می‌توانید بدون هیچ کلید API مستقیم دانلود کنید یا کل هاب را روی سیستم خودتان سرو کنید:</p>
+    <ul class="raw-list">
+      <li><span class="ltr">archify/math2.architecture.json</span><a class="ltr" href="archify/math2.architecture.json">دریافت JSON IR</a></li>
+      <li><span class="ltr">understand-anything/knowledge-graph.json</span><a class="ltr" href="understand-anything/knowledge-graph.json">دریافت گراف</a></li>
+      <li><span class="ltr">graphify/GRAPH_REPORT.md · graph.json</span><span style="display:flex;gap:12px"><a class="ltr" href="graphify/GRAPH_REPORT.md">گزارش</a><a class="ltr" href="graphify/graph.json">JSON</a></span></li>
+      <li><span class="ltr">codebase-memory/summary.json · coverage.txt</span><span style="display:flex;gap:12px"><a class="ltr" href="codebase-memory/summary.json">summary</a><a class="ltr" href="codebase-memory/coverage.txt">coverage</a></span></li>
+      <li><span class="ltr">codebase-memory/architecture.txt · trace</span><span style="display:flex;gap:12px"><a class="ltr" href="codebase-memory/architecture.txt">architecture</a><a class="ltr" href="codebase-memory/trace_read_register.txt">trace</a></span></li>
+      <li><span class="ltr">mem0/memories.json · mem0_local.db</span><span style="display:flex;gap:12px"><a class="ltr" href="mem0/memories.json">JSON</a><a class="ltr" href="mem0/mem0_local.db">SQLite</a></span></li>
+    </ul>
+    <pre dir="ltr">git clone https://github.com/F1uxionF1uent/math2-intel.git &amp;&amp; cd math2-intel &amp;&amp; python3 -m http.server 8000</pre>
+  </section>
 
   <footer>
-    مخزن اصلی: <a class="ltr" href="https://github.com/tamnd/math2">tamnd/math2</a> ·
-    فورک مشارکت: <a class="ltr" href="https://github.com/F1uxionF1uent/math2">F1uxionF1uent/math2</a>
+    ساخته‌شده برای مرور سبک و خوانای <a class="ltr" href="https://github.com/tamnd/math2" target="_blank" rel="noopener">tamnd/math2</a> ·
+    میزبانی‌شده روی <a class="ltr" href="https://github.com/F1uxionF1uent/math2-intel" target="_blank" rel="noopener">F1uxionF1uent/math2-intel</a>
   </footer>
 </main>
+<script>
+  const btn = document.getElementById("themeBtn");
+  const saved = localStorage.getItem("math2-intel-theme");
+  if (saved === "light") document.body.classList.add("light");
+  btn.addEventListener("click", () => {
+    document.body.classList.toggle("light");
+    localStorage.setItem("math2-intel-theme", document.body.classList.contains("light") ? "light" : "dark");
+  });
+</script>
 </body>
 </html>
