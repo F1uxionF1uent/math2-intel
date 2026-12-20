@@ -25,6 +25,37 @@ Then open `http://localhost:8000`.
 | `codebase-memory/` | `codebase-memory-mcp` (`0.13.0`) | `index.html` (interactive RTL dashboard), `summary.json`, `architecture.txt`, `graph_schema.txt`, `coverage.txt`, `trace_read_register.txt` |
 | `mem0/` | Mem0 (local + [Cloud Dashboard](https://app.mem0.ai/dashboard)) | `index.html` (interactive RTL dashboard), `memories.json`, `mem0_local.db` (12 local facts / **16 atomic cloud memories** under `user_id: math2-repo`) |
 
+## Static vs. Official Local Dashboards (داشبوردهای استاتیک در برابر رسمیِ محلی)
+
+| Tool | What Is Hosted Here | Status / Official Dashboard |
+|---|---|---|
+| **Graphify** | `graphify/graph.html` | **Native static HTML** emitted directly by Graphify |
+| **Archify** | `archify/index.html` | **Native static HTML** (9/9 verified) emitted directly by Archify CLI |
+| **Understand Anything** | `understand-anything/index.html` | **Custom static RTL export** (the official UI runs as a local Vite dev server, not static, and has no Persian UI yet) |
+| **codebase-memory-mcp** | `codebase-memory/index.html` | **Custom static RTL snapshot** of exported JSON/TXT reports (official tool is a local CLI/MCP server) |
+| **Mem0** | `mem0/index.html` | **Custom static RTL viewer** over `mem0/memories.json` & `mem0/mem0_local.db`, plus live [Mem0 Cloud Dashboard](https://app.mem0.ai/dashboard) (`user_id: math2-repo`) |
+| **Repowise** | External link | Optional local server via `repowise init --yes --no-prose` and `repowise serve`, or hosted at [repowise.dev](https://repowise.dev) |
+
+## Run the Official Local Dashboards (اجرای داشبورد رسمی روی سیستم و گوشی)
+
+The actual graph file in this repo lives at **`understand-anything/knowledge-graph.json`**. Copy (or symlink) it into `.ua/` before starting the official Understand Anything Vite dashboard:
+
+```bash
+mkdir -p /path/to/math2-intel/.ua
+cp /path/to/math2-intel/understand-anything/knowledge-graph.json /path/to/math2-intel/.ua/knowledge-graph.json
+
+git clone https://github.com/Egonex-AI/Understand-Anything.git
+cd Understand-Anything
+pnpm install && pnpm --filter @understand-anything/core build
+GRAPH_DIR=/path/to/math2-intel pnpm dev:dashboard
+```
+
+- Open the printed tokenized URL (`http://127.0.0.1:5173/?token=...`) in your desktop browser.
+- **On a phone** (same Wi-Fi or Tailscale): append `-- --host` (`GRAPH_DIR=/path/to/math2-intel pnpm dev:dashboard -- --host`) and replace `127.0.0.1` with your computer's local IP while keeping `?token=...`.
+- **codebase-memory-mcp**: run locally via its CLI/MCP binary; `codebase-memory/index.html` here is a static snapshot of exported JSON/TXT reports.
+- **Mem0**: offline files are `mem0/mem0_local.db` & `mem0/memories.json`; live cloud memories are at [app.mem0.ai/dashboard](https://app.mem0.ai/dashboard) (`user_id: math2-repo`).
+- **Repowise**: optional local dashboard via `repowise init --yes --no-prose` and `repowise serve` (local ports), or hosted [repowise.dev](https://repowise.dev).
+
 ## External Live References (مراجع زندهٔ بیرونی)
 
 | Site | Link | Description |
