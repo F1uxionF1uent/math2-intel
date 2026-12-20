@@ -106,6 +106,40 @@
   .edge-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
   .edge-table th, .edge-table td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: right; }
   .edge-table th { color: var(--accent); background: var(--panel-2); }
+
+  /* Mobile 375px horizontal overflow fix */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  header, nav.tabs, main, .layout, .layer-section, .node-grid, .node-card, .tour-card, aside.inspector, .toolbar {
+    min-width: 0;
+    max-width: 100%;
+  }
+  header, nav.tabs, .toolbar, .layer-header, .node-meta { flex-wrap: wrap; }
+  pre, code {
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  a, .ltr, .pill, .badge, .edge-list li, .tour-card p {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  input[type="search"] { min-width: 0; width: 100%; }
+  .scroll-box {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  @media (max-width: 600px) {
+    header, nav.tabs { padding-left: 14px; padding-right: 14px; }
+    main { padding: 14px 12px 40px; }
+    .layer-section, .tour-card, aside.inspector { padding: 12px; }
+    .node-grid { grid-template-columns: 1fr; }
+    .tour-card { flex-direction: column; gap: 10px; }
+    .edge-table th, .edge-table td { padding: 7px 6px; font-size: 0.78rem; }
+  }
 </style>
 </head>
 <body>
@@ -129,7 +163,7 @@
     <details style="margin-top:8px">
       <summary style="cursor:pointer;color:var(--accent);font-weight:700">راهنمای اجرای داشبورد رسمی روی کامپیوتر و گوشی</summary>
       <p style="margin:8px 0 6px;color:var(--muted)">فایل گراف این مخزن در مسیر <code class="ltr" dir="ltr">understand-anything/knowledge-graph.json</code> است. ابتدا آن را در <code class="ltr" dir="ltr">.ua/</code> کپی کنید:</p>
-      <pre class="ltr" dir="ltr" style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px;overflow-x:auto;font-size:0.8rem;margin:0">mkdir -p /path/to/math2-intel/.ua
+      <pre class="ltr" dir="ltr" style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-width:100%;font-size:0.8rem;margin:0">mkdir -p /path/to/math2-intel/.ua
 cp /path/to/math2-intel/understand-anything/knowledge-graph.json /path/to/math2-intel/.ua/knowledge-graph.json
 git clone https://github.com/Egonex-AI/Understand-Anything.git
 cd Understand-Anything
@@ -287,7 +321,7 @@ function renderTour() {
 function renderEdges() {
   const el = document.getElementById("tab-edges");
   el.innerHTML = `
-    <div class="layer-section" style="overflow-x:auto">
+    <div class="layer-section scroll-box">
       <table class="edge-table">
         <thead><tr><th>مبدأ</th><th>نوع یال</th><th>مقصد</th><th>توضیح</th></tr></thead>
         <tbody>
