@@ -25,6 +25,16 @@ Then open `http://localhost:8000`.
 | `codebase-memory/` | `codebase-memory-mcp` (`0.13.0`) | `index.html` (interactive RTL dashboard), `summary.json`, `architecture.txt`, `graph_schema.txt`, `coverage.txt`, `trace_read_register.txt` |
 | `mem0/` | Mem0 (local + [Cloud Dashboard](https://app.mem0.ai/dashboard)) | `index.html` (interactive RTL dashboard), `memories.json`, `mem0_local.db` (12 local facts / **16 atomic cloud memories** under `user_id: math2-repo`) |
 
+## External Live References (مراجع زندهٔ بیرونی)
+
+| Site | Link | Description |
+|---|---|---|
+| **DeepWiki** | [deepwiki.com/tamnd/math2](https://deepwiki.com/tamnd/math2) | AI-generated repository wiki *(already indexed)* |
+| **GitDiagram** | [gitdiagram.com/tamnd/math2](https://gitdiagram.com/tamnd/math2) | Interactive architecture diagram |
+| **GitMCP** | [gitmcp.io/tamnd/math2](https://gitmcp.io/tamnd/math2) | Live remote MCP server for the repo |
+| **Gitingest** | [gitingest.com/tamnd/math2](https://gitingest.com/tamnd/math2) | Text digest ready for AI chat |
+| **uithub** | [uithub.com/tamnd/math2](https://uithub.com/tamnd/math2) | Filterable LLM-ready repo view |
+
 ## Related Repositories
 
 - Upstream: [`tamnd/math2`](https://github.com/tamnd/math2)
