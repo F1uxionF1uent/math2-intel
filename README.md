@@ -56,13 +56,11 @@ GRAPH_DIR=/path/to/math2-intel pnpm dev:dashboard
 
 ## External Live References (مراجع زندهٔ بیرونی)
 
-Only publicly working, zero-login references verified live for `tamnd/math2`:
+Publicly working, zero-login reference verified live for `tamnd/math2`:
 
 | Site | Link | Verified Live Status |
 |---|---|---|
 | **DeepWiki** | [deepwiki.com/tamnd/math2](https://deepwiki.com/tamnd/math2) | Indexed (`Last indexed: 19 December 2026`, `35d5da`) |
-| **GitDiagram** | [gitdiagram.com/tamnd/math2](https://gitdiagram.com/tamnd/math2) | Live interactive Mermaid architecture diagram |
-| **GitMCP** | [gitmcp.io/tamnd/math2](https://gitmcp.io/tamnd/math2) | Live remote MCP documentation server & chat |
 
 ## Related Repositories
 
