@@ -2,202 +2,212 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>codebase-memory-mcp Dashboard — tamnd/math2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>codebase-memory-mcp — tamnd/math2 (Deep Analysis)</title>
 <style>
   :root {
     --bg: #0b1020; --panel: #131a30; --panel-2: #19223d; --border: #2a355b;
-    --text: #e8ecf7; --muted: #9aa7c7; --accent: #6aa9ff; --green: #3ddc97; --amber: #f7b955; --rose: #ff6b81;
-  }
-  body.light {
-    --bg: #f4f6fb; --panel: #ffffff; --panel-2: #eef2fa; --border: #d5dceb;
-    --text: #161d2e; --muted: #52607e; --accent: #2563eb; --green: #0d9488; --amber: #b45309; --rose: #be123c;
+    --text: #e8ecf7; --muted: #9aa7c7; --accent: #6aa9ff; --green: #3ddc97;
+    --amber: #f7b955; --rose: #ff6b81;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.65;
+  html, body {
+    margin: 0; padding: 0; max-width: 100%; overflow-x: hidden;
+    font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
   }
-  .ltr { direction: ltr; unicode-bidi: embed; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  a { color: var(--accent); }
+  code, pre, .ltr {
+    direction: ltr; unicode-bidi: embed;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  code {
+    background: #1b2544; padding: 1px 6px; border-radius: 5px;
+    font-size: 0.85em; word-break: break-word; overflow-wrap: anywhere;
+  }
   header {
-    padding: 20px 22px; border-bottom: 1px solid var(--border); background: var(--panel);
-    display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+    padding: 18px 16px; border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #10172b 0%, #162140 100%);
   }
-  header h1 { margin: 0; font-size: 1.3rem; }
-  .sub { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
-  .btn {
-    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-    padding: 7px 12px; border-radius: 9px; cursor: pointer; text-decoration: none; font-size: 0.84rem; font-family: inherit;
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 1.25rem; }
+  header .sub { color: var(--muted); font-size: 0.88rem; margin: 0 0 12px; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: var(--panel-2); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 999px; font-size: 0.8rem;
   }
-  main { max-width: 1180px; margin: 0 auto; padding: 20px 18px 52px; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
-  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
-  .kpi .val { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
-  .kpi .lbl { font-size: 0.82rem; color: var(--muted); }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-  @media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
-  section.card {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-    padding: 16px; margin-bottom: 16px;
-  }
-  section.card h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--accent); }
-  .bar-row { display: grid; grid-template-columns: 135px 1fr 56px; gap: 10px; align-items: center; margin-bottom: 7px; font-size: 0.82rem; }
-  .track { height: 10px; background: var(--panel-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
-  .fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); }
-  .fill.amber { background: linear-gradient(90deg, var(--amber), var(--rose)); }
-  input[type="search"] {
-    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 10px; padding: 8px 12px; width: 100%; max-width: 340px; margin-bottom: 12px; font-family: inherit;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-  th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: right; }
-  th { color: var(--accent); background: var(--panel-2); }
-  .trace-box { display: flex; flex-direction: column; gap: 10px; }
-  .trace-step {
-    background: var(--panel-2); border: 1px solid var(--border); border-right: 4px solid var(--green);
-    border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  }
-  .badge { font-size: 0.74rem; padding: 2px 9px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); color: var(--amber); }
-  pre {
-    background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
-    padding: 12px; overflow-x: auto; font-size: 0.76rem; max-height: 260px; margin: 0;
-  }
-
-  /* Mobile 375px horizontal overflow fix */
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { max-width: 100%; overflow-x: hidden; }
-  header, main, .kpis, .kpi, .two, section.card, .bar-row, .trace-box, .trace-step {
-    min-width: 0;
-    max-width: 100%;
-  }
-  header, .trace-step { flex-wrap: wrap; }
-  pre, code {
-    white-space: pre-wrap;
-    word-break: break-word;
-    overflow-wrap: anywhere;
-    max-width: 100%;
-  }
-  a, .ltr, .badge, th, td, .bar-row {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-  input[type="search"] { min-width: 0; max-width: 100%; }
-  .scroll-box {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
+  .pill strong { color: var(--accent); }
+  .pill.badge-static { border-color: #f7b95566; color: var(--amber); }
+  .back { display: inline-block; margin-bottom: 8px; font-size: 0.86rem; text-decoration: none; }
+  nav.tabs {
+    display: flex; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--border);
+    background: var(--panel); overflow-x: auto; max-width: 100%;
     -webkit-overflow-scrolling: touch;
   }
-  @media (max-width: 600px) {
-    header { padding: 14px; }
-    main { padding: 14px 12px 40px; }
-    section.card { padding: 12px; }
-    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .bar-row { grid-template-columns: minmax(0, 100px) minmax(0, 1fr) 44px; gap: 6px; font-size: 0.76rem; }
-    th, td { padding: 6px; font-size: 0.78rem; }
+  .tab-btn {
+    flex: 0 0 auto; background: transparent; color: var(--muted);
+    border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px;
+    cursor: pointer; font-family: inherit; font-size: 0.88rem; min-height: 40px;
+  }
+  .tab-btn.active {
+    background: var(--accent); color: #081020; border-color: var(--accent); font-weight: 700;
+  }
+  main { padding: 18px 16px 48px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; margin-bottom: 12px; min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 1rem; }
+  .meta { color: var(--muted); font-size: 0.8rem; margin-bottom: 8px; }
+  .detail {
+    margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);
+    font-size: 0.86rem;
+  }
+  .detail strong { color: var(--accent); }
+  .detail.warn strong { color: var(--rose); }
+  .detail.ok strong { color: var(--green); }
+  .banner {
+    background: var(--panel); border: 1px solid var(--border);
+    border-right: 4px solid var(--amber); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 16px; font-size: 0.88rem;
+  }
+  .scroll-box {
+    max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    background: #070b16; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; margin-top: 8px;
+  }
+  .scroll-box pre {
+    margin: 0; direction: ltr; text-align: left; font-size: 0.78rem;
+    line-height: 1.5; white-space: pre;
+  }
+  footer {
+    border-top: 1px solid var(--border); padding: 16px;
+    text-align: center; color: var(--muted); font-size: 0.8rem;
   }
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <h1>codebase-memory-mcp — <span class="ltr">tamnd/math2</span></h1>
-    <div class="sub">نسخه <span class="ltr">v0.13.0</span> · کامیت <span class="ltr">35d5da104</span> · نمای استاتیک ایندکس لایه غیراشاردشده</div>
-  </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn" id="theme-btn">تغییر تم</button>
-    <a class="btn ltr" href="summary.json">summary.json</a>
-    <a class="btn" href="../index.html">بازگشت به هاب</a>
+  <div class="wrap">
+    <a class="back" href="../">→ بازگشت به هاب اصلی math2-intel</a>
+    <h1><code>codebase-memory-mcp</code> — <span class="ltr">tamnd/math2</span></h1>
+    <p class="sub">اسنپ‌شات استاتیک غنی‌شده از تحلیل تاثیر نقاط داغ، ردیابی <code>read_register</code>، شفاف‌سازی ۷ خطای کاذب و پیامدهای partial-parse در Lean 4</p>
+    <div class="badge-row">
+      <span class="pill"><strong>166</strong> فایل ایندکس‌شده</span>
+      <span class="pill"><strong>8,195</strong> گره</span>
+      <span class="pill"><strong>8,854</strong> یال</span>
+      <span class="pill"><strong>2,013 ms</strong> زمان ایندکس</span>
+      <span class="pill badge-static">اسنپ‌شات استاتیک (ابزار رسمی: CLI / MCP محلی)</span>
+    </div>
   </div>
 </header>
-<main>
-<div id="cbm-static-badge" style="background:rgba(247,185,85,0.10);border:1px solid rgba(247,185,85,0.4);border-radius:10px;padding:9px 14px;font-size:0.84rem;margin-bottom:14px">
-  <strong>نمای استاتیک سفارشی:</strong> ابزار رسمی <code class="ltr" dir="ltr">codebase-memory-mcp</code> یک سرور CLI/MCP محلی است؛ این صفحه گزارش‌های خروجی‌شده (<code class="ltr" dir="ltr">summary.json</code>، <code class="ltr" dir="ltr">architecture.txt</code>، <code class="ltr" dir="ltr">coverage.txt</code> و <code class="ltr" dir="ltr">trace_read_register.txt</code>) را به‌صورت آفلاین نمایش می‌دهد.
-</div>
-  <div class="kpis" id="kpis"></div>
 
-  <div class="two">
-    <section class="card">
-      <h2>توزیع زبان‌ها</h2>
-      <div id="lang-bars"></div>
-    </section>
-    <section class="card">
-      <h2>ردیابی معکوس <span class="ltr">read_register</span> (عمق ۲)</h2>
-      <div class="trace-box" id="trace-box"></div>
-    </section>
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="hotspots">نقاط داغ و تحلیل تاثیر</button>
+  <button class="tab-btn" data-tab="trace">ردیابی read_register</button>
+  <button class="tab-btn" data-tab="lean">Lean 4 و ۷ false-positive</button>
+  <button class="tab-btn" data-tab="raw">گزارش‌های خام</button>
+</nav>
+
+<main class="wrap">
+  <div class="banner">
+    <strong>استاتیک در برابر CLI/MCP محلی:</strong> ابزار رسمی <code>codebase-memory-mcp</code> (نسخه <code>0.13.0</code>) یک سرور محلی CLI/MCP است. این صفحه خروجی‌های خام (<a href="summary.json"><code>summary.json</code></a>، <a href="coverage.txt"><code>coverage.txt</code></a>، <a href="architecture.txt"><code>architecture.txt</code></a>) را با تحلیل معنایی عمیق نمایش می‌دهد.
   </div>
 
-  <div class="two">
-    <section class="card">
-      <h2>انواع گره‌ها (<span class="ltr">node_labels</span>)</h2>
-      <div id="node-bars"></div>
-    </section>
-    <section class="card">
-      <h2>انواع یال‌ها (<span class="ltr">edge_types</span>)</h2>
-      <div id="edge-bars"></div>
-    </section>
-  </div>
-
-  <section class="card">
-    <h2>نقاط ورود و نقاط داغ (<span class="ltr">entry_points &amp; hotspots</span>)</h2>
-    <input type="search" id="sym-search" placeholder="فیلتر بر اساس نام نماد یا مسیر..." />
-    <div class="scroll-box"><table>
-      <thead><tr><th>نوع</th><th>نماد / مسیر</th><th>شاخص</th></tr></thead>
-      <tbody id="sym-table"></tbody>
-    </table></div>
+  <section id="tab-hotspots" class="panel active">
+    <h2>۶ نقطه داغ اصلی (Hotspots by fan_in)</h2>
+    <div id="hotspots-list"></div>
   </section>
 
-  <section class="card">
-    <h2>بازرس پوشش ایندکس (<span class="ltr">coverage.txt</span>)</h2>
-    <p class="sub" style="margin-top:0">۷ فایل Lean 4 (<code class="ltr">4.2%</code>) به‌صورت <code class="ltr">parse_partial</code> ثبت شده‌اند و ۷ فراخوانی حل‌نشده مربوط به عملگر <code class="ltr">__truediv__</code> روی <code class="ltr">pathlib.Path</code> در پایتون است.</p>
-    <pre class="ltr" id="cov-pre"></pre>
+  <section id="tab-trace" class="panel">
+    <h2>ردیابی فراخوانندگان معکوس: <code>check_nodes.read_register</code></h2>
+    <div id="trace-box"></div>
+    <div class="card">
+      <h3>خروجی خام <code>trace_read_register.txt</code></h3>
+      <div class="scroll-box"><pre id="raw-trace"></pre></div>
+    </div>
+  </section>
+
+  <section id="tab-lean" class="panel">
+    <div class="card">
+      <h3>توضیح ۷ «فراخوانی حل‌نشده» (Unresolved Calls = 0 خطای واقعی)</h3>
+      <p>هر ۷ مورد گزارش‌شده در <code>coverage.txt</code> مربوط به عملگر تقسیم مسیر <code>pathlib.Path.__truediv__</code> (<code>/</code>) با دلیل <code>operator_method_not_in_registry</code> در اسکریپت‌های <code>check_nodes.py</code> (۱ مورد)، <code>check_curricula.py</code> (۳ مورد) و <code>check_reviews.py</code> (۳ مورد) هستند. این موارد <strong>false-positive ابزار tree-sitter</strong> هستند، نه توابع گم‌شده.</p>
+    </div>
+    <div id="lean-box"></div>
+  </section>
+
+  <section id="tab-raw" class="panel">
+    <div class="card">
+      <h3><code>architecture.txt</code></h3>
+      <div class="scroll-box"><pre id="raw-arch"></pre></div>
+    </div>
+    <div class="card">
+      <h3><code>coverage.txt</code></h3>
+      <div class="scroll-box"><pre id="raw-cov"></pre></div>
+    </div>
+    <div class="card">
+      <h3><code>graph_schema.txt</code></h3>
+      <div class="scroll-box"><pre id="raw-schema"></pre></div>
+    </div>
   </section>
 </main>
+
+<footer>
+  منبع: <code>codebase-memory-mcp 0.13.0</code> روی لایه غیرشاردشده <code>tamnd/math2</code> (کامیت <code>35d5da104</code>).
+</footer>
+
 <script>
-const P = {"summary": {"tool": "codebase-memory-mcp", "version": "0.13.0", "repo": "tamnd/math2", "commit": "35d5da104", "scope": "Non-sharded layer (171 staged files; 166 indexed; excludes records/, registers/, nodes/, prov/)", "index_time_ms": 2013, "nodes": 8195, "edges": 8854, "languages": {"YAML": 121, "Python": 11, "TOML": 2, "Bash": 1}, "parse_partial_count": 7, "parse_partial_pct": 4.2, "unresolved_calls_count": 7, "entry_points": [".github/scripts/check_nodes.py:main", ".github/scripts/check_curricula.py:main", ".github/scripts/check_reviews.py:main", ".github/scripts/gen_edges.py:main", "compute/AAY/AAYEQE/check.py:main", "scripts/link_items.py:main"], "top_hotspots": [{"symbol": "check_nodes.check", "fan_in": 15}, {"symbol": "check_nodes.provisional_errors", "fan_in": 3}, {"symbol": "compute.AAY.AAYEQE.check.main", "fan_in": 3}, {"symbol": "link_items.key", "fan_in": 2}, {"symbol": "check_curricula.item_errors", "fan_in": 2}, {"symbol": "check_curricula.schema_errors", "fan_in": 2}], "trace_read_register_inbound": [{"caller": "check_nodes.register_errors", "hop": 1}, {"caller": "check_reviews.main", "hop": 1}, {"caller": "check_nodes.check", "hop": 2}]}, "node_labels": [{"label": "Variable", "count": 7567}, {"label": "File", "count": 163}, {"label": "Module", "count": 163}, {"label": "Section", "count": 90}, {"label": "Function", "count": 87}, {"label": "Method", "count": 60}, {"label": "Folder", "count": 34}, {"label": "Class", "count": 19}, {"label": "Package", "count": 6}, {"label": "Process", "count": 2}, {"label": "Route", "count": 2}, {"label": "Branch", "count": 1}, {"label": "Project", "count": 1}], "edge_types": [{"label": "DEFINES", "count": 8106}, {"label": "CALLS", "count": 199}, {"label": "CONTAINS_FILE", "count": 163}, {"label": "USAGE", "count": 146}, {"label": "DEFINES_METHOD", "count": 55}, {"label": "WRITES", "count": 40}, {"label": "REFERENCES_FILE", "count": 39}, {"label": "CONTAINS_FOLDER", "count": 29}, {"label": "MENTIONS", "count": 26}, {"label": "TESTS", "count": 19}, {"label": "IMPORTS", "count": 8}, {"label": "SEMANTICALLY_RELATED", "count": 8}, {"label": "DEPENDS_ON", "count": 6}, {"label": "SPAWNS", "count": 4}, {"label": "TESTS_FILE", "count": 3}, {"label": "HTTP_CALLS", "count": 2}, {"label": "HAS_BRANCH", "count": 1}], "raw": {"architecture": "project: tmp-math2_graphify_src\ntotal_nodes: 8195\ntotal_edges: 8854\nnode_labels: 13  (cols: label count)\n  Variable 7567\n  File 163\n  Module 163\n  Section 90\n  Function 87\n  Method 60\n  Folder 34\n  Class 19\n  Package 6\n  Process 2\n  Route 2\n  Branch 1\n  Project 1\nedge_types: 17  (cols: type count)\n  DEFINES 8106\n  CALLS 199\n  CONTAINS_FILE 163\n  USAGE 146\n  DEFINES_METHOD 55\n  WRITES 40\n  REFERENCES_FILE 39\n  CONTAINS_FOLDER 29\n  MENTIONS 26\n  TESTS 19\n  IMPORTS 8\n  SEMANTICALLY_RELATED 8\n  DEPENDS_ON 6\n  SPAWNS 4\n  TESTS_FILE 3\n  HTTP_CALLS 2\n  HAS_BRANCH 1\nlanguages: 4  (cols: language files)\n  YAML 121\n  Python 11\n  TOML 2\n  Bash 1\npackages: 6  (cols: name nodes fan_in fan_out)\n  attrs 1 0 0\n  jsonschema 1 0 0\n  jsonschema-specifications 1 0 0\n  pyyaml 1 0 0\n  referencing 1 0 0\n  rpds-py 1 0 0\nentry_points: 6  (cols: qn file)\n  tmp-math2_graphify_src.github.scripts.check_curricula.main .github/scripts/check_curricula.py\n  tmp-math2_graphify_src.github.scripts.check_nodes.main .github/scripts/check_nodes.py\n  tmp-math2_graphify_src.github.scripts.check_reviews.main .github/scripts/check_reviews.py\n  tmp-math2_graphify_src.github.scripts.gen_edges.main .github/scripts/gen_edges.py\n  tmp-math2_graphify_src.compute.AAY.AAYEQE.check.main compute/AAY/AAYEQE/check.py\n  tmp-math2_graphify_src.scripts.link_items.main scripts/link_items.py\nroutes: 2  (cols: method path handler)\n  - /work/certificate -\n  GET https://storage.googleapis.com/gvisor/releases/release/{}/{}/gvisor.tar.bz2 -\nhotspots: 10  (cols: qn fan_in)\n  tmp-math2_graphify_src.github.scripts.check_nodes.check 15\n  builtins.list.append 15\n  builtins.len 14\n  builtins.print 6\n  tmp-math2_graphify_src.github.scripts.check_nodes.provisional_errors 3\n  tmp-math2_graphify_src.compute.AAY.AAYEQE.check.main 3\n  tmp-math2_graphify_src.scripts.link_items.key 2\n  tmp-math2_graphify_src.github.scripts.check_curricula.item_errors 2\n  tmp-math2_graphify_src.github.scripts.check_curricula.schema_errors 2\n  tmp-math2_graphify_src.github.scripts.check_nodes.main 2\nboundaries: 10  (cols: from to calls)\n  scripts list 13\n  scripts len 10\n  scripts str 7\n  AAY list 6\n  scripts print 4\n  test Math2 3\n  AAY int 2\n  AAY len 2\n  scripts int 2\n  link_items len 2\nlayers: 12  (cols: name layer reason)\n  - api \"has HTTP route definitions\"\n  AAY entry \"has entry points, only outbound calls\"\n  Math2 leaf \"only inbound calls, no outbound\"\n  com/gvisor/releases/release/{}/{}/gvisor api \"has HTTP route definitions\"\n  int core \"high fan-in (4 in, 0 out)\"\n  len core \"high fan-in (14 in, 0 out)\"\n  link_items entry \"has entry points, only outbound calls\"\n  list core \"high fan-in (19 in, 0 out)\"\n  print core \"high fan-in (4 in, 0 out)\"\n  scripts entry \"has entry points, only outbound calls\"\n  str core \"high fan-in (7 in, 0 out)\"\n  test entry \"only outbound calls\"\nclusters: 12  (cols: id label members cohesion top_nodes packages edge_types)\n  11 github 23 0.6129 append;len;print;subgroups;review_errors len;print;list;compute;github CALLS\n  44 github 18 0.7045 check;write;register;test_good_nodes;test_tag_not_in_register github CALLS\n  10 github 14 0.6774 str;run_check;main;write;schema_errors github;str CALLS\n  49 github 11 0.7692 errors_for;test_each_kind_is_valid;test_each_kind_needs_its_fields;test_statement_needs_role;test_field_of_another_kind github CALLS\n  16 scripts 8 0.5714 key;read_nodes;main;pick;link_file dict;scripts CALLS\n  55 github 7 0.8 run_check;write;test_good;test_errors;test_path github CALLS\n  5 lean 6 1 propagate;run;rup;check;find lean CALLS\n  12 github 6 0.75 int;compose;read_sty;arg_count;test_same_macros int;range;compute;github CALLS\n  19 lean 5 1 evalBox;checkFrom;Box.add;Box.mul;check lean CALLS\n  1 lean 4 1 value;value_neg;value_zero;propagate_sound lean CALLS\n  30 lean 3 1 sound;prime_1000003;checkFrom_sound lean CALLS\n  52 lean 3 1 checkFrom;Step.valid;check lean CALLS\nfile_tree_refs: 7  (cols: id prefix)\n  0 topics/skeletons/\n  1 manifests/ingest/\n  2 .github/workflows/\n  3 .github/scripts/\n  4 .github/actions/\n  5 .github/ISSUE_TEMPLATE/\n  6 lean/Math2/Cert/\nfile_tree_ref_rule: @N+suffix=prefix+suffix\nfile_tree: 197  (cols: path type children)\n  .github dir 7\n  .github/ISSUE_TEMPLATE dir 4\n  @5+config.yml file 0\n  @5+fidelity.yml file 0\n  @5+new-node.yml file 0\n  @5+node-error.yml file 0\n  .github/PULL_REQUEST_TEMPLATE.md file 0\n  .github/actions dir 3\n  @4+arxiv-records dir 1\n  @4+arxiv-records/action.yml file 0\n  @4+lean dir 1\n  @4+lean/action.yml file 0\n  @4+m2 dir 1\n  @4+m2/action.yml file 0\n  .github/dependabot.yml file 0\n  .github/scripts dir 10\n  @3+check_curricula.py file 0\n  @3+check_nodes.py file 0\n  @3+check_reviews.py file 0\n  @3+gen_edges.py file 0\n  @3+requirements.txt file 0\n  @3+test_check_curricula.py file 0\n  @3+test_check_nodes.py file 0\n  @3+test_check_reviews.py file 0\n  @3+test_macros.py file 0\n  @3+test_schema.py file 0\n  .github/workflows dir 10\n  @2+audit.yml file 0\n  @2+bump.yml file 0\n  @2+check.yml file 0\n  @2+codeql.yml file 0\n  @2+compute.yml file 0\n  @2+import.yml file 0\n  @2+mint.yml file 0\n  @2+pages.yml file 0\n  @2+release.yml file 0\n  @2+scorecard.yml file 0\n  .github/zizmor.yml file 0\n  ATTRIBUTION.md file 0\n  CONTRIBUTING.md file 0\n  CURATION.md file 0\n  README.md file 0\n  REUSE.toml file 0\n  compute dir 1\n  compute/AAY dir 1\n  compute/AAY/AAYEQE dir 1\n  compute/AAY/AAYEQE/check.py file 0\n  corpus dir 1\n  corpus/plan.yaml file 0\n  lean dir 5\n  lean/Math2 dir 2\n  lean/Math2.lean file 0\n  lean/Math2/Cert dir 3\n  @6+Interval.lean file 0\n  @6+LRAT.lean file 0\n  @6+Pratt.lean file 0\n  lean/Math2/Meta dir 2\n  lean/Math2/Meta/Attr.lean file 0\n  lean/Math2/Meta/Match.lean file 0\n  lean/lake-manifest.json file 0\n  lean/lakefile.toml file 0\n  lean/test dir 2\n  lean/test/Math2Test dir 1\n  lean/test/Math2Test.lean file 0\n  lean/test/Math2Test/Cert.lean file 0\n  macros dir 1\n  macros/m2.katex.json file 0\n  manifests dir 6\n  manifests/images.yaml file 0\n  manifests/ingest dir 28\n  @1+active_calculus.yaml file 0\n  @1+ams-series.yaml file 0\n  @1+applied_combinatorics.yaml file 0\n  @1+arxiv.yaml file 0\n  @1+austin_ula.yaml file 0\n  @1+bmo.yaml file 0\n  @1+ernst_ibl.yaml file 0\n  @1+hott_book.yaml file 0\n  @1+imo.yaml file 0\n  @1+komal.yaml file 0\n  @1+kvant.yaml file 0\n  @1+lebl_diffyqs.yaml file 0\n  @1+lebl_ra.yaml file 0\n  @1+lebl_scv.yaml file 0\n  @1+levin_dmoi.yaml file 0\n  @1+mathlib_100.yaml file 0\n  @1+mathlib_1000.yaml file 0\n  @1+mathlib_overview.yaml file 0\n  @1+mathlib_undergrad.yaml file 0\n  @1+napkin.yaml file 0\n  @1+nptel.yaml file 0\n  @1+ocw.yaml file 0\n  @1+open_logic.yaml file 0\n  @1+oyc.yaml file 0\n  @1+putnam.yaml file 0\n  @1+springer-series.yaml file 0\n  @1+thousand_plus.yaml file 0\n  @1+wikidata.yaml file 0\n  manifests/records-arxiv.yaml file 0\n  manifests/records.yaml file 0\n  manifests/releases dir 1\n  manifests/releases/next.yaml file 0\n  manifests/sources.yaml file 0\n  notation dir 2\n  notation/conventions.yaml file 0\n  notation/global.yaml file 0\n  projects dir 1\n  projects/README.md file 0\n  queues dir 1\n  queues/adopt dir 1\n  queues/adopt/wikipedia-hold.md file 0\n  reviews dir 3\n  reviews/PRACTICE.md file 0\n  reviews/README.md file 0\n  reviews/samples dir 1\n  reviews/samples/2026-11-arxiv-research.md file 0\n  schema dir 9\n  schema/cards.v1.yaml file 0\n  schema/computation.v1.json file 0\n  schema/curriculum.v1.json file 0\n  schema/edges.md file 0\n  schema/node.v1.json file 0\n  schema/outcomes.v1.yaml file 0\n  schema/review.v1.json file 0\n  schema/skeleton.v1.json file 0\n  schema/volume.v1.json file 0\n  scripts dir 2\n  scripts/deploy-cloudflare.sh file 0\n  scripts/link_items.py file 0\n  topics dir 4\n  topics/areas.yaml file 0\n  topics/curricula dir 1\n  topics/curricula/seed.yaml file 0\n  topics/msc2020.yaml file 0\n  topics/skeletons dir 60\n  @0+03.yaml file 0\n  @0+05.yaml file 0\n  @0+06.yaml file 0\n  @0+08.yaml file 0\n  @0+11.yaml file 0\n  @0+12.yaml file 0\n  @0+13.yaml file 0\n  @0+14.yaml file 0\n  @0+15.yaml file 0\n  @0+16.yaml file 0\n  @0+17.yaml file 0\n  @0+18.yaml file 0\n  @0+19.yaml file 0\n  @0+20.yaml file 0\n  @0+22.yaml file 0\n  @0+26.yaml file 0\n  @0+28.yaml file 0\n  @0+30.yaml file 0\n  @0+31.yaml file 0\n  @0+32.yaml file 0\n  @0+33.yaml file 0\n  @0+34.yaml file 0\n  @0+35.yaml file 0\n  @0+37.yaml file 0\n  @0+39.yaml file 0\n  @0+40.yaml file 0\n  @0+41.yaml file 0\n  @0+42.yaml file 0\n  @0+43.yaml file 0\n  @0+44.yaml file 0\n  @0+45.yaml file 0\n  @0+46.yaml file 0\n  @0+47.yaml file 0\n  @0+49.yaml file 0\n  @0+51.yaml file 0\n  @0+52.yaml file 0\n  @0+53.yaml file 0\n  @0+54.yaml file 0\n  @0+55.yaml file 0\n  @0+57.yaml file 0\n  @0+58.yaml file 0\n  @0+60.yaml file 0\n  @0+62.yaml file 0\n  @0+65.yaml file 0\n  @0+68.yaml file 0\n  @0+70.yaml file 0\n  @0+74.yaml file 0\n  @0+76.yaml file 0\n  @0+78.yaml file 0\n  @0+80.yaml file 0\n  @0+81.yaml file 0\n  @0+82.yaml file 0\n  @0+83.yaml file 0\n  @0+85.yaml file 0\n  @0+86.yaml file 0\n  @0+90.yaml file 0\n  @0+91.yaml file 0\n  @0+92.yaml file 0\n  @0+93.yaml file 0\n  @0+94.yaml file 0\n  volumes dir 1\n  volumes/groups-sampler.yaml file 0\n\n", "coverage": "project: tmp-math2_graphify_src\nsignal: best_effort\nindexed_at: 2026-12-19T17:19:34Z\nmetadata:\n  generation: 2026-12-19T17:19:34Z\n  index_mode: full\n  recorded_at: 2026-12-19T17:19:34Z\n  recording_status: complete\n  ignored_files_stored: 0\n  ignored_files_total: 0\n  hash_records_complete: true\n  unresolved_calls_complete: true\n  coverage_version: 24\n  generation_matches: true\n  store_generation: uab71becc1f40b54eg2\npaths: 5  (cols: requested_path path status freshness content_verified recommended_action coverage)\n  .github/scripts/check_nodes.py .github/scripts/check_nodes.py unresolved_calls metadata_match true read_source_and_verify_calls \"[{\\\"path\\\":\\\".github/scripts/check_nodes.py\\\",\\\"kind\\\":\\\"unresolved_calls\\\",\\\"match\\\":\\\"exact\\\",\\\"detail\\\":\\\"[{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_nodes.register_errors\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":5270,\\\\\\\"end_byte\\\\\\\":5300,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"}]\\\"}]\"\n  .github/scripts/check_curricula.py .github/scripts/check_curricula.py unresolved_calls metadata_match true read_source_and_verify_calls \"[{\\\"path\\\":\\\".github/scripts/check_curricula.py\\\",\\\"kind\\\":\\\"unresolved_calls\\\",\\\"match\\\":\\\"exact\\\",\\\"detail\\\":\\\"[{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":5161,\\\\\\\"end_byte\\\\\\\":5190,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"},{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":5161,\\\\\\\"end_byte\\\\\\\":5176,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"},{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":5550,\\\\\\\"end_byte\\\\\\\":5579,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"},{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":5550,\\\\\\\"end_byte\\\\\\\":5565,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"},{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":5727,\\\\\\\"end_byte\\\\\\\":5759,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"},{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":5727,\\\\\\\"end_byte\\\\\\\":5742,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"}]\\\"}]\"\n  .github/scripts/check_reviews.py .github/scripts/check_reviews.py unresolved_calls metadata_match true read_source_and_verify_calls \"[{\\\"path\\\":\\\".github/scripts/check_reviews.py\\\",\\\"kind\\\":\\\"unresolved_calls\\\",\\\"match\\\":\\\"exact\\\",\\\"detail\\\":\\\"[{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_reviews.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":2423,\\\\\\\"end_byte\\\\\\\":2459,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"},{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_reviews.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":2423,\\\\\\\"end_byte\\\\\\\":2441,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"},{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_reviews.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":2522,\\\\\\\"end_byte\\\\\\\":2538,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"}]\\\"}]\"\n  lean/Math2/Meta/Attr.lean lean/Math2/Meta/Attr.lean partial metadata_match true read_ranges_and_verify_scope \"[{\\\"path\\\":\\\"lean/Math2/Meta/Attr.lean\\\",\\\"kind\\\":\\\"parse_partial\\\",\\\"match\\\":\\\"exact\\\",\\\"ranges\\\":[{\\\"start\\\":1,\\\"end\\\":3},{\\\"start\\\":17,\\\"end\\\":17},{\\\"start\\\":40,\\\"end\\\":40},{\\\"start\\\":54,\\\"end\\\":54},{\\\"start\\\":57,\\\"end\\\":57},{\\\"start\\\":68,\\\"end\\\":68},{\\\"start\\\":70,\\\"end\\\":86},{\\\"start\\\":87,\\\"end\\\":87}]}]\"\n  schema/node.v1.json schema/node.v1.json no_recorded_issue metadata_match true use_graph_with_best_effort_caveat []\npath_total: 5\npath_returned: 5\npath_has_more: false\nscopes: 0\nscope_total: 0\nscope_returned: 0\nscope_truncated: false\nhas_more: false\ncaveat: \"Best-effort signal only. No recorded issue does not prove graph or source completeness; read flagged source and qualify claims when metadata is changed or unavailable.\"\n\n", "trace": "function: read_register\ndirection: inbound\nself_recursive: false\nrecursive: false\nself_call_policy: omitted\ncallers_total: 3\ncallers_total_relation: eq\ncallers: 3  (cols: qn hop)\n  tmp-math2_graphify_src.github.scripts.check_nodes.register_errors 1\n  tmp-math2_graphify_src.github.scripts.check_reviews.main 1\n  tmp-math2_graphify_src.github.scripts.check_nodes.check 2\n\n"}};
-const S = P.summary;
-document.getElementById("theme-btn").onclick = () => document.body.classList.toggle("light");
+const HOTSPOTS = [{"symbol": "check_nodes.check", "fan_in": 15, "file": ".github/scripts/check_nodes.py", "why_it_matters": "نقطه مرکزی اعتبارسنجی تمام نودهای مخزن: بررسی نام/پسوند .md، مکان شاردینگ (nodes/<first3>/ یا nodes/~/), front matter YAML، تطابق meta['tag'] با نام فایل، JSON Schema (Draft 2020-12)، بخش‌های اجباری بدنه، تمام لینک‌های داخلی و صحت registers/tags.reg.", "breaks_on_change": "شکستن امضا یا منطق آن مستقیماً تست‌های test_check_nodes.py، جاب node files در check.yml و اعتبارسنجی همه ۲۹٬۳۹۱ نود را می‌شکند.", "tests_to_run": ["python -m unittest .github/scripts/test_check_nodes.py", "python .github/scripts/check_nodes.py"]}, {"symbol": "check_nodes.provisional_errors", "fan_in": 3, "file": ".github/scripts/check_nodes.py", "why_it_matters": "پیاده‌سازی Rule T03: مانع ورود هر شناسه موقت (~<8 hex>) به شاخه main می‌شود تا نگهداری‌کننده workflow mint.yml را اجرا کند.", "breaks_on_change": "هر گونه خطای regex در PROVISIONAL_IN_TEXT یا CONTENT_DIRS باعث نشت شناسه موقت به main یا مسدودشدن اشتباه PRهای سالم می‌شود.", "tests_to_run": ["python .github/scripts/check_nodes.py --no-provisional"]}, {"symbol": "compute.AAY.AAYEQE.check.main", "fan_in": 3, "file": "compute/AAY/AAYEQE/check.py", "why_it_matters": "بررسی‌کننده محاسباتی مستقل برای نود AAYEQE (زیرگروه‌ها و جایگشت‌ها) که خروجی محاسبه main.g را تأیید می‌کند.", "breaks_on_change": "خرابی آن باعث شکست بررسی گواهی محاسباتی در compute.yml و قوانین C01–C05 می‌شود.", "tests_to_run": ["python compute/AAY/AAYEQE/check.py", "m2 compute verify -runtime runsc -all"]}, {"symbol": "link_items.key", "fan_in": 2, "file": "scripts/link_items.py", "why_it_matters": "کلید نرمال‌سازی برای اتصال آیتم‌های seed.yaml و ۶۰ اسکلت MSC2020 به نودها (حذف the، 's، جمع s، یکسان‌سازی colour/color و -ise/-ize).", "breaks_on_change": "تغییر آن می‌تواند باعث تطبیق غلط یا نادیده‌گرفتن ده‌ها آیتم بدون نود در seed.yaml و اسکلت‌های MSC2020 شود.", "tests_to_run": ["python scripts/link_items.py --dry-run topics/curricula/seed.yaml"]}, {"symbol": "check_curricula.item_errors", "fan_in": 2, "file": ".github/scripts/check_curricula.py", "why_it_matters": "بررسی تک‌تک آیتم‌های seed.yaml (۲٬۴۱۶ آیتم) و اسکلت‌ها (۱۲٬۷۶۱ آیتم) در برابر منابع و اعلانات Mathlib.", "breaks_on_change": "خطای منطقی در آن باعث پذیرش ارجاع‌های خراب به منابع یا Mathlib declهای ناموجود می‌شود.", "tests_to_run": ["python -m unittest .github/scripts/test_check_curricula.py", "python .github/scripts/check_curricula.py"]}, {"symbol": "check_curricula.schema_errors", "fan_in": 2, "file": ".github/scripts/check_curricula.py", "why_it_matters": "اعتبارسنجی Draft202012Validator برای فایل‌های برنامه درسی و اسکلت‌های MSC2020.", "breaks_on_change": "باعث عبور ساختارهای YAML نامعتبر در topics/curricula/ یا topics/skeletons/ می‌شود.", "tests_to_run": ["python -m unittest .github/scripts/test_check_curricula.py", "python -m unittest .github/scripts/test_schema.py"]}];
+const TRACE = {"symbol": "check_nodes.read_register", "callers": [{"caller": "check_nodes.register_errors", "hop": 1, "impact": "اعتبارسنجی registers/tags.reg و retired.reg (۳ ستون دقیق: tag, commit, kind)."}, {"caller": "check_reviews.main", "hop": 1, "impact": "بارگذاری فهرست بازبین‌های مجاز در check_reviews.py."}, {"caller": "check_nodes.check", "hop": 2, "impact": "در صورت تغییر فرمت خروجی (line_number, fields)، کل چرخه check_nodes.py و check_reviews.py می‌شکند."}]};
+const LEAN = {"file": "lean/Math2/Meta/Attr.lean", "flagged_ranges": ["1-3", "17", "40", "54", "57", "68", "70-86", "87"], "cause": "نحو متابرنامه‌نویسی Lean 4 (macro/elab/attribute registration) برای پارسر tree-sitter به‌طور کامل تعریف نشده و در این ۷ فایل partial-parse گزارش می‌شود (4.2%).", "implication": "هیچ ادعای «کد مرده» یا «فراخوانی گم‌شده» نباید بر پایه نتایج AST روی ماژول‌های lean/ مطرح شود. مرجع قطعی صحت تنها کامپایلر رسمی Lean 4 است: `lake build --wfail && lake test` همراه با `leanchecker Math2` و ممیزی اکسیوم (propext, Classical.choice, Quot.sound)."};
 
-document.getElementById("kpis").innerHTML = [
-  ["۱۶۶", "فایل ایندکس‌شده"],
-  [S.nodes.toLocaleString("en-US"), "گره (Nodes)"],
-  [S.edges.toLocaleString("en-US"), "یال (Edges)"],
-  [(S.index_time_ms / 1000).toFixed(2) + "s", "زمان ایندکس"],
-  [S.parse_partial_pct + "%", "parse_partial (Lean)"],
-].map(([v, l]) => `<div class="kpi"><div class="val ltr">${v}</div><div class="lbl">${l}</div></div>`).join("");
-
-function renderBars(elId, rows, cls) {
-  const max = Math.max(...rows.map(r => r.count), 1);
-  document.getElementById(elId).innerHTML = rows.slice(0, 10).map(r => {
-    const pct = Math.max(2, Math.round((Math.log10(r.count + 1) / Math.log10(max + 1)) * 100));
-    return `<div class="bar-row"><span class="ltr">${r.label}</span><div class="track"><div class="fill ${cls||""}" style="width:${pct}%"></div></div><span class="ltr">${r.count}</span></div>`;
-  }).join("");
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-const langRows = Object.entries(S.languages).map(([label, count]) => ({label, count})).sort((a,b) => b.count - a.count);
-renderBars("lang-bars", langRows, "");
-renderBars("node-bars", P.node_labels, "");
-renderBars("edge-bars", P.edge_types, "amber");
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
 
-document.getElementById("trace-box").innerHTML = `
-  <div class="trace-step"><span class="ltr"><strong>read_register()</strong></span><span class="badge">target</span></div>
-  ${S.trace_read_register_inbound.map(t => `<div class="trace-step"><span class="ltr">← ${t.caller}</span><span class="badge ltr">hop ${t.hop}</span></div>`).join("")}
+document.getElementById('hotspots-list').innerHTML = HOTSPOTS.map(h => `
+  <div class="card">
+    <h3><code>${esc(h.symbol)}</code> <span class="pill" style="margin-right:8px;">fan_in: <strong>${h.fan_in}</strong></span></h3>
+    <div class="meta"><code>${esc(h.file)}</code></div>
+    <div class="detail"><strong>چرا مهم است:</strong> ${esc(h.why_it_matters)}</div>
+    <div class="detail warn"><strong>با تغییر آن چه چیزی می‌شکند:</strong> ${esc(h.breaks_on_change)}</div>
+    <div class="detail ok"><strong>تست‌های دقیق:</strong> ${h.tests_to_run.map(t => `<code>${esc(t)}</code>`).join(' ')}</div>
+  </div>
+`).join('');
+
+document.getElementById('trace-box').innerHTML = TRACE.callers.map(c => `
+  <div class="card">
+    <h3><code>${esc(c.caller)}</code> <span class="pill">hop ${c.hop}</span></h3>
+    <p style="margin:6px 0 0;font-size:0.88rem;">${esc(c.impact)}</p>
+  </div>
+`).join('');
+
+document.getElementById('lean-box').innerHTML = `
+  <div class="card">
+    <h3>تحلیل partial-parse در <code>${esc(LEAN.file)}</code> (۴٫۲٪ فایل‌ها)</h3>
+    <div class="meta">بازه خطوط علامت‌خورده: ${LEAN.flagged_ranges.map(r => `<code>L${esc(r)}</code>`).join(' ')}</div>
+    <div class="detail"><strong>علت فنی:</strong> ${esc(LEAN.cause)}</div>
+    <div class="detail warn"><strong>پیامد عملی برای بازبینی:</strong> ${esc(LEAN.implication)}</div>
+  </div>
 `;
 
-const symRows = [
-  ...S.top_hotspots.map(h => ({kind: "hotspot", name: h.symbol, metric: `fan_in = ${h.fan_in}`})),
-  ...S.entry_points.map(e => ({kind: "entry_point", name: e, metric: "main()"})),
-];
-function renderSyms() {
-  const q = document.getElementById("sym-search").value.trim().toLowerCase();
-  document.getElementById("sym-table").innerHTML = symRows
-    .filter(r => !q || r.name.toLowerCase().includes(q) || r.kind.includes(q))
-    .map(r => `<tr><td class="ltr">${r.kind}</td><td class="ltr">${r.name}</td><td class="ltr">${r.metric}</td></tr>`).join("");
-}
-document.getElementById("sym-search").addEventListener("input", renderSyms);
-renderSyms();
-
-document.getElementById("cov-pre").textContent = P.raw.coverage;
+document.getElementById('raw-trace').textContent = "function: read_register\ndirection: inbound\nself_recursive: false\nrecursive: false\nself_call_policy: omitted\ncallers_total: 3\ncallers_total_relation: eq\ncallers: 3  (cols: qn hop)\n  tmp-math2_graphify_src.github.scripts.check_nodes.register_errors 1\n  tmp-math2_graphify_src.github.scripts.check_reviews.main 1\n  tmp-math2_graphify_src.github.scripts.check_nodes.check 2\n\n";
+document.getElementById('raw-arch').textContent = "project: tmp-math2_graphify_src\ntotal_nodes: 8195\ntotal_edges: 8854\nnode_labels: 13  (cols: label count)\n  Variable 7567\n  File 163\n  Module 163\n  Section 90\n  Function 87\n  Method 60\n  Folder 34\n  Class 19\n  Package 6\n  Process 2\n  Route 2\n  Branch 1\n  Project 1\nedge_types: 17  (cols: type count)\n  DEFINES 8106\n  CALLS 199\n  CONTAINS_FILE 163\n  USAGE 146\n  DEFINES_METHOD 55\n  WRITES 40\n  REFERENCES_FILE 39\n  CONTAINS_FOLDER 29\n  MENTIONS 26\n  TESTS 19\n  IMPORTS 8\n  SEMANTICALLY_RELATED 8\n  DEPENDS_ON 6\n  SPAWNS 4\n  TESTS_FILE 3\n  HTTP_CALLS 2\n  HAS_BRANCH 1\nlanguages: 4  (cols: language files)\n  YAML 121\n  Python 11\n  TOML 2\n  Bash 1\npackages: 6  (cols: name nodes fan_in fan_out)\n  attrs 1 0 0\n  jsonschema 1 0 0\n  jsonschema-specifications 1 0 0\n  pyyaml 1 0 0\n  referencing 1 0 0\n  rpds-py 1 0 0\nentry_points: 6  (cols: qn file)\n  tmp-math2_graphify_src.github.scripts.check_curricula.main .github/scripts/check_curricula.py\n  tmp-math2_graphify_src.github.scripts.check_nodes.main .github/scripts/check_nodes.py\n  tmp-math2_graphify_src.github.scripts.check_reviews.main .github/scripts/check_reviews.py\n  tmp-math2_graphify_src.github.scripts.gen_edges.main .github/scripts/gen_edges.py\n  tmp-math2_graphify_src.compute.AAY.AAYEQE.check.main compute/AAY/AAYEQE/check.py\n  tmp-math2_graphify_src.scripts.link_items.main scripts/link_items.py\nroutes: 2  (cols: method path handler)\n  - /work/certificate -\n  GET https://storage.googleapis.com/gvisor/releases/release/{}/{}/gvisor.tar.bz2 -\nhotspots: 10  (cols: qn fan_in)\n  tmp-math2_graphify_src.github.scripts.check_nodes.check 15\n  builtins.list.append 15\n  builtins.len 14\n  builtins.print 6\n  tmp-math2_graphify_src.github.scripts.check_nodes.provisional_errors 3\n  tmp-math2_graphify_src.compute.AAY.AAYEQE.check.main 3\n  tmp-math2_graphify_src.scripts.link_items.key 2\n  tmp-math2_graphify_src.github.scripts.check_curricula.item_errors 2\n  tmp-math2_graphify_src.github.scripts.check_curricula.schema_errors 2\n  tmp-math2_graphify_src.github.scripts.check_nodes.main 2\nboundaries: 10  (cols: from to calls)\n  scripts list 13\n  scripts len 10\n  scripts str 7\n  AAY list 6\n  scripts print 4\n  test Math2 3\n  AAY int 2\n  AAY len 2\n  scripts int 2\n  link_items len 2\nlayers: 12  (cols: name layer reason)\n  - api \"has HTTP route definitions\"\n  AAY entry \"has entry points, only outbound calls\"\n  Math2 leaf \"only inbound calls, no outbound\"\n  com/gvisor/releases/release/{}/{}/gvisor api \"has HTTP route definitions\"\n  int core \"high fan-in (4 in, 0 out)\"\n  len core \"high fan-in (14 in, 0 out)\"\n  link_items entry \"has entry points, only outbound calls\"\n  list core \"high fan-in (19 in, 0 out)\"\n  print core \"high fan-in (4 in, 0 out)\"\n  scripts entry \"has entry points, only outbound calls\"\n  str core \"high fan-in (7 in, 0 out)\"\n  test entry \"only outbound calls\"\nclusters: 12  (cols: id label members cohesion top_nodes packages edge_types)\n  11 github 23 0.6129 append;len;print;subgroups;review_errors len;print;list;compute;github CALLS\n  44 github 18 0.7045 check;write;register;test_good_nodes;test_tag_not_in_register github CALLS\n  10 github 14 0.6774 str;run_check;main;write;schema_errors github;str CALLS\n  49 github 11 0.7692 errors_for;test_each_kind_is_valid;test_each_kind_needs_its_fields;test_statement_needs_role;test_field_of_another_kind github CALLS\n  16 scripts 8 0.5714 key;read_nodes;main;pick;link_file dict;scripts CALLS\n  55 github 7 0.8 run_check;write;test_good;test_errors;test_path github CALLS\n  5 lean 6 1 propagate;run;rup;check;find lean CALLS\n  12 github 6 0.75 int;compose;read_sty;arg_count;test_same_macros int;range;compute;github CALLS\n  19 lean 5 1 evalBox;checkFrom;Box.add;Box.mul;check lean CALLS\n  1 lean 4 1 value;value_neg;value_zero;propagate_sound lean CALLS\n  30 lean 3 1 sound;prime_1000003;checkFrom_sound lean CALLS\n  52 lean 3 1 checkFrom;Step.valid;check lean CALLS\nfile_tree_refs: 7  (cols: id prefix)\n  0 topics/skeletons/\n  1 manifests/ingest/\n  2 .github/workflows/\n  3 .github/scripts/\n  4 .github/actions/\n  5 .github/ISSUE_TEMPLATE/\n  6 lean/Math2/Cert/\nfile_tree_ref_rule: @N+suffix=prefix+suffix\nfile_tree: 197  (cols: path type children)\n  .github dir 7\n  .github/ISSUE_TEMPLATE dir 4\n  @5+config.yml file 0\n  @5+fidelity.yml file 0\n  @5+new-node.yml file 0\n  @5+node-error.yml file 0\n  .github/PULL_REQUEST_TEMPLATE.md file 0\n  .github/actions dir 3\n  @4+arxiv-records dir 1\n  @4+arxiv-records/action.yml file 0\n  @4+lean dir 1\n  @4+lean/action.yml file 0\n  @4+m2 dir 1\n  @4+m2/action.yml file 0\n  .github/dependabot.yml file 0\n  .github/scripts dir 10\n  @3+check_curricula.py file 0\n  @3+check_nodes.py file 0\n  @3+check_reviews.py file 0\n  @3+gen_edges.py file 0\n  @3+requirements.txt file 0\n  @3+test_check_curricula.py file 0\n  @3+test_check_nodes.py file 0\n  @3+test_check_reviews.py file 0\n  @3+test_macros.py file 0\n  @3+test_schema.py file 0\n  .github/workflows dir 10\n  @2+audit.yml file 0\n  @2+bump.yml file 0\n  @2+check.yml file 0\n  @2+codeql.yml file 0\n  @2+compute.yml file 0\n  @2+import.yml file 0\n  @2+mint.yml file 0\n  @2+pages.yml file 0\n  @2+release.yml file 0\n  @2+scorecard.yml file 0\n  .github/zizmor.yml file 0\n  ATTRIBUTION.md file 0\n  CONTRIBUTING.md file 0\n  CURATION.md file 0\n  README.md file 0\n  REUSE.toml file 0\n  compute dir 1\n  compute/AAY dir 1\n  compute/AAY/AAYEQE dir 1\n  compute/AAY/AAYEQE/check.py file 0\n  corpus dir 1\n  corpus/plan.yaml file 0\n  lean dir 5\n  lean/Math2 dir 2\n  lean/Math2.lean file 0\n  lean/Math2/Cert dir 3\n  @6+Interval.lean file 0\n  @6+LRAT.lean file 0\n  @6+Pratt.lean file 0\n  lean/Math2/Meta dir 2\n  lean/Math2/Meta/Attr.lean file 0\n  lean/Math2/Meta/Match.lean file 0\n  lean/lake-manifest.json file 0\n  lean/lakefile.toml file 0\n  lean/test dir 2\n  lean/test/Math2Test dir 1\n  lean/test/Math2Test.lean file 0\n  lean/test/Math2Test/Cert.lean file 0\n  macros dir 1\n  macros/m2.katex.json file 0\n  manifests dir 6\n  manifests/images.yaml file 0\n  manifests/ingest dir 28\n  @1+active_calculus.yaml file 0\n  @1+ams-series.yaml file 0\n  @1+applied_combinatorics.yaml file 0\n  @1+arxiv.yaml file 0\n  @1+austin_ula.yaml file 0\n  @1+bmo.yaml file 0\n  @1+ernst_ibl.yaml file 0\n  @1+hott_book.yaml file 0\n  @1+imo.yaml file 0\n  @1+komal.yaml file 0\n  @1+kvant.yaml file 0\n  @1+lebl_diffyqs.yaml file 0\n  @1+lebl_ra.yaml file 0\n  @1+lebl_scv.yaml file 0\n  @1+levin_dmoi.yaml file 0\n  @1+mathlib_100.yaml file 0\n  @1+mathlib_1000.yaml file 0\n  @1+mathlib_overview.yaml file 0\n  @1+mathlib_undergrad.yaml file 0\n  @1+napkin.yaml file 0\n  @1+nptel.yaml file 0\n  @1+ocw.yaml file 0\n  @1+open_logic.yaml file 0\n  @1+oyc.yaml file 0\n  @1+putnam.yaml file 0\n  @1+springer-series.yaml file 0\n  @1+thousand_plus.yaml file 0\n  @1+wikidata.yaml file 0\n  manifests/records-arxiv.yaml file 0\n  manifests/records.yaml file 0\n  manifests/releases dir 1\n  manifests/releases/next.yaml file 0\n  manifests/sources.yaml file 0\n  notation dir 2\n  notation/conventions.yaml file 0\n  notation/global.yaml file 0\n  projects dir 1\n  projects/README.md file 0\n  queues dir 1\n  queues/adopt dir 1\n  queues/adopt/wikipedia-hold.md file 0\n  reviews dir 3\n  reviews/PRACTICE.md file 0\n  reviews/README.md file 0\n  reviews/samples dir 1\n  reviews/samples/2026-11-arxiv-research.md file 0\n  schema dir 9\n  schema/cards.v1.yaml file 0\n  schema/computation.v1.json file 0\n  schema/curriculum.v1.json file 0\n  schema/edges.md file 0\n  schema/node.v1.json file 0\n  schema/outcomes.v1.yaml file 0\n  schema/review.v1.json file 0\n  schema/skeleton.v1.json file 0\n  schema/volume.v1.json file 0\n  scripts dir 2\n  scripts/deploy-cloudflare.sh file 0\n  scripts/link_items.py file 0\n  topics dir 4\n  topics/areas.yaml file 0\n  topics/curricula dir 1\n  topics/curricula/seed.yaml file 0\n  topics/msc2020.yaml file 0\n  topics/skeletons dir 60\n  @0+03.yaml file 0\n  @0+05.yaml file 0\n  @0+06.yaml file 0\n  @0+08.yaml file 0\n  @0+11.yaml file 0\n  @0+12.yaml file 0\n  @0+13.yaml file 0\n  @0+14.yaml file 0\n  @0+15.yaml file 0\n  @0+16.yaml file 0\n  @0+17.yaml file 0\n  @0+18.yaml file 0\n  @0+19.yaml file 0\n  @0+20.yaml file 0\n  @0+22.yaml file 0\n  @0+26.yaml file 0\n  @0+28.yaml file 0\n  @0+30.yaml file 0\n  @0+31.yaml file 0\n  @0+32.yaml file 0\n  @0+33.yaml file 0\n  @0+34.yaml file 0\n  @0+35.yaml file 0\n  @0+37.yaml file 0\n  @0+39.yaml file 0\n  @0+40.yaml file 0\n  @0+41.yaml file 0\n  @0+42.yaml file 0\n  @0+43.yaml file 0\n  @0+44.yaml file 0\n  @0+45.yaml file 0\n  @0+46.yaml file 0\n  @0+47.yaml file 0\n  @0+49.yaml file 0\n  @0+51.yaml file 0\n  @0+52.yaml file 0\n  @0+53.yaml file 0\n  @0+54.yaml file 0\n  @0+55.yaml file 0\n  @0+57.yaml file 0\n  @0+58.yaml file 0\n  @0+60.yaml file 0\n  @0+62.yaml file 0\n  @0+65.yaml file 0\n  @0+68.yaml file 0\n  @0+70.yaml file 0\n  @0+74.yaml file 0\n  @0+76.yaml file 0\n  @0+78.yaml file 0\n  @0+80.yaml file 0\n  @0+81.yaml file 0\n  @0+82.yaml file 0\n  @0+83.yaml file 0\n  @0+85.yaml file 0\n  @0+86.yaml file 0\n  @0+90.yaml file 0\n  @0+91.yaml file 0\n  @0+92.yaml file 0\n  @0+93.yaml file 0\n  @0+94.yaml file 0\n  volumes dir 1\n  volumes/groups-sampler.yaml file 0\n\n";
+document.getElementById('raw-cov').textContent = "project: tmp-math2_graphify_src\nsignal: best_effort\nindexed_at: 2026-12-19T17:19:34Z\nmetadata:\n  generation: 2026-12-19T17:19:34Z\n  index_mode: full\n  recorded_at: 2026-12-19T17:19:34Z\n  recording_status: complete\n  ignored_files_stored: 0\n  ignored_files_total: 0\n  hash_records_complete: true\n  unresolved_calls_complete: true\n  coverage_version: 24\n  generation_matches: true\n  store_generation: uab71becc1f40b54eg2\npaths: 5  (cols: requested_path path status freshness content_verified recommended_action coverage)\n  .github/scripts/check_nodes.py .github/scripts/check_nodes.py unresolved_calls metadata_match true read_source_and_verify_calls \"[{\\\"path\\\":\\\".github/scripts/check_nodes.py\\\",\\\"kind\\\":\\\"unresolved_calls\\\",\\\"match\\\":\\\"exact\\\",\\\"detail\\\":\\\"[{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_nodes.register_errors\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":5270,\\\\\\\"end_byte\\\\\\\":5300,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"}]\\\"}]\"\n  .github/scripts/check_curricula.py .github/scripts/check_curricula.py unresolved_calls metadata_match true read_source_and_verify_calls \"[{\\\"path\\\":\\\".github/scripts/check_curricula.py\\\",\\\"kind\\\":\\\"unresolved_calls\\\",\\\"match\\\":\\\"exact\\\",\\\"detail\\\":\\\"[{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":5161,\\\\\\\"end_byte\\\\\\\":5190,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"},{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":5161,\\\\\\\"end_byte\\\\\\\":5176,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"},{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":5550,\\\\\\\"end_byte\\\\\\\":5579,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"},{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":5550,\\\\\\\"end_byte\\\\\\\":5565,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"},{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":5727,\\\\\\\"end_byte\\\\\\\":5759,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"},{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_curricula.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":5727,\\\\\\\"end_byte\\\\\\\":5742,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"}]\\\"}]\"\n  .github/scripts/check_reviews.py .github/scripts/check_reviews.py unresolved_calls metadata_match true read_source_and_verify_calls \"[{\\\"path\\\":\\\".github/scripts/check_reviews.py\\\",\\\"kind\\\":\\\"unresolved_calls\\\",\\\"match\\\":\\\"exact\\\",\\\"detail\\\":\\\"[{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_reviews.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":2423,\\\\\\\"end_byte\\\\\\\":2459,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"},{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_reviews.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":2423,\\\\\\\"end_byte\\\\\\\":2441,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"},{\\\\\\\"caller\\\\\\\":\\\\\\\"tmp-math2_graphify_src.github.scripts.check_reviews.main\\\\\\\",\\\\\\\"leaf\\\\\\\":\\\\\\\"__truediv__\\\\\\\",\\\\\\\"start_byte\\\\\\\":2522,\\\\\\\"end_byte\\\\\\\":2538,\\\\\\\"source_origin\\\\\\\":0,\\\\\\\"reason\\\\\\\":\\\\\\\"operator_method_not_in_registry\\\\\\\"}]\\\"}]\"\n  lean/Math2/Meta/Attr.lean lean/Math2/Meta/Attr.lean partial metadata_match true read_ranges_and_verify_scope \"[{\\\"path\\\":\\\"lean/Math2/Meta/Attr.lean\\\",\\\"kind\\\":\\\"parse_partial\\\",\\\"match\\\":\\\"exact\\\",\\\"ranges\\\":[{\\\"start\\\":1,\\\"end\\\":3},{\\\"start\\\":17,\\\"end\\\":17},{\\\"start\\\":40,\\\"end\\\":40},{\\\"start\\\":54,\\\"end\\\":54},{\\\"start\\\":57,\\\"end\\\":57},{\\\"start\\\":68,\\\"end\\\":68},{\\\"start\\\":70,\\\"end\\\":86},{\\\"start\\\":87,\\\"end\\\":87}]}]\"\n  schema/node.v1.json schema/node.v1.json no_recorded_issue metadata_match true use_graph_with_best_effort_caveat []\npath_total: 5\npath_returned: 5\npath_has_more: false\nscopes: 0\nscope_total: 0\nscope_returned: 0\nscope_truncated: false\nhas_more: false\ncaveat: \"Best-effort signal only. No recorded issue does not prove graph or source completeness; read flagged source and qualify claims when metadata is changed or unavailable.\"\n\n";
+document.getElementById('raw-schema').textContent = "node_labels: 13  (cols: label count)\n  Variable 7567\n  File 163\n  Module 163\n  Section 90\n  Function 87\n  Method 60\n  Folder 34\n  Class 19\n  Package 6\n  Process 2\n  Route 2\n  Branch 1\n  Project 1\nedge_types: 17  (cols: type count)\n  DEFINES 8106\n  CALLS 199\n  CONTAINS_FILE 163\n  USAGE 146\n  DEFINES_METHOD 55\n  WRITES 40\n  REFERENCES_FILE 39\n  CONTAINS_FOLDER 29\n  MENTIONS 26\n  TESTS 19\n  IMPORTS 8\n  SEMANTICALLY_RELATED 8\n  DEPENDS_ON 6\n  SPAWNS 4\n  TESTS_FILE 3\n  HTTP_CALLS 2\n  HAS_BRANCH 1\ntotal: 30\nreturned: 30\nhas_more: false\nadr_present: false\n\n";
 </script>
 </body>
 </html>
