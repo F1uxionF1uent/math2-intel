@@ -19,8 +19,10 @@
       "m2 toolchain v0.6.33"
     ],
     "description": "گراف دانش نسخه‌بندی‌شده ریاضیات (Math 2.0) — تحلیل متمرکز لایه کد، اسکیما، ابزارها، گردش‌کارها و مستندات (بدون ۲۲۲ هزار فایل داده شاردشده در records/registers/nodes/prov).",
-    "analyzedAt": "2026-12-19T17:11:18Z",
-    "gitCommitHash": "35d5da104"
+    "analyzedAt": "2026-12-20T21:00:00Z",
+    "gitCommitHash": "35d5da104",
+    "extractionDepth": "deep-llm-semantic",
+    "enrichmentNote": "Deep semantic enrichment over code, schemas, workflows, Lean 4 meta/cert modules, and governance docs at commit 35d5da104 (excludes 222,627 sharded records/registers/nodes/prov files)."
   },
   "nodes": [
     {
@@ -34,7 +36,9 @@
         "documentation",
         "onboarding"
       ],
-      "complexity": "simple"
+      "complexity": "simple",
+      "rationale": "نقطه شروع همه خوانندگان؛ ساختار تگ‌های ۶ کاراکتری Crockford base32 و سطوح E0–E5 / F0–F3 را توضیح می‌دهد.",
+      "failureMode": "بخش وضعیت README هنوز به M1 و دو نود اولیه اشاره دارد در حالی که ۲۹٬۳۹۱ نود واقعی در مخزن هست."
     },
     {
       "id": "doc:contributing",
@@ -47,7 +51,14 @@
         "onboarding",
         "workflow"
       ],
-      "complexity": "simple"
+      "complexity": "simple",
+      "rationale": "قرارداد همکاری مشارکت‌کنندگان جدید: ساخت نود با شناسه موقت ~<8 hex> در nodes/~/ پیش از mint توسط نگهداری‌کننده.",
+      "invariants": [
+        "Rule T03: هیچ شناسه موقت نباید به main مرج شود."
+      ],
+      "tests": [
+        "python .github/scripts/check_nodes.py --no-provisional"
+      ]
     },
     {
       "id": "doc:curation",
@@ -73,7 +84,11 @@
         "fidelity",
         "onboarding"
       ],
-      "complexity": "simple"
+      "complexity": "simple",
+      "rationale": "راهنمای عملی برای بازبین‌های وفاداری (F0–F3) روی شواهد نمونه؛ بهترین نقطه ورود مشارکت با ۰ بازبینی ثبت‌شده فعلی.",
+      "invariants": [
+        "هر کامیت تغییردهنده reviews/ باید امضای تأییدشده گیت‌هاب داشته باشد."
+      ]
     },
     {
       "id": "doc:reuse",
@@ -98,7 +113,13 @@
         "core",
         "json-schema"
       ],
-      "complexity": "complex"
+      "complexity": "complex",
+      "rationale": "اسکیمای ۴۲ کیلوبایتی Draft 2020-12 که ساختار ۱۱ نوع نود، ۲۵ یال، فیلدهای ممنوعه و بخش‌های اجباری بدنه Markdown را قفل می‌کند.",
+      "failureMode": "هر تغییر ناسازگار در این فایل بلافاصله باعث شکست check_nodes.py و gen_edges.py --check می‌شود.",
+      "tests": [
+        "python -m unittest discover -s .github/scripts",
+        "python .github/scripts/gen_edges.py --check"
+      ]
     },
     {
       "id": "schema:edges",
@@ -194,7 +215,19 @@
         "hub"
       ],
       "complexity": "complex",
-      "languageNotes": "شامل کلاس `Loader` و تابع `read_register()` که توسط `check_curricula.py` و `check_reviews.py` نیز به‌طور مشترک استفاده می‌شوند."
+      "languageNotes": "شامل کلاس `Loader` و تابع `read_register()` که توسط `check_curricula.py` و `check_reviews.py` نیز به‌طور مشترک استفاده می‌شوند.",
+      "rationale": "هاب مرکزی اعتبارسنجی پایتون (fan_in=15 روی تابع check) که Loader امن YAML، regexهای TAG/PROVISIONAL/SHARD_LEN و read_register را برای سایر اسکریپت‌ها فراهم می‌کند.",
+      "invariants": [
+        "نام فایل باید برابر meta['tag'] باشد و فقط پسوند .md در nodes/ مجاز است.",
+        "هر تگ دایمی باید در شارد nodes/<first3>/ و هر شناسه موقت در nodes/~/ قرار گیرد.",
+        "هر لینک داخلی باید به نودی اشاره کند که در مجموعه ids وجود دارد.",
+        "registers/tags.reg دقیقاً ۳ ستون مرتب (tag, commit, kind) دارد."
+      ],
+      "failureMode": "شکستن امضای Loader یا read_register باعث از کار افتادن هم‌زمان check_curricula.py و check_reviews.py می‌شود.",
+      "tests": [
+        "python -m unittest .github/scripts/test_check_nodes.py",
+        "python .github/scripts/check_nodes.py"
+      ]
     },
     {
       "id": "script:check-curricula",
@@ -211,7 +244,12 @@
         "validator",
         "curriculum"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "rationale": "اعتبارسنجی seed.yaml (۱۴ درس، ۲٬۴۱۶ آیتم) و ۶۰ اسکلت پیش‌نویس MSC2020 در برابر اسکیمای curriculum/skeleton و نودهای واقعی.",
+      "tests": [
+        "python -m unittest .github/scripts/test_check_curricula.py",
+        "python .github/scripts/check_curricula.py"
+      ]
     },
     {
       "id": "script:check-reviews",
@@ -228,7 +266,12 @@
         "validator",
         "reviews"
       ],
-      "complexity": "simple"
+      "complexity": "simple",
+      "rationale": "اعتبارسنجی فایل‌های JSONL بازبینی با استفاده از Loader و read_register از check_nodes.py و بررسی فهرست بازبین‌ها.",
+      "tests": [
+        "python -m unittest .github/scripts/test_check_reviews.py",
+        "python .github/scripts/check_reviews.py"
+      ]
     },
     {
       "id": "script:gen-edges",
@@ -245,7 +288,11 @@
         "generator",
         "schema"
       ],
-      "complexity": "simple"
+      "complexity": "simple",
+      "rationale": "تولیدکننده و بررسی‌کننده هم‌گامی schema/edges.md از روی schema/node.v1.json تا مستندات یال‌ها هیچ‌گاه از قرارداد عقب نمانند.",
+      "tests": [
+        "python .github/scripts/gen_edges.py --check"
+      ]
     },
     {
       "id": "script:tests",
@@ -275,7 +322,11 @@
         "automation",
         "linking"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "rationale": "اتصال خودکار آیتم‌های فاقد نود در seed.yaml و اسکلت‌های MSC2020 به نودهای موجود بر پایه کلید نرمال‌شده نام و نام‌مستعار (نه عنوان ویکی‌پدیا).",
+      "invariants": [
+        "تطبیق املای colour/color و -ise/-ize و حذف the/'s و جمع s انجام می‌شود؛ فقط خطوط بدون فیلد node ویرایش می‌شوند."
+      ]
     },
     {
       "id": "script:deploy-cf",
@@ -305,7 +356,11 @@
         "github-actions",
         "gate"
       ],
-      "complexity": "complex"
+      "complexity": "complex",
+      "rationale": "گیت اصلی CI روی push به main، PR و merge_group با ۷ جاب: node files، signed reviews، tags (Rule T03)، lean build، reuse lint، workflow lint و m2 audit.",
+      "invariants": [
+        "permissions: contents: read — هیچ جاب check.yml اجازه نوشتن در مخزن را ندارد."
+      ]
     },
     {
       "id": "wf:mint",
@@ -382,7 +437,14 @@
         "mathlib",
         "formal"
       ],
-      "complexity": "complex"
+      "complexity": "complex",
+      "rationale": "کتابخانه اصلی Lean 4 (نسخه v4.35.0) با autoImplicit=false و relaxedAutoImplicit=false و تست‌های طلایی Math2Test.",
+      "invariants": [
+        "ممیزی اکسیوم فقط propext، Classical.choice و Quot.sound را مجاز می‌داند."
+      ],
+      "tests": [
+        "lake build --wfail && lake test"
+      ]
     },
     {
       "id": "compute:sample",
@@ -495,7 +557,99 @@
           "registers/ (41,143)",
           "prov/ (7,558)"
         ]
-      }
+      },
+      "rationale": "لایه عظیم ۲۲۲٬۶۲۷ فایلی خارج از اسکوپ AST (شامل ۱۴۴٬۵۳۵ رکورد، ۴۱٬۱۴۳ رجیستر، ۲۹٬۳۹۱ نود و ۷٬۵۵۸ فایل اثبات/منشأ).",
+      "failureMode": "ایندکس مستقیم این دایرکتوری‌ها بدون shard-filtering باعث مصرف حافظه بسیار بالا و کندشدن ابزارهای گراف می‌شود."
+    },
+    {
+      "id": "wf:compute",
+      "type": "pipeline",
+      "name": "compute.yml",
+      "filePath": ".github/workflows/compute.yml",
+      "summary": "اجرای بازتولیدپذیر نودهای محاسباتی روی هر دو معماری amd64 و arm64 داخل sandbox ایزوله gVisor (runsc 20261019)، بررسی دایجست ایمیج‌های Nix و اجرای قوانین C01 تا C05.",
+      "rationale": "ضمانت می‌کند نتایج محاسباتی به معماری CPU یا شبکه وابسته نباشند و ایمیج‌های ساخته‌شده از tamnd/math2-agent دقیقاً با manifests/images.yaml مطابقت داشته باشند.",
+      "invariants": [
+        "دایجست Docker Image روی هر دو معماری باید با manifests/images.yaml برابر باشد (Rule C02)."
+      ],
+      "failureMode": "تغییر دایجست یا خطای gVisor مانع عبور قوانین C01–C05 می‌شود.",
+      "tags": [
+        "ci",
+        "reproducibility",
+        "gvisor",
+        "nix"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "wf:codeql-scorecard",
+      "type": "pipeline",
+      "name": "codeql.yml + scorecard.yml",
+      "filePath": ".github/workflows/codeql.yml",
+      "summary": "پایش امنیتی پیوسته کد (CodeQL) و زنجیره تأمین (OpenSSF Scorecard) در کنار actionlint و zizmor در check.yml.",
+      "rationale": "جلوگیری از تزریق دستور در workflowها، اکشن‌های سنجاق‌نشده و آسیب‌پذیری‌های پایتون/اسکریپت‌ها.",
+      "tags": [
+        "security",
+        "ci",
+        "supply-chain"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "lean:attr",
+      "type": "module",
+      "name": "Math2/Meta/Attr.lean",
+      "filePath": "lean/Math2/Meta/Attr.lean",
+      "summary": "تعریف attribute متابرنامه‌نویسی m2 در Lean 4 برای نگاشت تگ‌های نود به قضایای رسمی و مطابقت با Match.lean.",
+      "rationale": "هسته پل رسمی بین گراف دانش Markdown و کدهای Lean 4؛ در تحلیل tree-sitter ابزار codebase-memory-mcp به‌صورت partial-parse علامت خورده است چون نحو metaprogramming Lean 4 بسیار پویاست.",
+      "failureMode": "تحلیل‌گرهای غیر از کامپایلر Lean ممکن است ارجاعات داخلی این فایل را ناقص بخوانند؛ مرجع نهایی lake build --wfail و leanchecker است.",
+      "tags": [
+        "lean4",
+        "metaprogramming",
+        "partial-parse-caveat"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "lean:cert",
+      "type": "module",
+      "name": "Math2/Cert/{Interval,LRAT,Pratt}.lean",
+      "filePath": "lean/Math2/Cert/LRAT.lean",
+      "summary": "ماژول‌های بررسی گواهی‌های محاسباتی (Interval arithmetic، اثبات SAT به قالب LRAT و گواهی اول‌بودن Pratt) همراه با تست‌های Math2Test/Cert.lean.",
+      "rationale": "اجازه می‌دهد ادعاهای محاسباتی با گواهی‌های قابل بازبینی هسته Lean 4 اعتبارسنجی شوند.",
+      "tags": [
+        "lean4",
+        "certificates",
+        "formal-verification"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "schema:computation",
+      "type": "schema",
+      "name": "computation.v1.json",
+      "filePath": "schema/computation.v1.json",
+      "summary": "قرارداد JSON Schema برای نودهای محاسباتی شامل نام ایمیج Nix، checker، ورودی/خروجی و گواهی‌ها.",
+      "rationale": "اتصال مستقیم میان لایه اسکیما و پایپلاین اجرای gVisor در compute.yml.",
+      "tags": [
+        "schema",
+        "compute",
+        "contract"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "doc:attribution",
+      "type": "document",
+      "name": "ATTRIBUTION.md",
+      "filePath": "ATTRIBUTION.md",
+      "summary": "قواعد انتساب منابع بیرونی (ویکی‌پدیا، arXiv، Mathlib و سایر منابع لیست‌شده در manifests/sources.yaml) و هماهنگی با REUSE.toml.",
+      "rationale": "تضمین حقوقی استفاده مجدد از داده‌ها در سه منطقه مجوز مخزن.",
+      "tags": [
+        "license",
+        "attribution",
+        "governance"
+      ],
+      "complexity": "simple"
     }
   ],
   "edges": [
@@ -770,6 +924,102 @@
       "direction": "forward",
       "weight": 0.85,
       "description": "پیوند @[m2 \"TAG\"] به نودها"
+    },
+    {
+      "source": "wf:compute",
+      "target": "schema:computation",
+      "type": "validates",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "قواعد نود محاسباتی و checkerها را مطابق computation.v1.json بررسی می‌کند"
+    },
+    {
+      "source": "wf:compute",
+      "target": "compute:sample",
+      "type": "executes",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "اجرای نمونه‌های محاسباتی داخل sandbox ایزوله gVisor روی amd64 و arm64"
+    },
+    {
+      "source": "wf:compute",
+      "target": "manifest:next",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "نسخه باینری m2 (v0.6.33) را برای اجرای m2 compute verify می‌خواند"
+    },
+    {
+      "source": "wf:check",
+      "target": "wf:codeql-scorecard",
+      "type": "complements",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "همراه actionlint و zizmor امنیت workflow و کد را تضمین می‌کند"
+    },
+    {
+      "source": "wf:check",
+      "target": "doc:reviews-guide",
+      "type": "enforces",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "جاب signed reviews امضای تأییدشده گیت‌هاب را برای کامیت‌های reviews/ اجباری می‌کند"
+    },
+    {
+      "source": "lean:pkg",
+      "target": "lean:attr",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "attribute متابرنامه‌نویسی m2 برای اتصال نودها به Lean 4"
+    },
+    {
+      "source": "lean:pkg",
+      "target": "lean:cert",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "ماژول‌های بررسی گواهی Interval، LRAT و Pratt"
+    },
+    {
+      "source": "lean:attr",
+      "target": "schema:node",
+      "type": "maps_to",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "نگاشت تگ‌های Crockford base32 تعریف‌شده در اسکیما به اعلانات رسمی"
+    },
+    {
+      "source": "doc:attribution",
+      "target": "doc:reuse",
+      "type": "aligns_with",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "هماهنگی قواعد انتساب با مناطق سه‌گانه مجوز REUSE.toml"
+    },
+    {
+      "source": "doc:attribution",
+      "target": "manifest:sources",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "مستندسازی انتساب ۳۶ منبع بیرونی لیست‌شده در manifests/sources.yaml"
+    },
+    {
+      "source": "script:link-items",
+      "target": "topic:seed",
+      "type": "updates",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "تکمیل فیلد node برای آیتم‌های نامتصل seed.yaml با کلید نرمال‌شده"
+    },
+    {
+      "source": "script:link-items",
+      "target": "topic:skeletons",
+      "type": "updates",
+      "direction": "forward",
+      "weight": 0.85,
+      "description": "تکمیل فیلد node برای ۶۰ اسکلت پیش‌نویس MSC2020 بدون تکیه بر عنوان ویکی‌پدیا"
     }
   ],
   "layers": [
@@ -782,8 +1032,12 @@
         "doc:contributing",
         "doc:curation",
         "doc:reviews-guide",
-        "doc:reuse"
-      ]
+        "doc:reuse",
+        "doc:attribution"
+      ],
+      "rationale": "تعریف هویت پروژه، قوانین مشارکت، استانداردهای تراز/هم‌ترازی (CURATION)، راهنمای بازبینی وفاداری (F0–F3) و سه منطقه مجوز REUSE.",
+      "boundary": "ورودی انسانی و قراردادی مخزن؛ بدون کد اجرایی ولی مرجع قوانین CI و lint مجوزها.",
+      "keyInvariant": "هر فایل جدید باید تحت یکی از سه منطقه مجوز REUSE.toml قرار بگیرد (CC BY-SA 4.0 / Apache-2.0 / CC0 1.0)."
     },
     {
       "id": "layer-schemas",
@@ -796,8 +1050,12 @@
         "schema:skeleton",
         "schema:review",
         "schema:cards",
-        "schema:volume-comp"
-      ]
+        "schema:volume-comp",
+        "schema:computation"
+      ],
+      "rationale": "منبع واحد حقیقت (Single Source of Truth) برای اعتبارسنجی JSON Schema (Draft 2020-12) روی ۱۱ نوع نود، ۲۵ نوع یال، برنامه‌های درسی، اسکلت‌های MSC2020، بازبینی‌ها و محاسبات.",
+      "boundary": "تغییر در این لایه مستقیماً توسط test_schema.py و gen_edges.py --check بررسی می‌شود.",
+      "keyInvariant": "schema/edges.md باید خروجی دقیق و بازتولیدپذیر schema/node.v1.json از طریق gen_edges.py باشد."
     },
     {
       "id": "layer-scripts",
@@ -811,7 +1069,10 @@
         "script:tests",
         "script:link-items",
         "script:deploy-cf"
-      ]
+      ],
+      "rationale": "اعتبارسنجی سریع پایتون که قبل و در کنار باینری Go (m2 v0.6.33) روی هر PR اجرا می‌شود؛ check_nodes.py هسته مشترک بارگذار YAML و قواعد تگ/ثبت است.",
+      "boundary": "بدون وابستگی به سرویس بیرونی یا LLM؛ تنها نیازمند پکیج‌های هش‌شده در .github/scripts/requirements.txt.",
+      "keyInvariant": "هیچ شناسه موقتی (~<8 hex>) نباید پس از pass کردن job تگ‌ها به شاخه main راه یابد (Rule T03)."
     },
     {
       "id": "layer-ci",
@@ -823,8 +1084,13 @@
         "wf:audit-import",
         "wf:pages-release",
         "wf:bump-compute",
-        "action:m2-lean"
-      ]
+        "action:m2-lean",
+        "wf:compute",
+        "wf:codeql-scorecard"
+      ],
+      "rationale": "شبکه اعتماد خودکار گیت‌هاب شامل check.yml (۷ جاب موازی)، compute.yml (گزاره بازتولیدپذیری دو معماری با gVisor)، mint.yml، import.yml، release.yml و امنیت زنجیره تأمین (CodeQL و Scorecard).",
+      "boundary": "در check.yml هیچ جابی مجوز نوشتن در مخزن ندارد (permissions: contents: read)؛ فقط mint/import/bump/release در جریان‌های کنترل‌شده تغییر می‌سازند.",
+      "keyInvariant": "کامیت‌هایی که reviews/ را تغییر می‌دهند در PR باید امضای تأییدشده گیت‌هاب داشته باشند (signed reviews job)."
     },
     {
       "id": "layer-formal",
@@ -832,8 +1098,13 @@
       "description": "تعریف‌های رسمی Lean 4/Mathlib برای شواهد E5 و گواهی‌های محاسباتی برای شواهد E4.",
       "nodeIds": [
         "lean:pkg",
-        "compute:sample"
-      ]
+        "compute:sample",
+        "lean:attr",
+        "lean:cert"
+      ],
+      "rationale": "لایه اثبات رسمی Lean 4 / Mathlib v4.35.0 و گواهی‌های محاسباتی اجراشده داخل sandbox امن gVisor (runsc) روی هر دو معماری amd64 و arm64.",
+      "boundary": "تحت ممیزی اکسیوم (propext, Classical.choice, Quot.sound) و بررسی تطابق دایجست ایمیج‌های Nix در manifests/images.yaml.",
+      "keyInvariant": "Mathlib فقط باید به تگ ریلیز (v4.35.0) سنجاق شود، نه شاخه، و با --wfail و leanchecker بیلد شود."
     },
     {
       "id": "layer-taxonomy",
@@ -847,23 +1118,27 @@
         "manifest:sources",
         "manifest:next",
         "data:sharded-external"
-      ]
+      ],
+      "rationale": "رده‌بندی علمی MSC2020، لیست ۱۴ درس پایه (seed.yaml)، ۶۰ اسکلت پیش‌نویس، ثبت نمادگذاری جهانی و مانیفست منابع/نسخه m2.",
+      "boundary": "پل ارتباطی میان لایه اسناد/مباحث و نودهای ۲۹٬۳۹۱گانه داخل دایرکتوری‌های shard شده.",
+      "keyInvariant": "تطبیق آیتم‌ها در link_items.py بر پایه کلید نرمال‌شده نام/نام‌مستعار انجام می‌شود، نه عنوان ویکی‌پدیا یا Wikidata."
     }
   ],
   "tour": [
     {
       "order": 1,
-      "title": "تصویر بزرگ و قواعد بازی",
-      "description": "اول `README.md` و `REUSE.toml` را بخوانید تا بفهمید هر نود یک فایل Markdown با تگ ۶ کاراکتری Crockford base32 است و سه منطقه مجوز (`CC BY-SA 4.0`، `Apache-2.0` و `CC0 1.0`) دارد.",
+      "title": "تصویر بزرگ، سه منطقه مجوز و انتساب",
+      "description": "با README.md، REUSE.toml و ATTRIBUTION.md شروع کنید تا ساختار نودهای Crockford base32 و سه منطقه مجوز (CC BY-SA 4.0، Apache-2.0 و CC0 1.0) را بشناسید.",
       "nodeIds": [
         "doc:readme",
-        "doc:reuse"
+        "doc:reuse",
+        "doc:attribution"
       ]
     },
     {
       "order": 2,
-      "title": "مسیر ارسال اولین تغییر (از پیش‌نویس تا Merge)",
-      "description": "`CONTRIBUTING.md` را مرور کنید: نود جدید با شناسه موقت (`~xxxxxxxx`) ساخته می‌شود، چک‌های `check.yml` اجرا می‌شوند و در پایان نگه‌دارنده با `mint.yml` تگ دائمی می‌زند.",
+      "title": "مسیر ارسال اولین تغییر (Provisional → Mint → Merge)",
+      "description": "نودهای جدید با شناسه موقت ~<8 hex> در nodes/~/ ساخته می‌شوند. جاب tags در check.yml مانع مرج شدن شناسه موقت می‌شود تا نگهداری‌کننده mint.yml را اجرا کند.",
       "nodeIds": [
         "doc:contributing",
         "wf:check",
@@ -872,8 +1147,8 @@
     },
     {
       "order": 3,
-      "title": "قراردادهای ساختاری و اسکیماها",
-      "description": "`schema/node.v1.json` قلب قرارداد داده است و حتی `schema/edges.md` به‌صورت خودکار از بخش `x-m2-edges` آن تولید می‌شود.",
+      "title": "قراردادهای ساختاری و ۲۵ یال گراف",
+      "description": "schema/node.v1.json (۴۲ کیلوبایت) مرجع واحد ۱۱ نوع نود و ۲۵ نوع یال است؛ هر تغییر باید از gen_edges.py --check عبور کند تا schema/edges.md هم‌گام بماند.",
       "nodeIds": [
         "schema:node",
         "schema:edges",
@@ -882,8 +1157,8 @@
     },
     {
       "order": 4,
-      "title": "اعتبارسنجی پایتون و هسته وابستگی‌ها",
-      "description": "`check_nodes.py` مرکز لایه اسکریپت‌هاست؛ `check_curricula.py` و `check_reviews.py` هر دو از آن `Loader` و `read_register()` را می‌خوانند. قبل از PR همیشه ۴۱ تست واحد را اجرا کنید.",
+      "title": "هاب اعتبارسنجی پایتون و وابستگی‌ها",
+      "description": "check_nodes.py (هسته با fan_in=15 روی check) بارگذار YAML و read_register را برای check_curricula.py و check_reviews.py تأمین می‌کند. همه ۴۱ تست پایتون زیر ۰٫۳ ثانیه اجرا می‌شوند.",
       "nodeIds": [
         "script:check-nodes",
         "script:check-curricula",
@@ -893,23 +1168,95 @@
     },
     {
       "order": 5,
-      "title": "پیدا کردن تسک واقعی برای شروع",
-      "description": "`topics/curricula/seed.yaml` فقط ۱۳ آیتم بدون نود دارد و ۶۰ اسکلت `topics/skeletons/` هنوز بازبینی انسانی نشده‌اند. همچنین `reviews/PRACTICE.md` نقطه شروع بازبینی وفاداری است.",
+      "title": "شروع واقعی با curricula و اسکلت‌های MSC2020",
+      "description": "در seed.yaml (۱۴ درس، ۲٬۴۱۶ آیتم) ۱۳ آیتم بدون نود و در ۶۰ اسکلت MSC2020 (۱۲٬۷۶۱ آیتم) ۶۱ آیتم بدون نود وجود دارد؛ scripts/link_items.py اتصال کلیدمحور آن‌ها را تسهیل می‌کند.",
       "nodeIds": [
         "topic:seed",
         "topic:skeletons",
-        "doc:reviews-guide"
+        "script:link-items"
       ]
     },
     {
       "order": 6,
-      "title": "اتصال به موتور `m2` و لایه رسمی Lean",
-      "description": "`manifests/releases/next.yaml` نسخه ابزار `m2` (`v0.6.33`) را پین می‌کند و `lean/` ویژگی `@[m2 \"TAG\"]` را به شواهد رسمی Mathlib وصل می‌کند.",
+      "title": "بازبینی وفاداری (F0–F3) و امضای اجباری کامیت",
+      "description": "فعلاً ۰ بازبینی وفاداری در reviews/ ثبت شده است. راهنمای PRACTICE.md بهترین نقطه شروع است و هر کامیت تغییردهنده reviews/ باید امضای تأییدشده گیت‌هاب داشته باشد.",
+      "nodeIds": [
+        "doc:reviews-guide",
+        "schema:review",
+        "wf:check"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "لایه محاسبات بازتولیدپذیر و gVisor",
+      "description": "compute.yml ایمیج‌های Nix سنجاق‌شده را روی هر دو معماری amd64 و arm64 می‌سازد، دایجست‌ها را با manifests/images.yaml چک می‌کند و درون gVisor (runsc) قوانین C01–C05 را می‌آزماید.",
+      "nodeIds": [
+        "wf:compute",
+        "schema:computation",
+        "compute:sample"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "لایه رسمی Lean 4 / Mathlib v4.35.0 و ممیزی اکسیوم",
+      "description": "پکیج Lean 4 با --wfail، leanchecker و ممیزی اکسیوم (propext، Classical.choice، Quot.sound) ساخته می‌شود. متابرنامه‌نویسی Attr.lean در ابزارهای tree-sitter به‌صورت partial-parse دیده می‌شود.",
       "nodeIds": [
         "manifest:next",
         "action:m2-lean",
-        "lean:pkg"
+        "lean:pkg",
+        "lean:attr",
+        "lean:cert"
       ]
     }
+  ],
+  "flows": [
+    {
+      "id": "flow-node-pr",
+      "title": "جریان ثبت نود جدید تا Merge",
+      "steps": [
+        "ایجاد فایل Markdown با شناسه موقت ~<8 hex> در nodes/~/",
+        "عبور از unittest، gen_edges.py --check و check_nodes.py در check.yml",
+        "توقف کنترل‌شده در جاب tags (Rule T03) تا اجرای mint.yml توسط نگهداری‌کننده",
+        "تبدیل شناسه موقت به تگ ۶ کاراکتری Crockford base32 و ثبت در registers/tags.reg",
+        "اجرای m2 check، m2 pack و m2 audit و سپس merge به main"
+      ]
+    },
+    {
+      "id": "flow-compute-verify",
+      "title": "جریان تأیید محاسبات بازتولیدپذیر (C01–C05)",
+      "steps": [
+        "استخراج نام ایمیج‌های Nix از فایل‌های nodes/ با grep",
+        "ساخت ایمیج‌ها از tamnd/math2-agent (IMAGES_REV) و تطابق دایجست با manifests/images.yaml",
+        "اجرای m2 compute verify -runtime runsc -all درون gVisor روی amd64 و arm64",
+        "مقایسه خروجی هر دو معماری و اجرای m2 audit -rule C01,C02,C03,C04,C05"
+      ]
+    },
+    {
+      "id": "flow-review-sign",
+      "title": "جریان بازبینی وفاداری و امضای دیجیتال",
+      "steps": [
+        "مطالعه reviews/PRACTICE.md و بررسی نمونه 2026-11-arxiv.jsonl",
+        "ثبت رکورد مطابق schema/review.v1.json و اعتبارسنجی با check_reviews.py",
+        "امضای دیجیتال تمام کامیت‌هایی که reviews/ را تغییر می‌دهند",
+        "تأیید خودکار امضا توسط جاب signed reviews از طریق GitHub API"
+      ]
+    },
+    {
+      "id": "flow-curriculum-link",
+      "title": "جریان اتصال برنامه درسی و اسکلت‌های MSC2020",
+      "steps": [
+        "خواندن نودها و ساخت ایندکس کلید نرمال‌شده از نام و نام‌های مستعار",
+        "تطبیق آیتم‌های فاقد فیلد node در seed.yaml و topics/skeletons/*.yaml با link_items.py",
+        "اعتبارسنجی نهایی ساختار و لینک‌ها توسط check_curricula.py"
+      ]
+    }
+  ],
+  "invariants": [
+    "Rule T03: هیچ شناسه موقت (~<8 hex>) نباید به شاخه main وارد شود.",
+    "هر کامیت PR که دایرکتوری reviews/ را تغییر می‌دهد باید امضای تأییدشده گیت‌هاب داشته باشد.",
+    "schema/edges.md باید همواره خروجی دقیق gen_edges.py از روی schema/node.v1.json باشد.",
+    "ممیزی اکسیوم در Lean 4 فقط propext، Classical.choice و Quot.sound را مجاز می‌داند.",
+    "دایجست ایمیج‌های محاسباتی روی amd64 و arm64 باید با manifests/images.yaml مطابقت دقیق داشته باشد.",
+    "هر فایل مخزن باید تحت یکی از سه منطقه مجوز REUSE.toml پوشش داده شود."
   ]
 }
