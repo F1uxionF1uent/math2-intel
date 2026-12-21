@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark light">
   <meta name="generator" content="archify 3.4.0">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>tamnd/math2 — Architecture (commit 35d5da104) Diagram</title>
+  <title>tamnd/math2 — Architecture &amp; Trust Boundaries (commit 35d5da104) Diagram</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -7403,35 +7403,7 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
     }
   </style>
 <script type="application/json" id="archify-software-notices">"NOTICE\nArchify\nCopyright (c) 2026 tt-a1i (Archify)\nCopyright (c) 2025 Cocoon AI\n\nArchify is distributed under the Apache License, Version 2.0 (LICENSE),\nexcept where a file, package manifest, or third-party notice specifies otherwise.\nThe separately versioned DeepSeek Harness adapter remains MIT; its bundled\nSkill retains the license of the immutable source selected in release.json.\n\nCode and contributions received under the MIT License through pre-transition\ncommit 82c7e0f089a02a4d514714adf37dc2061682da5f remain available under their\noriginal terms. Previously published releases keep their existing licenses. The complete historical MIT\ncopyright and permission notice is preserved in LICENSE-MIT. This transition\ndoes not revoke existing MIT grants or assert a new patent grant on behalf\nof historical contributors.\n\nArchify originated from Cocoon-AI/architecture-diagram-generator:\nhttps://github.com/Cocoon-AI/architecture-diagram-generator\n\nThird-party components retain their own licenses; see THIRD_PARTY_NOTICES.md\nand the license files beside those components. Names and logos do not imply\nofficial endorsement, and the software license grants no general trademark\npermission.\n\nThese software licenses cover Archify's embedded runtime and templates, not\nownership of a user's authored content, business data, or source repository.\n\nLICENSE\n\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy] [name of copyright owner]\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n\nLICENSE-MIT\nMIT License\n\nCopyright (c) 2026 tt-a1i (Archify)\nCopyright (c) 2025 Cocoon AI\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nTHIRD_PARTY_NOTICES.md\n# Third-party notices\n\nArchify includes optional vector data for third-party brand marks. These marks\nare provided only to identify technologies and services in user-authored\ndiagrams. Their inclusion does not imply sponsorship, endorsement, partnership,\nor affiliation with Archify.\n\nArchify's license and historical MIT grants are described in LICENSE, NOTICE,\nand LICENSE-MIT. The software license does not\nreplace the copyright licenses, trademark policies, or brand guidelines that\napply to third-party marks. Users are responsible for confirming that their\nparticular use is permitted.\n\n## Simple Icons\n\nMost of the built-in vector paths and their metadata were generated from\n[Simple Icons 16.28.0](https://github.com/simple-icons/simple-icons/tree/16.28.0).\nSimple Icons makes its collection work available under\n[CC0 1.0 Universal](https://github.com/simple-icons/simple-icons/blob/16.28.0/LICENSE.md).\n\nAs Simple Icons explains in its\n[disclaimer](https://github.com/simple-icons/simple-icons/blob/16.28.0/DISCLAIMER.md),\nCC0 for the collection does not mean that every underlying icon is CC0. License\nand brand-guideline metadata may be incomplete or change over time. The absence\nof an individual license entry is not a grant of permission.\n\nArchify embeds the selected icons as vector-path data and may render them in a\nuser-selected color. The following individual licenses were recorded in the\npinned Simple Icons 16.28.0 metadata:\n\n| Mark | Recorded source | Recorded license | Archify treatment |\n|---|---|---|---|\n| Angular | [Angular press kit](https://angular.dev/press-kit) | [`CC-BY-4.0`](https://creativecommons.org/licenses/by/4.0/) | Embedded as vector-path data; color may be changed by the authored diagram. |\n| Apache Airflow | [Apache logos](https://apache.org/logos) | [`Apache-2.0`](https://www.apache.org/licenses/LICENSE-2.0) | Embedded as vector-path data; Apache trademarks remain subject to the [ASF trademark policy](https://www.apache.org/foundation/marks/). |\n| Apache Kafka | [Apache logos](https://apache.org/logos) | [`Apache-2.0`](https://www.apache.org/licenses/LICENSE-2.0) | Embedded as vector-path data; Apache trademarks remain subject to the [ASF trademark policy](https://www.apache.org/foundation/marks/). |\n| .NET | [.NET brand repository](https://github.com/dotnet/brand/blob/c7d0f51b8ec59531332d05fb27a5b758a7a3d689/logo/dotnet-logo.svg) | [`CC0-1.0`](https://creativecommons.org/publicdomain/zero/1.0/) | Embedded as vector-path data; color may be changed by the authored diagram. |\n| JavaScript | [JS community logo](https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/js.svg) | [`MIT`](https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/LICENSE) | Embedded as vector-path data; color may be changed by the authored diagram. |\n| Jenkins | [Jenkins artwork source](https://get.jenkins.io/art/) | [`CC-BY-SA-3.0`](https://creativecommons.org/licenses/by-sa/3.0/) | Embedded as vector-path data; color may be changed by the authored diagram. Jenkins retains its trademark rights. |\n| Rust | [Rust project](https://www.rust-lang.org) | [`CC-BY-SA-4.0`](https://creativecommons.org/licenses/by-sa/4.0/) | Embedded as vector-path data; color may be changed by the authored diagram. See the [Rust media guide](https://www.rust-lang.org/policies/media-guide). |\n| Vue.js | [Vue logo source](https://github.com/vuejs/art/blob/a1c78b74569b70a25300925b4eacfefcc143b8f6/logo.svg) | [`CC-BY-NC-SA-4.0`](https://creativecommons.org/licenses/by-nc-sa/4.0/) | Embedded as vector-path data; color may be changed by the authored diagram. The non-commercial and share-alike conditions remain applicable; see the [Vue artwork terms](https://github.com/vuejs/art/blob/a1c78b74569b70a25300925b4eacfefcc143b8f6/README.md). |\n\nThe source, guideline, and known license fields for every packaged mark are\npreserved in `renderers/shared/generated-brand-marks.mjs`.\n\n## OpenAI mark\n\nThe OpenAI vector path is recorded from the\n[OpenAI brand guidelines](https://openai.com/brand/), not from Simple Icons.\nUse remains subject to those current guidelines and any applicable trademark\nrights. Its inclusion does not state or imply endorsement by OpenAI.\n\n## JetBrains Mono\n\nDelivered Archify viewer artifacts embed the JetBrains Mono variable font\nsubsets served by Google Fonts. For characters covered by these subsets, font\nselection does not depend on a network request or a locally installed copy.\nUncovered characters (including CJK) still use the system fallback stack;\nbrowser and operating-system rasterization can differ.\nJetBrains Mono is maintained at\n[github.com/JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono)\nand is distributed under the SIL Open Font License 1.1. The complete license\ntext is preserved in `assets/JetBrainsMono-OFL.txt` in the packaged Skill and\nin the font CSS carried by standalone HTML and SVG exports.\n\n## Excalifont\n\nDelivered Archify viewer artifacts also embed the Excalifont Regular WOFF2 font\nfor the hand-drawn visual presets (`sketch`, `pastel`, `playbook`, and\n`notebook`). For characters covered by Excalifont, rendering does not depend on\na network request or locally installed font; uncovered characters (including\nCJK) fall back to the local handwriting/system font stack. Excalifont is\nmaintained at [github.com/excalidraw/excalifont](https://github.com/excalidraw/excalifont)\nby Excalidraw and distributed under the SIL Open Font License 1.1, whose\ncomplete text is preserved in `assets/JetBrainsMono-OFL.txt` and in the\nembedded font CSS carried by standalone HTML and SVG exports.\n\n## Pele\n\nThe explainer renders Mermaid chart fences with an unmodified subset of\n[Pele 1.3.0](https://github.com/obsidianmd/pele), copyright (c) 2026 kepano,\ndistributed under the MIT License. The subset and its license text are in\n`explainer/vendor/pele/` in the packaged Skill. Charts are rendered to static\nSVG when a page is built; delivered pages contain no Pele code.\n\n## No additional rights granted\n\nBrand names, logos, and trademarks remain the property of their respective\nowners. This notice records provenance and known terms; it does not grant rights\nthat Archify does not hold, and it does not state that every packaged mark has\nbeen cleared for every commercial, promotional, or redistributive use.\n\n## Story HTML parser\n\nThe Node story scanner and builder include parse5 7.3.0 (MIT) and entities\n6.0.1 (BSD-2-Clause), bundled into `story/vendor/html-parser.mjs`. The parser is\nnot embedded in generated HTML. Pinned sources, rebuild instructions and the\ncomplete licenses are in `story/vendor/`.\n\n## Code Analysis external diagnostics\n\nThe Code Analysis module includes the unmodified\n[OASIS SARIF 2.1.0 schema](https://github.com/oasis-tcs/sarif-spec/blob/1742a253eb654bf8a4ed7c60eaef7412b2c23553/sarif-2.1/schema/sarif-schema-2.1.0.json)\nfrom revision `1742a253`. Its repository content is governed by the\n[OASIS license terms and policies](https://github.com/oasis-tcs/sarif-spec/blob/1742a253eb654bf8a4ed7c60eaef7412b2c23553/LICENSE.md),\nincluding RF on RAND Terms Mode. The original terms are preserved in\n`modules/code-analysis/import/vendor/OASIS-LICENSE.md` in the packaged Skill.\n\nThe line-context fingerprint algorithm is adapted from\n[github/codeql-action](https://github.com/github/codeql-action/blob/592d162ba3b2f5a3411d2cbf01df9f82c492f269/src/fingerprints.ts),\nrevision `592d162b`, copyright (c) 2020 GitHub, under the MIT License.\nThe complete license is preserved in\n`modules/code-analysis/import/vendor/CODEQL-LICENSE.txt` in the packaged Skill.\n\n## Code Analysis Atlas 3D\n\nThe Atlas 3D view includes the unmodified minified build of\n[three.js](https://github.com/mrdoob/three.js) r128 (`three@0.128.0` on npm,\n`build/three.min.js`), copyright 2010-2021 three.js authors, under the MIT\nLicense. It is embedded in the analysis page and runs only when Atlas 3D is\nopened. The complete license is preserved in\n`modules/code-analysis/overlay/vendor/THREE-LICENSE.txt` in the packaged Skill."</script>
-<style id="mobile-overflow-fix">
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { max-width: 100%; overflow-x: hidden; }
-  .container, .header, .header-row, .toolbar, .diagram-container, footer, .legend, .explanation {
-    max-width: 100%;
-    min-width: 0;
-  }
-  .toolbar, .header-row { flex-wrap: wrap; }
-  pre, code {
-    white-space: pre-wrap;
-    word-break: break-word;
-    overflow-wrap: anywhere;
-    max-width: 100%;
-  }
-  .subtitle, h1, a {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-  @media (max-width: 720px) {
-    .toolbar { width: 100%; max-width: 100%; justify-content: flex-start; }
-    .diagram-container[data-wide-diagram="true"] {
-      max-width: 100%;
-      overflow-x: auto;
-      overflow-y: hidden;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-x: contain;
-    }
-  }
-</style>
+<style id="mobile-overflow-fix">html, body { max-width: 100%; overflow-x: hidden; } .stage, .canvas-wrap, .diagram-wrap, main { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }</style>
 </head>
 <body>
   <!-- Toolbar: theme, live visual style, trace motion, presentation stage, export, and the opt-in meta.return close control.
@@ -7579,7 +7551,7 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
            data-preset-badge-blueprint="BLUEPRINT / REV 01"
            data-preset-badge-editorial="EDITORIAL / FIELD NOTE">
         <div class="pulse-dot"></div>
-        <h1>tamnd/math2 — Architecture (commit 35d5da104)</h1>
+        <h1>tamnd/math2 — Architecture &amp; Trust Boundaries (commit 35d5da104)</h1>
       </div>
     </div>
 
@@ -7590,8 +7562,8 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / PLATE 04">
-      <svg viewBox="0 0 1260 740" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="editorial" data-quality-profile="standard" data-node-ui="" data-diagram-type="architecture" data-reader-fit="authored-height">
-        <title id="archify-diagram-title">tamnd/math2 — Architecture (commit 35d5da104)</title>
+      <svg viewBox="0 0 1280 860" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="editorial" data-quality-profile="standard" data-node-ui="" data-diagram-type="architecture" data-reader-fit="authored-height">
+        <title id="archify-diagram-title">tamnd/math2 — Architecture &amp; Trust Boundaries (commit 35d5da104)</title>
         <desc id="archify-diagram-description">An architecture diagram generated by Archify.</desc>
         <!-- Definitions -->
         <defs>
@@ -7649,101 +7621,120 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Boundaries (behind everything) -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="GitHub Actions CI/CD" x="194" y="184" width="422" height="108" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="GitHub Actions CI/CD &amp; Supply Chain" x="194" y="34" width="982" height="258" rx="12" class="c-region" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="Validation &amp; Schema Layer" x="194" y="364" width="437" height="108" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="Validation, Reviews &amp; Schema Layer" x="194" y="364" width="437" height="278" rx="12" class="c-region" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="security-group" data-composition-frame-id="2" data-composition-frame-label="Repository Content &amp; Formal Plane" x="654" y="184" width="502" height="458" rx="8" class="c-security-group" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="security-group" data-composition-frame-id="2" data-composition-frame-label="Repository Content &amp; Formal Plane" x="654" y="184" width="522" height="458" rx="8" class="c-security-group" stroke-width="1"/>
 
         <!-- Connection paths (before components for correct z-order) -->
         <g data-graph-role="automatic-crossover" style="--step:0">
-          <path data-graph-role="automatic-crossover-underlay" d="M 160 241 L 220 241" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="contributor" data-edge-to="ci_check" data-edge-label="open PR" data-edge-key="0" data-edge-id="pr-to-check" data-composition-points="160,241;220,241" data-composition-crossover="halo" data-composition-independent="true" d="M 160 241 L 220 241" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 165 241 L 220 241" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="contributor" data-edge-to="ci_check" data-edge-label="open PR" data-edge-key="0" data-edge-id="pr-to-check" data-composition-points="165,241;220,241" data-composition-crossover="halo" data-composition-independent="true" d="M 165 241 L 220 241" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:1">
-          <path data-graph-role="automatic-crossover-underlay" d="M 360 241 L 440 241" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="ci_check" data-edge-to="ci_mint" data-edge-label="approved" data-edge-key="1" data-edge-id="check-to-mint" data-composition-points="360,241;440,241" data-composition-crossover="halo" data-composition-independent="true" d="M 360 241 L 440 241" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 370 241 L 440 241" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ci_check" data-edge-to="ci_mint" data-edge-label="approved" data-edge-key="1" data-edge-id="check-to-mint" data-composition-points="370,241;440,241" data-composition-crossover="halo" data-composition-independent="true" d="M 370 241 L 440 241" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:2">
           <path data-graph-role="automatic-crossover-underlay" d="M 590 241 L 680 241" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
           <path data-edge-from="ci_mint" data-edge-to="sharded_store" data-edge-label="commit tags" data-edge-key="2" data-edge-id="mint-to-store" data-composition-points="590,241;680,241" data-composition-crossover="halo" data-composition-independent="true" d="M 590 241 L 680 241" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:3">
-          <path data-graph-role="automatic-crossover-underlay" d="M 855 232.95 L 960 232.95" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="sharded_store" data-edge-to="pages_deploy" data-edge-label="build wiki" data-edge-key="3" data-edge-id="store-to-pages" data-composition-points="855,232.95;960,232.95" data-composition-crossover="halo" data-composition-independent="true" d="M 855 232.95 L 960 232.95" class="a-emphasis" data-animate="edge" style="--step:3" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 865 232.95 L 975 232.95" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="sharded_store" data-edge-to="pages_deploy" data-edge-label="build wiki" data-edge-key="3" data-edge-id="store-to-pages" data-composition-points="865,232.95;975,232.95" data-composition-crossover="halo" data-composition-independent="true" d="M 865 232.95 L 975 232.95" class="a-emphasis" data-animate="edge" style="--step:3" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:4">
-          <path data-graph-role="automatic-crossover-underlay" d="M 297.5 122 L 297.5 138.32 Q 297.5 146 305.18 146 L 305.82 146 Q 313.5 146 313.5 153.68 L 313.5 174.72 Q 313.5 186 302.22 186 L 296 186 Q 290 186 290 192 L 290 210" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="m2_toolchain" data-edge-to="ci_check" data-edge-label="m2 audit" data-edge-key="4" data-edge-id="m2-to-check" data-composition-points="297.5,122;297.5,146;313.5,146;313.5,186;290,186;290,210" data-composition-crossover="halo" data-composition-independent="true" d="M 297.5 122 L 297.5 138.32 Q 297.5 146 305.18 146 L 305.82 146 Q 313.5 146 313.5 153.68 L 313.5 174.72 Q 313.5 186 302.22 186 L 296 186 Q 290 186 290 192 L 290 210" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 297.5 122 L 297.5 138.32 Q 297.5 146 305.18 146 L 305.82 146 Q 313.5 146 313.5 153.68 L 313.5 177.12 Q 313.5 186 304.62 186 L 301 186 Q 295 186 295 192 L 295 210" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="m2_toolchain" data-edge-to="ci_check" data-edge-label="m2 audit" data-edge-key="4" data-edge-id="m2-to-check" data-composition-points="297.5,122;297.5,146;313.5,146;313.5,186;295,186;295,210" data-composition-crossover="halo" d="M 297.5 122 L 297.5 138.32 Q 297.5 146 305.18 146 L 305.82 146 Q 313.5 146 313.5 153.68 L 313.5 177.12 Q 313.5 186 304.62 186 L 301 186 Q 295 186 295 192 L 295 210" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:5">
-          <path data-graph-role="automatic-crossover-underlay" d="M 375 91 L 503 91 Q 515 91 515 103 L 515 210" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="m2_toolchain" data-edge-to="ci_mint" data-edge-label="m2 mint" data-edge-key="5" data-edge-id="m2-to-mint" data-composition-points="375,91;515,91;515,210" data-composition-crossover="halo" data-composition-independent="true" d="M 375 91 L 503 91 Q 515 91 515 103 L 515 210" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 375 91 L 387.48 91 Q 399 91 399 102.52 L 399 174 Q 399 186 411 186 L 509 186 Q 515 186 515 192 L 515 210" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="m2_toolchain" data-edge-to="ci_mint" data-edge-label="m2 mint" data-edge-key="5" data-edge-id="m2-to-mint" data-composition-points="375,91;399,91;399,186;515,186;515,210" data-composition-crossover="halo" data-composition-independent="true" d="M 375 91 L 387.48 91 Q 399 91 399 102.52 L 399 174 Q 399 186 411 186 L 509 186 Q 515 186 515 192 L 515 210" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:6">
-          <path data-graph-role="automatic-crossover-underlay" d="M 290 272 L 290 284.72 Q 290 296 301.28 296 L 302.22 296 Q 313.5 296 313.5 307.28 L 313.5 358.32 Q 313.5 366 305.82 366 L 303.5 366 Q 297.5 366 297.5 372 L 297.5 390" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="ci_check" data-edge-to="check_nodes" data-edge-label="run checks" data-edge-key="6" data-edge-id="check-to-py" data-composition-points="290,272;290,296;313.5,296;313.5,366;297.5,366;297.5,390" data-composition-crossover="halo" data-composition-independent="true" d="M 290 272 L 290 284.72 Q 290 296 301.28 296 L 302.22 296 Q 313.5 296 313.5 307.28 L 313.5 358.32 Q 313.5 366 305.82 366 L 303.5 366 Q 297.5 366 297.5 372 L 297.5 390" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 527.5 122 L 527.5 154 Q 527.5 166 515.5 166 L 307 166 Q 295 166 295 178 L 295 210" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ci_security" data-edge-to="ci_check" data-edge-label="lint/scan" data-edge-key="6" data-edge-id="sec-to-check" data-composition-points="527.5,122;527.5,166;295,166;295,210" data-composition-crossover="halo" data-composition-independent="true" d="M 527.5 122 L 527.5 154 Q 527.5 166 515.5 166 L 307 166 Q 295 166 295 178 L 295 210" class="a-dashed" data-animate="edge" style="--step:6" stroke-width="1.5" marker-start="url(#edge-port-dashed)" marker-end="url(#arrowhead-dashed)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:7">
-          <path data-graph-role="automatic-crossover-underlay" d="M 375 421 L 440 421" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="check_nodes" data-edge-to="schemas" data-edge-label="validates" data-edge-key="7" data-edge-id="py-to-schemas" data-composition-points="375,421;440,421" data-composition-crossover="halo" data-composition-independent="true" d="M 375 421 L 440 421" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1062.5 122 L 1062.5 180 Q 1062.5 192 1074.5 192 L 1141 192 Q 1153 192 1153 204 L 1153 354 Q 1153 366 1141 366 L 1076.55 366 Q 1070.55 366 1070.55 372 L 1070.55 390" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ci_compute" data-edge-to="lean_pkg" data-edge-label="runsc verify" data-edge-key="7" data-edge-id="compute-to-lean" data-composition-points="1062.5,122;1062.5,192;1153,192;1153,366;1070.55,366;1070.55,390" data-composition-crossover="halo" data-composition-independent="true" d="M 1062.5 122 L 1062.5 180 Q 1062.5 192 1074.5 192 L 1141 192 Q 1153 192 1153 204 L 1153 354 Q 1153 366 1141 366 L 1076.55 366 Q 1070.55 366 1070.55 372 L 1070.55 390" class="a-emphasis" data-animate="edge" style="--step:7" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:8">
-          <path data-graph-role="automatic-crossover-underlay" d="M 605 421 L 680 421" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="schemas" data-edge-to="taxonomy" data-edge-label="constrains" data-edge-key="8" data-edge-id="schemas-to-taxonomy" data-composition-points="605,421;680,421" data-composition-crossover="halo" data-composition-independent="true" d="M 605 421 L 680 421" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 295 272 L 295 284.72 Q 295 296 306.28 296 L 307.22 296 Q 318.5 296 318.5 307.28 L 318.5 358.32 Q 318.5 366 310.82 366 L 308.5 366 Q 302.5 366 302.5 372 L 302.5 390" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ci_check" data-edge-to="check_nodes" data-edge-label="run checks" data-edge-key="8" data-edge-id="check-to-py" data-composition-points="295,272;295,296;318.5,296;318.5,366;302.5,366;302.5,390" data-composition-crossover="halo" data-composition-independent="true" d="M 295 272 L 295 284.72 Q 295 296 306.28 296 L 307.22 296 Q 318.5 296 318.5 307.28 L 318.5 358.32 Q 318.5 366 310.82 366 L 308.5 366 Q 302.5 366 302.5 372 L 302.5 390" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:9">
-          <path data-graph-role="automatic-crossover-underlay" d="M 767.5 390 L 767.5 272" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="taxonomy" data-edge-to="sharded_store" data-edge-label="links nodes" data-edge-key="9" data-edge-id="taxonomy-to-store" data-composition-points="767.5,390;767.5,272" data-composition-crossover="halo" data-composition-independent="true" d="M 767.5 390 L 767.5 272" class="a-dashed" data-animate="edge" style="--step:9" stroke-width="1.5" marker-start="url(#edge-port-dashed)" marker-end="url(#arrowhead-dashed)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 385 421 L 440 421" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="check_nodes" data-edge-to="schemas" data-edge-label="validates" data-edge-key="9" data-edge-id="py-to-schemas" data-composition-points="385,421;440,421" data-composition-crossover="halo" data-composition-independent="true" d="M 385 421 L 440 421" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:10">
-          <path data-graph-role="automatic-crossover-underlay" d="M 605 591 L 680 591" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="ext_sources" data-edge-to="manifests" data-edge-label="snapshots" data-edge-key="10" data-edge-id="sources-to-manifests" data-composition-points="605,591;680,591" data-composition-crossover="halo" data-composition-independent="true" d="M 605 591 L 680 591" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 302.5 452 L 302.5 560" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="check_nodes" data-edge-to="reviews_store" data-edge-label="check_reviews" data-edge-key="10" data-edge-id="py-to-reviews" data-composition-points="302.5,452;302.5,560" data-composition-crossover="halo" d="M 302.5 452 L 302.5 560" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:11">
-          <path data-graph-role="automatic-crossover-underlay" d="M 767.5 560 L 767.5 452" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="manifests" data-edge-to="taxonomy" data-edge-label="ingest cfg" data-edge-key="11" data-edge-id="manifests-to-taxonomy" data-composition-points="767.5,560;767.5,452" data-composition-crossover="halo" data-composition-independent="true" d="M 767.5 560 L 767.5 452" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 385 591 L 397.48 591 Q 409 591 409 579.48 L 409 488 Q 409 476 421 476 L 516.5 476 Q 522.5 476 522.5 470 L 522.5 452" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="reviews_store" data-edge-to="schemas" data-edge-label="review.v1" data-edge-key="11" data-edge-id="reviews-to-schemas" data-composition-points="385,591;409,591;409,476;522.5,476;522.5,452" data-composition-crossover="halo" data-composition-independent="true" d="M 385 591 L 397.48 591 Q 409 591 409 579.48 L 409 488 Q 409 476 421 476 L 516.5 476 Q 522.5 476 522.5 470 L 522.5 452" class="a-dashed" data-animate="edge" style="--step:11" stroke-width="1.5" marker-start="url(#edge-port-dashed)" marker-end="url(#arrowhead-dashed)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:12">
-          <path data-graph-role="automatic-crossover-underlay" d="M 1045 560 L 1045 452" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="mathlib_ext" data-edge-to="lean_pkg" data-edge-label="lake build" data-edge-key="12" data-edge-id="mathlib-to-lean" data-composition-points="1045,560;1045,452" data-composition-crossover="halo" data-composition-independent="true" d="M 1045 560 L 1045 452" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 605 421 L 680 421" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="schemas" data-edge-to="taxonomy" data-edge-label="constrains" data-edge-key="12" data-edge-id="schemas-to-taxonomy" data-composition-points="605,421;680,421" data-composition-crossover="halo" data-composition-independent="true" d="M 605 421 L 680 421" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:13">
-          <path data-graph-role="automatic-crossover-underlay" d="M 1045 390 L 1045 377.52 Q 1045 366 1033.48 366 L 891 366 Q 879 366 879 354 L 879 254 Q 879 248 873 248 L 855 248" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="lean_pkg" data-edge-to="sharded_store" data-edge-label="@[m2 &quot;TAG&quot;]" data-edge-key="13" data-edge-id="lean-to-store" data-composition-points="1045,390;1045,366;879,366;879,248;855,248" data-composition-crossover="halo" data-composition-independent="true" d="M 1045 390 L 1045 377.52 Q 1045 366 1033.48 366 L 891 366 Q 879 366 879 354 L 879 254 Q 879 248 873 248 L 855 248" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.5" marker-start="url(#edge-port-dashed)" marker-end="url(#arrowhead-dashed)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 772.5 390 L 772.5 272" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="taxonomy" data-edge-to="sharded_store" data-edge-label="links nodes" data-edge-key="13" data-edge-id="taxonomy-to-store" data-composition-points="772.5,390;772.5,272" data-composition-crossover="halo" data-composition-independent="true" d="M 772.5 390 L 772.5 272" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.5" marker-start="url(#edge-port-dashed)" marker-end="url(#arrowhead-dashed)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:14">
+          <path data-graph-role="automatic-crossover-underlay" d="M 615 591 L 680 591" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="ext_sources" data-edge-to="manifests" data-edge-label="snapshots" data-edge-key="14" data-edge-id="sources-to-manifests" data-composition-points="615,591;680,591" data-composition-crossover="halo" data-composition-independent="true" d="M 615 591 L 680 591" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:15">
+          <path data-graph-role="automatic-crossover-underlay" d="M 772.5 560 L 772.5 452" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="manifests" data-edge-to="taxonomy" data-edge-label="ingest cfg" data-edge-key="15" data-edge-id="manifests-to-taxonomy" data-composition-points="772.5,560;772.5,452" data-composition-crossover="halo" data-composition-independent="true" d="M 772.5 560 L 772.5 452" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:16">
+          <path data-graph-role="automatic-crossover-underlay" d="M 1062.5 560 L 1062.5 452" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="mathlib_ext" data-edge-to="lean_pkg" data-edge-label="lake build" data-edge-key="16" data-edge-id="mathlib-to-lean" data-composition-points="1062.5,560;1062.5,452" data-composition-crossover="halo" data-composition-independent="true" d="M 1062.5 560 L 1062.5 452" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:17">
+          <path data-graph-role="automatic-crossover-underlay" d="M 1055.5 390 L 1055.5 377.52 Q 1055.5 366 1043.98 366 L 901 366 Q 889 366 889 354 L 889 254 Q 889 248 883 248 L 865 248" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="lean_pkg" data-edge-to="sharded_store" data-edge-label="@[m2 &quot;TAG&quot;]" data-edge-key="17" data-edge-id="lean-to-store" data-composition-points="1055.5,390;1055.5,366;889,366;889,248;865,248" data-composition-crossover="halo" data-composition-independent="true" d="M 1055.5 390 L 1055.5 377.52 Q 1055.5 366 1043.98 366 L 901 366 Q 889 366 889 354 L 889 254 Q 889 248 883 248 L 865 248" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.5" marker-start="url(#edge-port-dashed)" marker-end="url(#arrowhead-dashed)"/>
+        </g>
+        <g data-graph-role="connector-junctions" aria-hidden="true" pointer-events="none">
+          <circle data-connector-junction="merge" data-junction-keys="4 6" data-junction-vertex="295 186" data-junction-back="0 -1" data-junction-limit="18.5" cx="295" cy="192" r="3.2" class="m-default" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
         </g>
 
         <!-- Components -->
-        <g id="node-contributor" data-node-id="contributor" data-node-label="Contributor PR" tabindex="0" role="button" aria-label="Focus Contributor PR, Provisional ~id, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="Provisional ~id" data-node-tag="ENTRY" data-node-context="Architecture component" data-node-card="">
-          <title>Contributor PR · Provisional ~id · Architecture component · ENTRY</title>
-          <rect x="20" y="210" width="140" height="62" rx="8" class="c-mask"/>
-          <rect x="20" y="210" width="140" height="62" rx="8" class="c-external" data-animate="node" style="--step:0" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(29 235) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-contributor" data-node-id="contributor" data-node-label="Contributor PR" tabindex="0" role="button" aria-label="Focus Contributor PR, Provisional ~&lt;8 hex&gt;, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="Provisional ~&lt;8 hex&gt;" data-node-tag="ENTRY" data-node-context="Architecture component" data-node-card="">
+          <title>Contributor PR · Provisional ~&lt;8 hex&gt; · Architecture component · ENTRY</title>
+          <rect x="20" y="210" width="145" height="62" rx="8" class="c-mask"/>
+          <rect x="20" y="210" width="145" height="62" rx="8" class="c-external" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g data-sigil-anchor="" data-detail-anchor="stack"><g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(29 219) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="stack" x="49" y="229" class="t-primary" font-size="12.2" font-weight="600" text-anchor="start" data-card-width="105">Contributor PR</text>
-          <text data-detail="context" data-detail-anchor="stack" x="49" y="245.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="105">Provisional ~id</text>
-          <text data-detail="fine" x="49" y="260" class="t-external" font-size="10" text-anchor="start" data-card-width="105">ENTRY</text>
+          </g></g>
+          <text data-node-label="" data-detail-anchor="stack" x="49" y="229" class="t-primary" font-size="12.8" font-weight="600" text-anchor="start" data-card-width="110">Contributor PR</text>
+          <text data-detail="context" data-detail-anchor="stack" x="26" y="245.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="133">Provisional ~&lt;8 hex&gt;</text>
+          <text data-detail="fine" x="26" y="260" class="t-external" font-size="10" text-anchor="start" data-card-width="133">ENTRY</text>
         </g>
 
-        <g id="node-ci_check" data-node-id="ci_check" data-node-label="check.yml" tabindex="0" role="button" aria-label="Focus check.yml, PR &amp; main gate, GitHub Actions CI/CD" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="PR &amp; main gate" data-node-tag="CI GATE" data-node-context="GitHub Actions CI/CD" data-node-card="">
-          <title>check.yml · PR &amp; main gate · GitHub Actions CI/CD · CI GATE</title>
-          <rect x="220" y="210" width="140" height="62" rx="8" class="c-mask"/>
-          <rect x="220" y="210" width="140" height="62" rx="8" class="c-messagebus" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(229 235) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-ci_check" data-node-id="ci_check" data-node-label="check.yml" tabindex="0" role="button" aria-label="Focus check.yml, 7 jobs · contents: read, GitHub Actions CI/CD &amp; Supply Chain" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="7 jobs · contents: read" data-node-tag="CI GATE" data-node-context="GitHub Actions CI/CD &amp; Supply Chain" data-node-card="">
+          <title>check.yml · 7 jobs · contents: read · GitHub Actions CI/CD &amp; Supply Chain · CI GATE</title>
+          <rect x="220" y="210" width="150" height="62" rx="8" class="c-mask"/>
+          <rect x="220" y="210" width="150" height="62" rx="8" class="c-messagebus" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g data-sigil-anchor="" data-detail-anchor="stack"><g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(229 215) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
             <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
             <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="stack" x="249" y="229" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="105">check.yml</text>
-          <text data-detail="context" data-detail-anchor="stack" x="249" y="245.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="105">PR &amp; main gate</text>
-          <text data-detail="fine" x="249" y="260" class="t-messagebus" font-size="10" text-anchor="start" data-card-width="105">CI GATE</text>
+          </g></g>
+          <text data-node-label="" data-detail-anchor="stack" x="249" y="225" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="115">check.yml</text>
+          <text data-detail="context" data-detail-anchor="stack" x="226" y="245.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="138"><tspan x="226" dy="-6.5">7 jobs · </tspan><tspan x="226" dy="13">contents: read</tspan></text>
+          <text data-detail="fine" x="226" y="264" class="t-messagebus" font-size="10" text-anchor="start" data-card-width="138">CI GATE</text>
         </g>
 
-        <g id="node-ci_mint" data-node-id="ci_mint" data-node-label="mint.yml" tabindex="0" role="button" aria-label="Focus mint.yml, Assign base32 tags, GitHub Actions CI/CD" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="Assign base32 tags" data-node-tag="MINT" data-node-context="GitHub Actions CI/CD" data-node-card="">
-          <title>mint.yml · Assign base32 tags · GitHub Actions CI/CD · MINT</title>
+        <g id="node-ci_mint" data-node-id="ci_mint" data-node-label="mint.yml" tabindex="0" role="button" aria-label="Focus mint.yml, Assign base32 tags, GitHub Actions CI/CD &amp; Supply Chain" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="Assign base32 tags" data-node-tag="MINT" data-node-context="GitHub Actions CI/CD &amp; Supply Chain" data-node-card="">
+          <title>mint.yml · Assign base32 tags · GitHub Actions CI/CD &amp; Supply Chain · MINT</title>
           <rect x="440" y="210" width="150" height="62" rx="8" class="c-mask"/>
           <rect x="440" y="210" width="150" height="62" rx="8" class="c-messagebus" data-animate="node" style="--step:2" stroke-width="1.5"/>
           <g data-sigil-anchor="" data-detail-anchor="stack"><g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(449 219) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
@@ -7757,50 +7748,50 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
           <text data-detail="fine" x="446" y="260" class="t-messagebus" font-size="10" text-anchor="start" data-card-width="138">MINT</text>
         </g>
 
-        <g id="node-sharded_store" data-node-id="sharded_store" data-node-label="Sharded Data" tabindex="0" role="button" aria-label="Focus Sharded Data, nodes/ (29,391) · records/, Repository Content &amp; Formal Plane" aria-pressed="false" data-node-kind="database" data-node-sublabel="nodes/ (29,391) · records/" data-node-tag="DATA PLANE" data-node-context="Repository Content &amp; Formal Plane" data-node-card="">
-          <title>Sharded Data · nodes/ (29,391) · records/ · Repository Content &amp; Formal Plane · DATA PLANE</title>
-          <rect x="680" y="210" width="175" height="62" rx="8" class="c-mask"/>
-          <rect x="680" y="210" width="175" height="62" rx="8" class="c-database" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g data-sigil-anchor="" data-detail-anchor="stack"><g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(689 215) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-sharded_store" data-node-id="sharded_store" data-node-label="Sharded Data" tabindex="0" role="button" aria-label="Focus Sharded Data, 29,391 nodes · 144k records, Repository Content &amp; Formal Plane" aria-pressed="false" data-node-kind="database" data-node-sublabel="29,391 nodes · 144k records" data-node-tag="DATA PLANE" data-node-context="Repository Content &amp; Formal Plane" data-node-card="">
+          <title>Sharded Data · 29,391 nodes · 144k records · Repository Content &amp; Formal Plane · DATA PLANE</title>
+          <rect x="680" y="210" width="185" height="62" rx="8" class="c-mask"/>
+          <rect x="680" y="210" width="185" height="62" rx="8" class="c-database" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g data-sigil-anchor="" data-detail-anchor="stack"><g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(689 219) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g></g>
-          <text data-node-label="" data-detail-anchor="stack" x="709" y="225" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="140">Sharded Data</text>
-          <text data-detail="context" data-detail-anchor="stack" x="686" y="245.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="163"><tspan x="686" dy="-6.5">nodes/ (29,</tspan><tspan x="686" dy="13">391) · records/</tspan></text>
-          <text data-detail="fine" x="686" y="264" class="t-database" font-size="10" text-anchor="start" data-card-width="163">DATA PLANE</text>
+          <text data-node-label="" data-detail-anchor="stack" x="709" y="229" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="150">Sharded Data</text>
+          <text data-detail="context" data-detail-anchor="stack" x="686" y="245.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="173">29,391 nodes · 144k records</text>
+          <text data-detail="fine" x="686" y="260" class="t-database" font-size="10" text-anchor="start" data-card-width="173">DATA PLANE</text>
         </g>
 
         <g id="node-pages_deploy" data-node-id="pages_deploy" data-node-label="Wiki Publishing" tabindex="0" role="button" aria-label="Focus Wiki Publishing, Cloudflare &amp; GH Pages, Architecture component" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="Cloudflare &amp; GH Pages" data-node-tag="SITE" data-node-context="Architecture component" data-node-card="">
           <title>Wiki Publishing · Cloudflare &amp; GH Pages · Architecture component · SITE</title>
-          <rect x="960" y="210" width="170" height="62" rx="8" class="c-mask"/>
-          <rect x="960" y="210" width="170" height="62" rx="8" class="c-frontend" data-animate="node" style="--step:4" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(969 235) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+          <rect x="975" y="210" width="175" height="62" rx="8" class="c-mask"/>
+          <rect x="975" y="210" width="175" height="62" rx="8" class="c-frontend" data-animate="node" style="--step:4" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(984 235) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="stack" x="989" y="229" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="135">Wiki Publishing</text>
-          <text data-detail="context" data-detail-anchor="stack" x="989" y="245.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="135">Cloudflare &amp; GH Pages</text>
-          <text data-detail="fine" x="989" y="260" class="t-frontend" font-size="10" text-anchor="start" data-card-width="135">SITE</text>
+          <text data-node-label="" data-detail-anchor="stack" x="1004" y="229" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="140">Wiki Publishing</text>
+          <text data-detail="context" data-detail-anchor="stack" x="1004" y="245.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="140">Cloudflare &amp; GH Pages</text>
+          <text data-detail="fine" x="1004" y="260" class="t-frontend" font-size="10" text-anchor="start" data-card-width="140">SITE</text>
         </g>
 
-        <g id="node-check_nodes" data-node-id="check_nodes" data-node-label="Python Validators" tabindex="0" role="button" aria-label="Focus Python Validators, check_nodes.py hub, Validation &amp; Schema Layer" aria-pressed="false" data-node-kind="backend" data-node-sublabel="check_nodes.py hub" data-node-tag="PYTHON" data-node-context="Validation &amp; Schema Layer" data-node-card="">
-          <title>Python Validators · check_nodes.py hub · Validation &amp; Schema Layer · PYTHON</title>
-          <rect x="220" y="390" width="155" height="62" rx="8" class="c-mask"/>
-          <rect x="220" y="390" width="155" height="62" rx="8" class="c-backend" data-animate="node" style="--step:7" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(229 415) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-check_nodes" data-node-id="check_nodes" data-node-label="Python Validators" tabindex="0" role="button" aria-label="Focus Python Validators, check_nodes.py (fan_in 15), Validation, Reviews &amp; Schema Layer" aria-pressed="false" data-node-kind="backend" data-node-sublabel="check_nodes.py (fan_in 15)" data-node-tag="PYTHON" data-node-context="Validation, Reviews &amp; Schema Layer" data-node-card="">
+          <title>Python Validators · check_nodes.py (fan_in 15) · Validation, Reviews &amp; Schema Layer · PYTHON</title>
+          <rect x="220" y="390" width="165" height="62" rx="8" class="c-mask"/>
+          <rect x="220" y="390" width="165" height="62" rx="8" class="c-backend" data-animate="node" style="--step:9" stroke-width="1.5"/>
+          <g data-sigil-anchor="" data-detail-anchor="stack"><g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(229 395) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="stack" x="249" y="409" class="t-primary" font-size="11.5" font-weight="600" text-anchor="start" data-card-width="120">Python Validators</text>
-          <text data-detail="context" data-detail-anchor="stack" x="249" y="425.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="120">check_nodes.py hub</text>
-          <text data-detail="fine" x="249" y="440" class="t-backend" font-size="10" text-anchor="start" data-card-width="120">PYTHON</text>
+          </g></g>
+          <text data-node-label="" data-detail-anchor="stack" x="249" y="405" class="t-primary" font-size="12.5" font-weight="600" text-anchor="start" data-card-width="130">Python Validators</text>
+          <text data-detail="context" data-detail-anchor="stack" x="226" y="425.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="153"><tspan x="226" dy="-6.5">check_nodes.py </tspan><tspan x="226" dy="13">(fan_in 15)</tspan></text>
+          <text data-detail="fine" x="226" y="444" class="t-backend" font-size="10" text-anchor="start" data-card-width="153">PYTHON</text>
         </g>
 
-        <g id="node-schemas" data-node-id="schemas" data-node-label="JSON/YAML Schemas" tabindex="0" role="button" aria-label="Focus JSON/YAML Schemas, node.v1.json · edges.md, Validation &amp; Schema Layer" aria-pressed="false" data-node-kind="backend" data-node-sublabel="node.v1.json · edges.md" data-node-tag="CONTRACTS" data-node-context="Validation &amp; Schema Layer" data-node-card="">
-          <title>JSON/YAML Schemas · node.v1.json · edges.md · Validation &amp; Schema Layer · CONTRACTS</title>
+        <g id="node-schemas" data-node-id="schemas" data-node-label="JSON/YAML Schemas" tabindex="0" role="button" aria-label="Focus JSON/YAML Schemas, node.v1.json · edges.md, Validation, Reviews &amp; Schema Layer" aria-pressed="false" data-node-kind="backend" data-node-sublabel="node.v1.json · edges.md" data-node-tag="CONTRACTS" data-node-context="Validation, Reviews &amp; Schema Layer" data-node-card="">
+          <title>JSON/YAML Schemas · node.v1.json · edges.md · Validation, Reviews &amp; Schema Layer · CONTRACTS</title>
           <rect x="440" y="390" width="165" height="62" rx="8" class="c-mask"/>
-          <rect x="440" y="390" width="165" height="62" rx="8" class="c-backend" data-animate="node" style="--step:8" stroke-width="1.5"/>
+          <rect x="440" y="390" width="165" height="62" rx="8" class="c-backend" data-animate="node" style="--step:10" stroke-width="1.5"/>
           <g data-sigil-anchor="" data-detail-anchor="stack"><g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(449 399) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g></g>
@@ -7809,29 +7800,29 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
           <text data-detail="fine" x="446" y="440" class="t-backend" font-size="10" text-anchor="start" data-card-width="153">CONTRACTS</text>
         </g>
 
-        <g id="node-taxonomy" data-node-id="taxonomy" data-node-label="Taxonomy" tabindex="0" role="button" aria-label="Focus Taxonomy, seed.yaml · 60 skeletons, Repository Content &amp; Formal Plane" aria-pressed="false" data-node-kind="database" data-node-sublabel="seed.yaml · 60 skeletons" data-node-tag="CURRICULUM" data-node-context="Repository Content &amp; Formal Plane" data-node-card="">
-          <title>Taxonomy · seed.yaml · 60 skeletons · Repository Content &amp; Formal Plane · CURRICULUM</title>
-          <rect x="680" y="390" width="175" height="62" rx="8" class="c-mask"/>
-          <rect x="680" y="390" width="175" height="62" rx="8" class="c-database" data-animate="node" style="--step:9" stroke-width="1.5"/>
+        <g id="node-taxonomy" data-node-id="taxonomy" data-node-label="Taxonomy &amp; Seed" tabindex="0" role="button" aria-label="Focus Taxonomy &amp; Seed, seed.yaml · 60 skeletons, Repository Content &amp; Formal Plane" aria-pressed="false" data-node-kind="database" data-node-sublabel="seed.yaml · 60 skeletons" data-node-tag="CURRICULUM" data-node-context="Repository Content &amp; Formal Plane" data-node-card="">
+          <title>Taxonomy &amp; Seed · seed.yaml · 60 skeletons · Repository Content &amp; Formal Plane · CURRICULUM</title>
+          <rect x="680" y="390" width="185" height="62" rx="8" class="c-mask"/>
+          <rect x="680" y="390" width="185" height="62" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
           <g data-sigil-anchor="" data-detail-anchor="stack"><g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(689 399) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g></g>
-          <text data-node-label="" data-detail-anchor="stack" x="709" y="409" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="140">Taxonomy</text>
-          <text data-detail="context" data-detail-anchor="stack" x="686" y="425.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="163">seed.yaml · 60 skeletons</text>
-          <text data-detail="fine" x="686" y="440" class="t-database" font-size="10" text-anchor="start" data-card-width="163">CURRICULUM</text>
+          <text data-node-label="" data-detail-anchor="stack" x="709" y="409" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="150">Taxonomy &amp; Seed</text>
+          <text data-detail="context" data-detail-anchor="stack" x="686" y="425.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="173">seed.yaml · 60 skeletons</text>
+          <text data-detail="fine" x="686" y="440" class="t-database" font-size="10" text-anchor="start" data-card-width="173">CURRICULUM</text>
         </g>
 
-        <g id="node-manifests" data-node-id="manifests" data-node-label="Manifests" tabindex="0" role="button" aria-label="Focus Manifests, sources.yaml · next.yaml, Repository Content &amp; Formal Plane" aria-pressed="false" data-node-kind="backend" data-node-sublabel="sources.yaml · next.yaml" data-node-tag="CONFIG" data-node-context="Repository Content &amp; Formal Plane" data-node-card="">
-          <title>Manifests · sources.yaml · next.yaml · Repository Content &amp; Formal Plane · CONFIG</title>
-          <rect x="680" y="560" width="175" height="62" rx="8" class="c-mask"/>
-          <rect x="680" y="560" width="175" height="62" rx="8" class="c-backend" data-animate="node" style="--step:11" stroke-width="1.5"/>
-          <g data-sigil-anchor="" data-detail-anchor="stack"><g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(689 569) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-manifests" data-node-id="manifests" data-node-label="Manifests" tabindex="0" role="button" aria-label="Focus Manifests, sources · images · next, Repository Content &amp; Formal Plane" aria-pressed="false" data-node-kind="backend" data-node-sublabel="sources · images · next" data-node-tag="CONFIG" data-node-context="Repository Content &amp; Formal Plane" data-node-card="">
+          <title>Manifests · sources · images · next · Repository Content &amp; Formal Plane · CONFIG</title>
+          <rect x="680" y="560" width="185" height="62" rx="8" class="c-mask"/>
+          <rect x="680" y="560" width="185" height="62" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(689 585) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g></g>
-          <text data-node-label="" data-detail-anchor="stack" x="709" y="579" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="140">Manifests</text>
-          <text data-detail="context" data-detail-anchor="stack" x="686" y="595.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="163">sources.yaml · next.yaml</text>
-          <text data-detail="fine" x="686" y="610" class="t-backend" font-size="10" text-anchor="start" data-card-width="163">CONFIG</text>
+          </g>
+          <text data-node-label="" data-detail-anchor="stack" x="709" y="579" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="150">Manifests</text>
+          <text data-detail="context" data-detail-anchor="stack" x="709" y="595.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="150">sources · images · next</text>
+          <text data-detail="fine" x="709" y="610" class="t-backend" font-size="10" text-anchor="start" data-card-width="150">CONFIG</text>
         </g>
 
         <g id="node-m2_toolchain" data-node-id="m2_toolchain" data-node-label="math2-agent (m2)" tabindex="0" role="button" aria-label="Focus math2-agent (m2), Go v0.6.33 pinned, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="Go v0.6.33 pinned" data-node-tag="TOOLCHAIN" data-node-context="Architecture component" data-node-card="">
@@ -7847,111 +7838,169 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
           <text data-detail="fine" x="249" y="110" class="t-external" font-size="10" text-anchor="start" data-card-width="120">TOOLCHAIN</text>
         </g>
 
-        <g id="node-lean_pkg" data-node-id="lean_pkg" data-node-label="lean/ &amp; compute/" tabindex="0" role="button" aria-label="Focus lean/ &amp; compute/, Lean 4 · E4/E5 certs, Repository Content &amp; Formal Plane" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Lean 4 · E4/E5 certs" data-node-tag="FORMAL" data-node-context="Repository Content &amp; Formal Plane" data-node-card="">
-          <title>lean/ &amp; compute/ · Lean 4 · E4/E5 certs · Repository Content &amp; Formal Plane · FORMAL</title>
-          <rect x="960" y="390" width="170" height="62" rx="8" class="c-mask"/>
-          <rect x="960" y="390" width="170" height="62" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(969 415) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+        <g id="node-ci_compute" data-node-id="ci_compute" data-node-label="compute.yml" tabindex="0" role="button" aria-label="Focus compute.yml, gVisor amd64/arm64, GitHub Actions CI/CD &amp; Supply Chain" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="gVisor amd64/arm64" data-node-tag="C01-C05" data-node-context="GitHub Actions CI/CD &amp; Supply Chain" data-node-card="">
+          <title>compute.yml · gVisor amd64/arm64 · GitHub Actions CI/CD &amp; Supply Chain · C01-C05</title>
+          <rect x="975" y="60" width="175" height="62" rx="8" class="c-mask"/>
+          <rect x="975" y="60" width="175" height="62" rx="8" class="c-messagebus" data-animate="node" style="--step:7" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(984 85) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+            <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
+            <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
+            <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
+            <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="stack" x="989" y="409" class="t-primary" font-size="13.8" font-weight="600" text-anchor="start" data-card-width="135">lean/ &amp; compute/</text>
-          <text data-detail="context" data-detail-anchor="stack" x="989" y="425.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="135">Lean 4 · E4/E5 certs</text>
-          <text data-detail="fine" x="989" y="440" class="t-backend" font-size="10" text-anchor="start" data-card-width="135">FORMAL</text>
+          <text data-node-label="" data-detail-anchor="stack" x="1004" y="79" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="140">compute.yml</text>
+          <text data-detail="context" data-detail-anchor="stack" x="1004" y="95.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="140">gVisor amd64/arm64</text>
+          <text data-detail="fine" x="1004" y="110" class="t-messagebus" font-size="10" text-anchor="start" data-card-width="140">C01-C05</text>
         </g>
 
-        <g id="node-mathlib_ext" data-node-id="mathlib_ext" data-node-label="Mathlib v4.35.0" tabindex="0" role="button" aria-label="Focus Mathlib v4.35.0, Formal declarations, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="Formal declarations" data-node-tag="UPSTREAM" data-node-context="Architecture component" data-node-card="">
-          <title>Mathlib v4.35.0 · Formal declarations · Architecture component · UPSTREAM</title>
-          <rect x="960" y="560" width="170" height="62" rx="8" class="c-mask"/>
-          <rect x="960" y="560" width="170" height="62" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(969 585) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-ci_security" data-node-id="ci_security" data-node-label="Security &amp; Lint" tabindex="0" role="button" aria-label="Focus Security &amp; Lint, CodeQL · Scorecard · REUSE, GitHub Actions CI/CD &amp; Supply Chain" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="CodeQL · Scorecard · REUSE" data-node-tag="SUPPLY CHAIN" data-node-context="GitHub Actions CI/CD &amp; Supply Chain" data-node-card="">
+          <title>Security &amp; Lint · CodeQL · Scorecard · REUSE · GitHub Actions CI/CD &amp; Supply Chain · SUPPLY CHAIN</title>
+          <rect x="440" y="60" width="175" height="62" rx="8" class="c-mask"/>
+          <rect x="440" y="60" width="175" height="62" rx="8" class="c-messagebus" data-animate="node" style="--step:6" stroke-width="1.5"/>
+          <g data-sigil-anchor="" data-detail-anchor="stack"><g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(449 65) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+            <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
+            <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
+            <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
+            <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
+          </g></g>
+          <text data-node-label="" data-detail-anchor="stack" x="469" y="75" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="140">Security &amp; Lint</text>
+          <text data-detail="context" data-detail-anchor="stack" x="446" y="95.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="163"><tspan x="446" dy="-6.5">CodeQL · </tspan><tspan x="446" dy="13">Scorecard · REUSE</tspan></text>
+          <text data-detail="fine" x="446" y="114" class="t-messagebus" font-size="10" text-anchor="start" data-card-width="163">SUPPLY CHAIN</text>
+        </g>
+
+        <g id="node-lean_pkg" data-node-id="lean_pkg" data-node-label="lean/ &amp; compute/" tabindex="0" role="button" aria-label="Focus lean/ &amp; compute/, Lean 4 · E4/E5 certs, Repository Content &amp; Formal Plane" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Lean 4 · E4/E5 certs" data-node-tag="FORMAL" data-node-context="Repository Content &amp; Formal Plane" data-node-card="">
+          <title>lean/ &amp; compute/ · Lean 4 · E4/E5 certs · Repository Content &amp; Formal Plane · FORMAL</title>
+          <rect x="975" y="390" width="175" height="62" rx="8" class="c-mask"/>
+          <rect x="975" y="390" width="175" height="62" rx="8" class="c-backend" data-animate="node" style="--step:8" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(984 415) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="stack" x="1004" y="409" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="140">lean/ &amp; compute/</text>
+          <text data-detail="context" data-detail-anchor="stack" x="1004" y="425.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="140">Lean 4 · E4/E5 certs</text>
+          <text data-detail="fine" x="1004" y="440" class="t-backend" font-size="10" text-anchor="start" data-card-width="140">FORMAL</text>
+        </g>
+
+        <g id="node-mathlib_ext" data-node-id="mathlib_ext" data-node-label="Mathlib v4.35.0" tabindex="0" role="button" aria-label="Focus Mathlib v4.35.0, Pinned release tag, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="Pinned release tag" data-node-tag="UPSTREAM" data-node-context="Architecture component" data-node-card="">
+          <title>Mathlib v4.35.0 · Pinned release tag · Architecture component · UPSTREAM</title>
+          <rect x="975" y="560" width="175" height="62" rx="8" class="c-mask"/>
+          <rect x="975" y="560" width="175" height="62" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(984 585) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="stack" x="989" y="579" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="135">Mathlib v4.35.0</text>
-          <text data-detail="context" data-detail-anchor="stack" x="989" y="595.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="135">Formal declarations</text>
-          <text data-detail="fine" x="989" y="610" class="t-external" font-size="10" text-anchor="start" data-card-width="135">UPSTREAM</text>
+          <text data-node-label="" data-detail-anchor="stack" x="1004" y="579" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="140">Mathlib v4.35.0</text>
+          <text data-detail="context" data-detail-anchor="stack" x="1004" y="595.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="140">Pinned release tag</text>
+          <text data-detail="fine" x="1004" y="610" class="t-external" font-size="10" text-anchor="start" data-card-width="140">UPSTREAM</text>
         </g>
 
-        <g id="node-ext_sources" data-node-id="ext_sources" data-node-label="External Sources" tabindex="0" role="button" aria-label="Focus External Sources, Wikidata · arXiv · WP, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="Wikidata · arXiv · WP" data-node-tag="INGEST" data-node-context="Architecture component" data-node-card="">
-          <title>External Sources · Wikidata · arXiv · WP · Architecture component · INGEST</title>
-          <rect x="440" y="560" width="165" height="62" rx="8" class="c-mask"/>
-          <rect x="440" y="560" width="165" height="62" rx="8" class="c-external" data-animate="node" style="--step:10" stroke-width="1.5"/>
-          <g data-sigil-anchor="" data-detail-anchor="stack"><g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(449 569) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-ext_sources" data-node-id="ext_sources" data-node-label="External Sources" tabindex="0" role="button" aria-label="Focus External Sources, Wikidata · arXiv · WP (36), Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="Wikidata · arXiv · WP (36)" data-node-tag="INGEST" data-node-context="Architecture component" data-node-card="">
+          <title>External Sources · Wikidata · arXiv · WP (36) · Architecture component · INGEST</title>
+          <rect x="440" y="560" width="175" height="62" rx="8" class="c-mask"/>
+          <rect x="440" y="560" width="175" height="62" rx="8" class="c-external" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g data-sigil-anchor="" data-detail-anchor="stack"><g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(449 565) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g></g>
-          <text data-node-label="" data-detail-anchor="stack" x="469" y="579" class="t-primary" font-size="13.3" font-weight="600" text-anchor="start" data-card-width="130">External Sources</text>
-          <text data-detail="context" data-detail-anchor="stack" x="446" y="595.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="153">Wikidata · arXiv · WP</text>
-          <text data-detail="fine" x="446" y="610" class="t-external" font-size="10" text-anchor="start" data-card-width="153">INGEST</text>
+          <text data-node-label="" data-detail-anchor="stack" x="469" y="575" class="t-primary" font-size="14" font-weight="600" text-anchor="start" data-card-width="140">External Sources</text>
+          <text data-detail="context" data-detail-anchor="stack" x="446" y="595.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="163"><tspan x="446" dy="-6.5">Wikidata · </tspan><tspan x="446" dy="13">arXiv · WP (36)</tspan></text>
+          <text data-detail="fine" x="446" y="614" class="t-external" font-size="10" text-anchor="start" data-card-width="163">INGEST</text>
+        </g>
+
+        <g id="node-reviews_store" data-node-id="reviews_store" data-node-label="reviews/ (F0-F3)" tabindex="0" role="button" aria-label="Focus reviews/ (F0-F3), Signed commits · 0 live, Validation, Reviews &amp; Schema Layer" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Signed commits · 0 live" data-node-tag="REVIEWS" data-node-context="Validation, Reviews &amp; Schema Layer" data-node-card="">
+          <title>reviews/ (F0-F3) · Signed commits · 0 live · Validation, Reviews &amp; Schema Layer · REVIEWS</title>
+          <rect x="220" y="560" width="165" height="62" rx="8" class="c-mask"/>
+          <rect x="220" y="560" width="165" height="62" rx="8" class="c-backend" data-animate="node" style="--step:11" stroke-width="1.5"/>
+          <g data-sigil-anchor="" data-detail-anchor="stack"><g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(229 569) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g></g>
+          <text data-node-label="" data-detail-anchor="stack" x="249" y="579" class="t-primary" font-size="13.1" font-weight="600" text-anchor="start" data-card-width="130">reviews/ (F0-F3)</text>
+          <text data-detail="context" data-detail-anchor="stack" x="226" y="595.5" class="t-muted" font-size="10.5" text-anchor="start" data-card-width="153">Signed commits · 0 live</text>
+          <text data-detail="fine" x="226" y="610" class="t-backend" font-size="10" text-anchor="start" data-card-width="153">REVIEWS</text>
         </g>
 
         <!-- Connection labels -->
         <g data-detail="context" data-edge-from="contributor" data-edge-to="ci_check" data-edge-label="open PR" data-edge-key="0" data-edge-id="pr-to-check">
-          <rect x="168.2" y="211" width="43.6" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
-          <text x="190" y="221" class="t-edge-emphasis" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">open PR</text>
+          <rect x="170.7" y="211" width="43.6" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+          <text x="192.5" y="221" class="t-edge-emphasis" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">open PR</text>
         </g>
         <g data-detail="context" data-edge-from="ci_check" data-edge-to="ci_mint" data-edge-label="approved" data-edge-key="1" data-edge-id="check-to-mint">
-          <rect x="375.8" y="211" width="48.4" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
-          <text x="400" y="221" class="t-edge-emphasis" font-size="10" font-weight="500" textLength="44.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle">approved</text>
+          <rect x="380.8" y="211" width="48.4" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+          <text x="405" y="221" class="t-edge-emphasis" font-size="10" font-weight="500" textLength="44.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle">approved</text>
         </g>
         <g data-detail="context" data-edge-from="ci_mint" data-edge-to="sharded_store" data-edge-label="commit tags" data-edge-key="2" data-edge-id="mint-to-store">
           <rect x="603.6" y="211" width="62.8" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
           <text x="635" y="221" class="t-edge-emphasis" font-size="10" font-weight="500" textLength="58.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">commit tags</text>
         </g>
         <g data-detail="context" data-edge-from="sharded_store" data-edge-to="pages_deploy" data-edge-label="build wiki" data-edge-key="3" data-edge-id="store-to-pages">
-          <rect x="878.5" y="202.95" width="58" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
-          <text x="907.5" y="212.95" class="t-edge-emphasis" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">build wiki</text>
+          <rect x="891" y="202.95" width="58" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+          <text x="920" y="212.95" class="t-edge-emphasis" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">build wiki</text>
         </g>
         <g data-detail="context" data-edge-from="m2_toolchain" data-edge-to="ci_check" data-edge-label="m2 audit" data-edge-key="4" data-edge-id="m2-to-check">
-          <rect x="253.3" y="126" width="48.4" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="277.5" y="136" class="t-edge-default" font-size="10" font-weight="500" textLength="44.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle">m2 audit</text>
+          <rect x="235.8" y="126" width="48.4" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="260" y="136" class="t-edge-default" font-size="10" font-weight="500" textLength="44.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle">m2 audit</text>
         </g>
         <g data-detail="context" data-edge-from="m2_toolchain" data-edge-to="ci_mint" data-edge-label="m2 mint" data-edge-key="5" data-edge-id="m2-to-mint">
-          <rect x="493.2" y="118.5" width="43.6" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="515" y="128.5" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">m2 mint</text>
+          <rect x="377.2" y="106.5" width="43.6" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="399" y="116.5" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">m2 mint</text>
         </g>
-        <g data-detail="context" data-edge-from="ci_check" data-edge-to="check_nodes" data-edge-label="run checks" data-edge-key="6" data-edge-id="check-to-py">
-          <rect x="238.75" y="276" width="58" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="267.75" y="286" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">run checks</text>
+        <g data-detail="context" data-edge-from="ci_security" data-edge-to="ci_check" data-edge-label="lint/scan" data-edge-key="6" data-edge-id="sec-to-check">
+          <rect x="412.65" y="146" width="53.199999999999996" height="14" rx="7" class="c-mask c-pill c-pill-dashed"/>
+          <text x="439.25" y="156" class="t-edge-dashed" font-size="10" font-weight="500" textLength="49.199999999999996" lengthAdjust="spacingAndGlyphs" text-anchor="middle">lint/scan</text>
         </g>
-        <g data-detail="context" data-edge-from="check_nodes" data-edge-to="schemas" data-edge-label="validates" data-edge-key="7" data-edge-id="py-to-schemas">
-          <rect x="380.9" y="391" width="53.199999999999996" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="407.5" y="401" class="t-edge-default" font-size="10" font-weight="500" textLength="49.199999999999996" lengthAdjust="spacingAndGlyphs" text-anchor="middle">validates</text>
+        <g data-detail="context" data-edge-from="ci_compute" data-edge-to="lean_pkg" data-edge-label="runsc verify" data-edge-key="7" data-edge-id="compute-to-lean">
+          <rect x="1111.95" y="172" width="67.6" height="14" rx="7" class="c-mask c-pill c-pill-emphasis"/>
+          <text x="1145.75" y="182" class="t-edge-emphasis" font-size="10" font-weight="500" textLength="63.599999999999994" lengthAdjust="spacingAndGlyphs" text-anchor="middle">runsc verify</text>
         </g>
-        <g data-detail="context" data-edge-from="schemas" data-edge-to="taxonomy" data-edge-label="constrains" data-edge-key="8" data-edge-id="schemas-to-taxonomy">
+        <g data-detail="context" data-edge-from="ci_check" data-edge-to="check_nodes" data-edge-label="run checks" data-edge-key="8" data-edge-id="check-to-py">
+          <rect x="243.75" y="276" width="58" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="272.75" y="286" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">run checks</text>
+        </g>
+        <g data-detail="context" data-edge-from="check_nodes" data-edge-to="schemas" data-edge-label="validates" data-edge-key="9" data-edge-id="py-to-schemas">
+          <rect x="385.9" y="391" width="53.199999999999996" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="412.5" y="401" class="t-edge-default" font-size="10" font-weight="500" textLength="49.199999999999996" lengthAdjust="spacingAndGlyphs" text-anchor="middle">validates</text>
+        </g>
+        <g data-detail="context" data-edge-from="check_nodes" data-edge-to="reviews_store" data-edge-label="check_reviews" data-edge-key="10" data-edge-id="py-to-reviews">
+          <rect x="311.8" y="500" width="72.4" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="348" y="510" class="t-edge-default" font-size="10" font-weight="500" textLength="68.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle">check_reviews</text>
+        </g>
+        <g data-detail="context" data-edge-from="reviews_store" data-edge-to="schemas" data-edge-label="review.v1" data-edge-key="11" data-edge-id="reviews-to-schemas">
+          <rect x="404.4" y="525.5" width="53.199999999999996" height="14" rx="7" class="c-mask c-pill c-pill-dashed"/>
+          <text x="431" y="535.5" class="t-edge-dashed" font-size="10" font-weight="500" textLength="49.199999999999996" lengthAdjust="spacingAndGlyphs" text-anchor="middle">review.v1</text>
+        </g>
+        <g data-detail="context" data-edge-from="schemas" data-edge-to="taxonomy" data-edge-label="constrains" data-edge-key="12" data-edge-id="schemas-to-taxonomy">
           <rect x="613.5" y="391" width="58" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
           <text x="642.5" y="401" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">constrains</text>
         </g>
-        <g data-detail="context" data-edge-from="taxonomy" data-edge-to="sharded_store" data-edge-label="links nodes" data-edge-key="9" data-edge-id="taxonomy-to-store">
-          <rect x="770.1" y="370" width="62.8" height="14" rx="7" class="c-mask c-pill c-pill-dashed"/>
-          <text x="801.5" y="380" class="t-edge-dashed" font-size="10" font-weight="500" textLength="58.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">links nodes</text>
+        <g data-detail="context" data-edge-from="taxonomy" data-edge-to="sharded_store" data-edge-label="links nodes" data-edge-key="13" data-edge-id="taxonomy-to-store">
+          <rect x="775.1" y="370" width="62.8" height="14" rx="7" class="c-mask c-pill c-pill-dashed"/>
+          <text x="806.5" y="380" class="t-edge-dashed" font-size="10" font-weight="500" textLength="58.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">links nodes</text>
         </g>
-        <g data-detail="context" data-edge-from="ext_sources" data-edge-to="manifests" data-edge-label="snapshots" data-edge-key="10" data-edge-id="sources-to-manifests">
-          <rect x="615.9" y="561" width="53.199999999999996" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="642.5" y="571" class="t-edge-default" font-size="10" font-weight="500" textLength="49.199999999999996" lengthAdjust="spacingAndGlyphs" text-anchor="middle">snapshots</text>
+        <g data-detail="context" data-edge-from="ext_sources" data-edge-to="manifests" data-edge-label="snapshots" data-edge-key="14" data-edge-id="sources-to-manifests">
+          <rect x="620.9" y="561" width="53.199999999999996" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="647.5" y="571" class="t-edge-default" font-size="10" font-weight="500" textLength="49.199999999999996" lengthAdjust="spacingAndGlyphs" text-anchor="middle">snapshots</text>
         </g>
-        <g data-detail="context" data-edge-from="manifests" data-edge-to="taxonomy" data-edge-label="ingest cfg" data-edge-key="11" data-edge-id="manifests-to-taxonomy">
-          <rect x="772.5" y="540" width="58" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="801.5" y="550" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">ingest cfg</text>
+        <g data-detail="context" data-edge-from="manifests" data-edge-to="taxonomy" data-edge-label="ingest cfg" data-edge-key="15" data-edge-id="manifests-to-taxonomy">
+          <rect x="777.5" y="540" width="58" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="806.5" y="550" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">ingest cfg</text>
         </g>
-        <g data-detail="context" data-edge-from="mathlib_ext" data-edge-to="lean_pkg" data-edge-label="lake build" data-edge-key="12" data-edge-id="mathlib-to-lean">
-          <rect x="1050" y="540" width="58" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="1079" y="550" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">lake build</text>
+        <g data-detail="context" data-edge-from="mathlib_ext" data-edge-to="lean_pkg" data-edge-label="lake build" data-edge-key="16" data-edge-id="mathlib-to-lean">
+          <rect x="1067.5" y="540" width="58" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="1096.5" y="550" class="t-edge-default" font-size="10" font-weight="500" textLength="54" lengthAdjust="spacingAndGlyphs" text-anchor="middle">lake build</text>
         </g>
-        <g data-detail="context" data-edge-from="lean_pkg" data-edge-to="sharded_store" data-edge-label="@[m2 &quot;TAG&quot;]" data-edge-key="13" data-edge-id="lean-to-store">
-          <rect x="958.6" y="332" width="62.8" height="14" rx="7" class="c-mask c-pill c-pill-dashed"/>
-          <text x="990" y="342" class="t-edge-dashed" font-size="10" font-weight="500" textLength="58.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">@[m2 &quot;TAG&quot;]</text>
+        <g data-detail="context" data-edge-from="lean_pkg" data-edge-to="sharded_store" data-edge-label="@[m2 &quot;TAG&quot;]" data-edge-key="17" data-edge-id="lean-to-store">
+          <rect x="968.85" y="332" width="62.8" height="14" rx="7" class="c-mask c-pill c-pill-dashed"/>
+          <text x="1000.25" y="342" class="t-edge-dashed" font-size="10" font-weight="500" textLength="58.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">@[m2 &quot;TAG&quot;]</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="GitHub Actions CI/CD">
-          <rect data-graph-role="structural-frame-label-mask" x="298" y="190" width="118" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="302" y="203" class="t-cloud" font-size="9" font-weight="600">GitHub Actions CI/CD</text>
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="GitHub Actions CI/CD &amp; Supply Chain">
+          <rect data-graph-role="structural-frame-label-mask" x="198" y="40" width="199" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="202" y="53" class="t-cloud" font-size="9" font-weight="600">GitHub Actions CI/CD &amp; Supply Chain</text>
         </g>
 
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="region" data-composition-frame-label="Validation &amp; Schema Layer">
-          <rect data-graph-role="structural-frame-label-mask" x="305.5" y="370" width="145" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="309.5" y="383" class="t-cloud" font-size="9" font-weight="600">Validation &amp; Schema Layer</text>
+        <g data-graph-role="structural-frame-label" data-composition-frame-id="1" data-composition-frame-kind="region" data-composition-frame-label="Validation, Reviews &amp; Schema Layer">
+          <rect data-graph-role="structural-frame-label-mask" x="310.5" y="370" width="193.6" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="314.5" y="383" class="t-cloud" font-size="9" font-weight="600">Validation, Reviews &amp; Schema Layer</text>
         </g>
 
         <g data-graph-role="structural-frame-label" data-composition-frame-id="2" data-composition-frame-kind="security-group" data-composition-frame-label="Repository Content &amp; Formal Plane">
@@ -7961,26 +8010,26 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
 
         <!-- Legend -->
         <g data-legend="" data-legend-bridge="">
-          <text x="40" y="704" class="t-primary" font-size="12" font-weight="650">Legend</text>
-          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="Published wiki" data-legend-x="40" data-legend-baseline="724" data-legend-width="130">
-            <rect x="40" y="715" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
-            <text x="62" y="724" class="t-muted" font-size="10" font-weight="500">Published wiki</text>
+          <text x="40" y="824" class="t-primary" font-size="12" font-weight="650">Legend</text>
+          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="Published wiki" data-legend-x="40" data-legend-baseline="844" data-legend-width="130">
+            <rect x="40" y="835" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
+            <text x="62" y="844" class="t-muted" font-size="10" font-weight="500">Published wiki</text>
           </g>
-          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="Validation &amp; formal modules" data-legend-x="192" data-legend-baseline="724" data-legend-width="211">
-            <rect x="192" y="715" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
-            <text x="214" y="724" class="t-muted" font-size="10" font-weight="500">Validation &amp; formal modules</text>
+          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="Validation, reviews &amp; formal" data-legend-x="192" data-legend-baseline="844" data-legend-width="217">
+            <rect x="192" y="835" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+            <text x="214" y="844" class="t-muted" font-size="10" font-weight="500">Validation, reviews &amp; formal</text>
           </g>
-          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="Sharded data plane" data-legend-x="425" data-legend-baseline="724" data-legend-width="155">
-            <rect x="425" y="715" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
-            <text x="447" y="724" class="t-muted" font-size="10" font-weight="500">Sharded data plane</text>
+          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="Sharded data plane" data-legend-x="431" data-legend-baseline="844" data-legend-width="155">
+            <rect x="431" y="835" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
+            <text x="453" y="844" class="t-muted" font-size="10" font-weight="500">Sharded data plane</text>
           </g>
-          <g data-legend-semantic-kind="messagebus" data-legend-kind="messagebus" data-legend-label="GitHub Actions CI/CD" data-legend-x="602" data-legend-baseline="724" data-legend-width="167">
-            <rect x="602" y="715" width="16" height="10" rx="2.5" class="c-messagebus" stroke-width="1"/>
-            <text x="624" y="724" class="t-muted" font-size="10" font-weight="500">GitHub Actions CI/CD</text>
+          <g data-legend-semantic-kind="messagebus" data-legend-kind="messagebus" data-legend-label="GitHub Actions CI/CD" data-legend-x="608" data-legend-baseline="844" data-legend-width="167">
+            <rect x="608" y="835" width="16" height="10" rx="2.5" class="c-messagebus" stroke-width="1"/>
+            <text x="630" y="844" class="t-muted" font-size="10" font-weight="500">GitHub Actions CI/CD</text>
           </g>
-          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="External repos &amp; contributors" data-legend-x="791" data-legend-baseline="724" data-legend-width="223">
-            <rect x="791" y="715" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
-            <text x="813" y="724" class="t-muted" font-size="10" font-weight="500">External repos &amp; contributors</text>
+          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="External repos &amp; contributors" data-legend-x="797" data-legend-baseline="844" data-legend-width="223">
+            <rect x="797" y="835" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
+            <text x="819" y="844" class="t-muted" font-size="10" font-weight="500">External repos &amp; contributors</text>
           </g>
         </g>
       </svg>
@@ -8203,10 +8252,10 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
           <h3>Primary Contribution Flow</h3>
         </div>
         <ul>
-          <li>PRs add provisional ~id nodes in nodes/~/</li>
-          <li>check.yml runs Python validators &amp; m2 audit -changed</li>
-          <li>Maintainer triggers mint.yml to assign permanent base32 tags</li>
-          <li>Merging to main publishes math2.tamnd.com &amp; GH Pages</li>
+          <li>PRs add provisional ~&lt;8 hex&gt; IDs in nodes/~/</li>
+          <li>check.yml runs 7 read-only jobs incl. m2 audit -changed</li>
+          <li>Rule T03 blocks merge until mint.yml assigns base32 tags</li>
+          <li>main pushes build math2.tamnd.com &amp; GH Pages</li>
         </ul>
       </div>
 
@@ -8216,21 +8265,36 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
           <h3>Validation &amp; Schema Core</h3>
         </div>
         <ul>
-          <li>schema/node.v1.json is the single source of truth</li>
-          <li>check_nodes.py is shared by check_curricula.py &amp; check_reviews.py</li>
-          <li>41 Python unit tests pass with zero Go dependency</li>
+          <li>schema/node.v1.json (42 KB) defines 11 kinds &amp; 25 edges</li>
+          <li>check_nodes.py shares YAML Loader &amp; read_register</li>
+          <li>41 Python unit tests pass in 0.292s with zero Go deps</li>
+          <li>gen_edges.py --check keeps schema/edges.md in sync</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div class="card-dot amber"></div>
-          <h3>Data Plane &amp; External Links</h3>
+          <h3>Compute &amp; Formal Plane</h3>
         </div>
         <ul>
-          <li>29,391 nodes, 144,535 records, 41,143 registers, 7,558 prov files</li>
-          <li>m2 v0.6.33 pinned in manifests/releases/next.yaml</li>
-          <li>Lean 4 / Mathlib v4.35.0 backs E5 proofs; compute/ backs E4</li>
+          <li>29,391 nodes, 144,535 records, 41,143 registers, 7,558 prov</li>
+          <li>compute.yml verifies Nix image digests in gVisor (C01-C05)</li>
+          <li>Lean 4 / Mathlib v4.35.0 enforces --wfail + axiom audit</li>
+          <li>Attr.lean metaprogramming needs Lake/leanchecker (not AST)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot rose"></div>
+          <h3>Trust Boundaries &amp; Failure Modes</h3>
+        </div>
+        <ul>
+          <li>check.yml has permissions: contents: read (zero write)</li>
+          <li>PRs editing reviews/ fail without verified commit signatures</li>
+          <li>REUSE.toml enforces 3 license zones on every file</li>
+          <li>README status text still lags (claims M1 / 2 nodes)</li>
         </ul>
       </div>
     </div>
