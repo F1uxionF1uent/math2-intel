@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Understand Anything — tamnd/math2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Understand Anything — tamnd/math2 (Deep Semantic)</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -18,330 +18,308 @@
     --rose: #ff6b81;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
+  html, body {
+    margin: 0; padding: 0; max-width: 100%; overflow-x: hidden;
+    font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
   }
-  .ltr { direction: ltr; unicode-bidi: embed; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  a { color: var(--accent); }
+  code, pre, .ltr {
+    direction: ltr; unicode-bidi: embed;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  code {
+    background: #1b2544; padding: 1px 6px; border-radius: 5px;
+    font-size: 0.86em; word-break: break-word; overflow-wrap: anywhere;
+  }
+  pre {
+    background: #070b16; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; overflow-x: auto; max-width: 100%; font-size: 0.82rem;
+    line-height: 1.5; margin: 10px 0; text-align: left;
+  }
   header {
-    padding: 20px 24px;
-    border-bottom: 1px solid var(--border);
+    padding: 18px 16px; border-bottom: 1px solid var(--border);
     background: linear-gradient(135deg, #10172b 0%, #162140 100%);
-    display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
   }
-  header h1 { margin: 0; font-size: 1.35rem; }
-  header .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-  .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 1.25rem; }
+  header .sub { color: var(--muted); font-size: 0.88rem; margin: 0 0 12px; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
   .pill {
     background: var(--panel-2); border: 1px solid var(--border);
-    padding: 6px 12px; border-radius: 999px; font-size: 0.85rem;
+    padding: 4px 10px; border-radius: 999px; font-size: 0.8rem;
   }
   .pill strong { color: var(--accent); }
+  .pill.note { border-color: #3ddc9755; color: var(--green); }
   nav.tabs {
-    display: flex; gap: 8px; padding: 12px 24px; border-bottom: 1px solid var(--border);
-    background: var(--panel); flex-wrap: wrap;
-  }
-  .tab-btn {
-    background: transparent; color: var(--muted); border: 1px solid var(--border);
-    padding: 8px 14px; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 0.92rem;
-  }
-  .tab-btn.active { background: var(--accent); color: #081020; border-color: var(--accent); font-weight: 700; }
-  main { max-width: 1280px; margin: 0 auto; padding: 20px 24px 48px; }
-  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; align-items: center; }
-  input[type="search"] {
-    background: var(--panel); color: var(--text); border: 1px solid var(--border);
-    border-radius: 10px; padding: 9px 14px; min-width: 240px; flex: 1; font-family: inherit;
-  }
-  .filter-chip {
-    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
-    border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 0.82rem; font-family: inherit;
-  }
-  .filter-chip.active { background: rgba(106,169,255,0.18); color: var(--accent); border-color: var(--accent); }
-  .layout { display: grid; grid-template-columns: 1fr 340px; gap: 18px; align-items: start; }
-  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
-  .layer-section {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-    padding: 16px; margin-bottom: 16px;
-  }
-  .layer-header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
-  .layer-header h2 { margin: 0; font-size: 1.05rem; color: var(--accent); }
-  .layer-desc { color: var(--muted); font-size: 0.88rem; margin: 0 0 12px; }
-  .node-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-  .node-card {
-    background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
-    padding: 12px; cursor: pointer; transition: border-color 0.15s, transform 0.12s;
-  }
-  .node-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-  .node-card.selected { border-color: var(--green); box-shadow: 0 0 0 1px var(--green) inset; }
-  .node-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; word-break: break-word; }
-  .node-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-  .badge {
-    font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted);
-  }
-  .c-simple { color: var(--green); border-color: rgba(61,220,151,0.4); }
-  .c-moderate { color: var(--amber); border-color: rgba(247,185,85,0.4); }
-  .c-complex { color: var(--rose); border-color: rgba(255,107,129,0.4); }
-  aside.inspector {
-    position: sticky; top: 16px; background: var(--panel); border: 1px solid var(--border);
-    border-radius: 14px; padding: 16px;
-  }
-  aside.inspector h3 { margin: 0 0 6px; font-size: 1rem; color: var(--accent); }
-  .edge-list { list-style: none; padding: 0; margin: 8px 0 0; }
-  .edge-list li {
-    background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
-    padding: 8px 10px; margin-bottom: 6px; font-size: 0.82rem;
-  }
-  .tour-card {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-    padding: 18px; margin-bottom: 14px; display: flex; gap: 14px; align-items: flex-start;
-  }
-  .step-num {
-    min-width: 34px; height: 34px; border-radius: 50%; background: var(--accent);
-    color: #081020; font-weight: 800; display: grid; place-items: center;
-  }
-  .hidden { display: none; }
-  .edge-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-  .edge-table th, .edge-table td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: right; }
-  .edge-table th { color: var(--accent); background: var(--panel-2); }
-
-  /* Mobile 375px horizontal overflow fix */
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { max-width: 100%; overflow-x: hidden; }
-  header, nav.tabs, main, .layout, .layer-section, .node-grid, .node-card, .tour-card, aside.inspector, .toolbar {
-    min-width: 0;
-    max-width: 100%;
-  }
-  header, nav.tabs, .toolbar, .layer-header, .node-meta { flex-wrap: wrap; }
-  pre, code {
-    white-space: pre-wrap;
-    word-break: break-word;
-    overflow-wrap: anywhere;
-    max-width: 100%;
-  }
-  a, .ltr, .pill, .badge, .edge-list li, .tour-card p {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-  input[type="search"] { min-width: 0; width: 100%; }
-  .scroll-box {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
+    display: flex; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--border);
+    background: var(--panel); overflow-x: auto; max-width: 100%;
     -webkit-overflow-scrolling: touch;
   }
-  @media (max-width: 600px) {
-    header, nav.tabs { padding-left: 14px; padding-right: 14px; }
-    main { padding: 14px 12px 40px; }
-    .layer-section, .tour-card, aside.inspector { padding: 12px; }
-    .node-grid { grid-template-columns: 1fr; }
-    .tour-card { flex-direction: column; gap: 10px; }
-    .edge-table th, .edge-table td { padding: 7px 6px; font-size: 0.78rem; }
+  .tab-btn {
+    flex: 0 0 auto; background: transparent; color: var(--muted);
+    border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px;
+    cursor: pointer; font-family: inherit; font-size: 0.88rem; min-height: 40px;
+  }
+  .tab-btn.active {
+    background: var(--accent); color: #081020; border-color: var(--accent); font-weight: 700;
+  }
+  main { padding: 18px 16px 48px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .banner {
+    background: var(--panel); border: 1px solid var(--border);
+    border-right: 4px solid var(--amber); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 18px; font-size: 0.88rem;
+  }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  input[type="search"] {
+    width: 100%; min-width: 0; background: var(--panel); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+    font-family: inherit; font-size: 0.92rem;
+  }
+  .chip-bar { display: flex; gap: 6px; flex-wrap: wrap; width: 100%; }
+  .filter-chip {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 12px; cursor: pointer;
+    font-size: 0.8rem; font-family: inherit; min-height: 36px;
+  }
+  .filter-chip.active {
+    background: #23335d; color: var(--accent); border-color: var(--accent);
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; min-width: 0; overflow-wrap: anywhere;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 1rem; }
+  .meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+  .tag {
+    display: inline-block; background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 1px 7px; font-size: 0.74rem; margin: 2px 0 2px 4px;
+    color: var(--muted);
+  }
+  .tag.complex { color: var(--rose); border-color: #ff6b8155; }
+  .tag.moderate { color: var(--amber); border-color: #f7b95555; }
+  .tag.simple { color: var(--green); border-color: #3ddc9755; }
+  .detail {
+    margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);
+    font-size: 0.84rem; color: #cfd7ee;
+  }
+  .detail strong { color: var(--accent); }
+  .detail.warn strong { color: var(--rose); }
+  .step {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; margin-bottom: 12px;
+  }
+  .step-num {
+    display: inline-flex; width: 26px; height: 26px; border-radius: 50%;
+    align-items: center; justify-content: center; background: var(--accent);
+    color: #081020; font-weight: 700; font-size: 0.82rem; margin-left: 8px;
+  }
+  .flow-list { margin: 8px 0 0; padding-right: 20px; font-size: 0.88rem; }
+  .back { display: inline-block; margin-bottom: 8px; font-size: 0.86rem; text-decoration: none; }
+  footer {
+    border-top: 1px solid var(--border); padding: 16px;
+    text-align: center; color: var(--muted); font-size: 0.8rem;
+  }
+  @media (max-width: 480px) {
+    header h1 { font-size: 1.12rem; }
+    .grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 <header>
-  <div>
+  <div class="wrap">
+    <a class="back" href="../">→ بازگشت به هاب اصلی math2-intel</a>
     <h1>Understand Anything — <span class="ltr">tamnd/math2</span></h1>
-    <div class="sub">نقشه معماری لایه‌ای، وابستگی‌ها و تور آشنایی برای مشارکت‌کنندگان · کامیت <span class="ltr" id="commit-hash"></span></div>
+    <p class="sub">نسخه غنی‌شده با استخراج معنایی عمیق روی کامیت <code>35d5da104</code> (لایه‌ها، دلیل طراحی، ناورداها، جریان‌های دامنه و تور ۸ مرحله‌ای)</p>
+    <div class="badge-row">
+      <span class="pill"><strong>40</strong> گره</span>
+      <span class="pill"><strong>46</strong> یال معنایی</span>
+      <span class="pill"><strong>6</strong> لایه معماری</span>
+      <span class="pill"><strong>8</strong> مرحله تور</span>
+      <span class="pill"><strong>4</strong> جریان دامنه</span>
+      <span class="pill note">خروجی استاتیک RTL (داشبورد رسمی: Vite محلی)</span>
+    </div>
   </div>
-  <div class="stats" id="header-stats"></div>
 </header>
 
-<nav class="tabs">
-  <button class="tab-btn active" data-tab="layers">لایه‌های معماری</button>
-  <button class="tab-btn" data-tab="tour">تور راهنمای شروع (۶ مرحله)</button>
-  <button class="tab-btn" data-tab="edges">جدول وابستگی‌ها و جریان‌ها</button>
+<nav class="tabs" role="tablist">
+  <button class="tab-btn active" data-tab="layers">لایه‌ها و ناورداها</button>
+  <button class="tab-btn" data-tab="nodes">کاوشگر گره‌ها (40)</button>
+  <button class="tab-btn" data-tab="flows">جریان‌های دامنه (4)</button>
+  <button class="tab-btn" data-tab="tour">تور آشنایی (8 مرحله)</button>
+  <button class="tab-btn" data-tab="local">اجرای داشبورد رسمی</button>
 </nav>
 
-<div id="ua-static-notice" style="max-width:1280px;margin:14px auto 0;padding:0 24px">
-  <div style="background:rgba(247,185,85,0.10);border:1px solid rgba(247,185,85,0.45);border-radius:12px;padding:12px 16px;font-size:0.88rem">
-    <strong>نکته:</strong> این صفحه یک <strong>نمای استاتیک RTL مستقل</strong> است (ساخته‌شده برای موبایل، آفلاین و GitHub Pages، چون داشبورد رسمی Understand Anything به‌صورت سرور محلی Vite اجرا می‌شود و فعلاً رابط فارسی ندارد).
-    <details style="margin-top:8px">
-      <summary style="cursor:pointer;color:var(--accent);font-weight:700">راهنمای اجرای داشبورد رسمی روی کامپیوتر و گوشی</summary>
-      <p style="margin:8px 0 6px;color:var(--muted)">فایل گراف این مخزن در مسیر <code class="ltr" dir="ltr">understand-anything/knowledge-graph.json</code> است. ابتدا آن را در <code class="ltr" dir="ltr">.ua/</code> کپی کنید:</p>
-      <pre class="ltr" dir="ltr" style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-width:100%;font-size:0.8rem;margin:0">mkdir -p /path/to/math2-intel/.ua
+<main class="wrap">
+  <div class="banner">
+    این صفحه یک <strong>خروجی استاتیک فارسی/دوزبانه RTL</strong> بر پایه فایل <a href="knowledge-graph.json"><code>understand-anything/knowledge-graph.json</code></a> است. داشبورد تعاملی رسمی Understand Anything به‌صورت سرور محلی Vite اجرا می‌شود (راهنمای دقیق در تب «اجرای داشبورد رسمی»).
+  </div>
+
+  <section id="tab-layers" class="panel active">
+    <h2>۶ لایه معماری مخزن</h2>
+    <div id="layers-grid" class="grid"></div>
+    <h2 style="margin-top:24px;">ناورداهای سخت مخزن (Hard Invariants)</h2>
+    <div id="invariants-list" class="card"></div>
+  </section>
+
+  <section id="tab-nodes" class="panel">
+    <div class="toolbar">
+      <input id="search-input" type="search" placeholder="جست‌وجو در نام، مسیر فایل، خلاصه، دلیل طراحی یا ناورداها..." />
+      <div id="layer-chips" class="chip-bar"></div>
+    </div>
+    <p class="meta" id="nodes-count"></p>
+    <div id="nodes-grid" class="grid"></div>
+  </section>
+
+  <section id="tab-flows" class="panel">
+    <h2>جریان‌های اصلی دامنه</h2>
+    <div id="flows-list"></div>
+    <h2 style="margin-top:24px;">همه یال‌های معنایی (46)</h2>
+    <div id="edges-list" class="grid"></div>
+  </section>
+
+  <section id="tab-tour" class="panel">
+    <h2>تور آشنایی ۸ مرحله‌ای</h2>
+    <div id="tour-list"></div>
+  </section>
+
+  <section id="tab-local" class="panel">
+    <div class="card">
+      <h3>راه‌اندازی داشبورد رسمی Vite روی دسکتاپ و گوشی</h3>
+      <p>فایل گراف در این مخزن در مسیر <code>understand-anything/knowledge-graph.json</code> قرار دارد. قبل از اجرای داشبورد رسمی، آن را داخل <code>.ua/</code> کپی یا symlink کنید:</p>
+      <pre>mkdir -p /path/to/math2-intel/.ua
 cp /path/to/math2-intel/understand-anything/knowledge-graph.json /path/to/math2-intel/.ua/knowledge-graph.json
+
 git clone https://github.com/Egonex-AI/Understand-Anything.git
 cd Understand-Anything
 pnpm install &amp;&amp; pnpm --filter @understand-anything/core build
 GRAPH_DIR=/path/to/math2-intel pnpm dev:dashboard</pre>
-      <p style="margin:8px 0 0;color:var(--muted);font-size:0.83rem">آدرس <code class="ltr" dir="ltr">http://127.0.0.1:5173/?token=...</code> را باز کنید. برای گوشی (هم‌شبکه Wi-Fi یا Tailscale)، به دستور آخر <code class="ltr" dir="ltr">-- --host</code> اضافه کنید و فقط <code class="ltr" dir="ltr">127.0.0.1</code> را با IP سیستم جایگزین کنید (با حفظ <code class="ltr" dir="ltr">?token=...</code>).</p>
-    </details>
-  </div>
-</div>
-<main>
-  <section id="tab-layers">
-    <div class="toolbar">
-      <input type="search" id="search-box" placeholder="جستجو در نام فایل، توضیح یا برچسب..." />
-      <div id="complexity-filters"></div>
-    </div>
-    <div class="layout">
-      <div id="layers-container"></div>
-      <aside class="inspector" id="inspector">
-        <h3>جزئیات گره</h3>
-        <p style="color:var(--muted);font-size:0.88rem;margin:0">روی هر کارت کلیک کنید تا خلاصه، مسیر فایل، پیچیدگی و یال‌های ورودی/خروجی آن نمایش داده شود.</p>
-      </aside>
+      <p>برای بازکردن روی گوشی (هم‌شبکه Wi-Fi یا Tailscale)، فلگ <code>-- --host</code> را اضافه کنید و به‌جای <code>127.0.0.1</code> آدرس IP محلی سیستم را با حفظ پارامتر <code>?token=...</code> باز کنید.</p>
     </div>
   </section>
-
-  <section id="tab-tour" class="hidden"></section>
-  <section id="tab-edges" class="hidden"></section>
 </main>
 
+<footer>
+  منبع داده: <code>tamnd/math2</code> (کامیت <code>35d5da104</code>) — لایه غیرشاردشده (۲۲۲٬۶۲۷ فایل داده شاردشده در <code>nodes/</code>، <code>records/</code>، <code>registers/</code> و <code>prov/</code> مستند شده‌اند اما داخل گراف AST بارگذاری نشده‌اند).
+</footer>
+
 <script>
-const DATA = {"version": "1.0.0", "kind": "codebase", "project": {"name": "tamnd/math2", "languages": ["Python", "YAML", "JSON Schema", "Lean 4", "Shell", "Markdown", "GAP"], "frameworks": ["GitHub Actions", "Lake / Mathlib", "Cloudflare Pages", "m2 toolchain v0.6.33"], "description": "گراف دانش نسخه‌بندی‌شده ریاضیات (Math 2.0) — تحلیل متمرکز لایه کد، اسکیما، ابزارها، گردش‌کارها و مستندات (بدون ۲۲۲ هزار فایل داده شاردشده در records/registers/nodes/prov).", "analyzedAt": "2026-12-19T17:11:18Z", "gitCommitHash": "35d5da104"}, "nodes": [{"id": "doc:readme", "type": "document", "name": "README.md", "filePath": "README.md", "summary": "معرفی کلی Math 2.0، ساختار فایل نودها، شناسه تگ‌های Crockford base32، سطوح شواهد (E0–E5) و وفاداری (F0–F3)، و نمای کلی گردش‌کار انتشار. (نکته: بخش وضعیت هنوز از M1 / دو نود اول یاد می‌کند در حالی که مخزن اکنون ۲۹٬۳۹۱ نود دارد.)", "tags": ["entry-point", "documentation", "onboarding"], "complexity": "simple"}, {"id": "doc:contributing", "type": "document", "name": "CONTRIBUTING.md", "filePath": "CONTRIBUTING.md", "summary": "راهنمای گام‌به‌گام مشارکت: ایجاد نود با شناسه موقت (`~<8 hex>`)، قواعد نگارش و LaTeX، پیشنهاد ماکرو در notation، فرآیند `mint` قبل از مرج، و سیاست استفاده از ابزارهای هوش مصنوعی.", "tags": ["entry-point", "onboarding", "workflow"], "complexity": "simple"}, {"id": "doc:curation", "type": "document", "name": "CURATION.md", "filePath": "CURATION.md", "summary": "راهنمای تصمیم‌گیری انسانی درباره پیشنهادهای هم‌ترازی (`same_as`، `close_to`، `aligned`، `duplicate`) تولیدشده توسط `m2 align` و نقش‌های تایید/کیوریتور.", "tags": ["curation", "alignment", "governance"], "complexity": "moderate"}, {"id": "doc:reviews-guide", "type": "document", "name": "reviews/README.md & PRACTICE.md", "filePath": "reviews/PRACTICE.md", "summary": "راهنمای بازبینی وفاداری (Fidelity Review) که تطابق بیان غیررسمی و تعریف Lean را بررسی می‌کند. هر تغییر در `reviews/` باید با امضای دیجیتال کامیت شود.", "tags": ["reviews", "fidelity", "onboarding"], "complexity": "simple"}, {"id": "doc:reuse", "type": "config", "name": "REUSE.toml", "filePath": "REUSE.toml", "summary": "تعیین سه منطقه مجوز مخزن: `nodes/topics/reviews` با CC BY-SA 4.0، کدهای `lean/compute/.github` با Apache-2.0، و فراداده‌های `manifests/registers/prov/schema` با CC0 1.0.", "tags": ["licensing", "governance"], "complexity": "simple"}, {"id": "schema:node", "type": "schema", "name": "schema/node.v1.json", "filePath": "schema/node.v1.json", "summary": "اسکیمای مرکزی (۴۲ کیلوبایت) برای اعتبارسنجی front matter و ساختار ۱۱ نوع نود ریاضی (`concept`, `definition`, `statement`, `proof`, ...). همچنین فهرست `x-m2-edges` را نگه می‌دارد که `edges.md` از آن تولید می‌شود.", "tags": ["schema", "core", "json-schema"], "complexity": "complex"}, {"id": "schema:edges", "type": "document", "name": "schema/edges.md", "filePath": "schema/edges.md", "summary": "مستند تولیدشده به‌صورت خودکار از `x-m2-edges` در `schema/node.v1.json` توسط اسکریپت `gen_edges.py` برای توصیف روابط مجاز میان نودها.", "tags": ["schema", "generated", "edges"], "complexity": "simple"}, {"id": "schema:curriculum", "type": "schema", "name": "schema/curriculum.v1.json", "filePath": "schema/curriculum.v1.json", "summary": "اسکیمای اعتبارسنجی فایل‌های برنامه درسی (`topics/curricula/*.yaml`) شامل منابع، درس‌ها، ترتیب آموزشی و فیلدهای اختیاری `decl` و `node`.", "tags": ["schema", "curriculum", "json-schema"], "complexity": "moderate"}, {"id": "schema:skeleton", "type": "schema", "name": "schema/skeleton.v1.json", "filePath": "schema/skeleton.v1.json", "summary": "اسکیمای اعتبارسنجی ۶۰ اسکلت موضوعی `MSC2020` در `topics/skeletons/NN.yaml` برای سنجش پوشش `C2`.", "tags": ["schema", "msc2020", "json-schema"], "complexity": "moderate"}, {"id": "schema:review", "type": "schema", "name": "schema/review.v1.json", "filePath": "schema/review.v1.json", "summary": "اسکیمای فایل‌های بازبینی وفاداری (`reviews/<shard>/<tag>.yaml`) متصل به هش بیان غیررسمی و نوع Lean.", "tags": ["schema", "reviews", "json-schema"], "complexity": "simple"}, {"id": "schema:cards", "type": "schema", "name": "schema/cards.v1.yaml & outcomes.v1.yaml", "filePath": "schema/cards.v1.yaml", "summary": "تعریف کارت‌های کیفی نود (بخش‌ها و یال‌های لازم برای هر سطح نگارش `W1..W4`) و قوانین تصمیم‌گیری خودکار روی ردیف‌های inventory.", "tags": ["schema", "quality", "inventory"], "complexity": "moderate"}, {"id": "schema:volume-comp", "type": "schema", "name": "schema/volume.v1.json & computation.v1.json", "filePath": "schema/volume.v1.json", "summary": "اسکیمای بسته‌بندی جلدهای درسی (`volumes/`) و گواهی محاسبات (`compute/`).", "tags": ["schema", "volumes", "compute"], "complexity": "simple"}, {"id": "script:check-nodes", "type": "file", "name": ".github/scripts/check_nodes.py", "filePath": ".github/scripts/check_nodes.py", "lineRange": [1, 267], "summary": "هسته اعتبارسنجی بدون نیاز به `m2` (۲۶۷ خط): تگ‌ها، شاردها، `schema/node.v1.json`، بخش‌های بدنه، پیوندهای شکسته، رجیستر `registers/tags.reg` و پرچم `--no-provisional` برای گیت PR.", "tags": ["python", "validator", "hub"], "complexity": "complex", "languageNotes": "شامل کلاس `Loader` و تابع `read_register()` که توسط `check_curricula.py` و `check_reviews.py` نیز به‌طور مشترک استفاده می‌شوند."}, {"id": "script:check-curricula", "type": "file", "name": ".github/scripts/check_curricula.py", "filePath": ".github/scripts/check_curricula.py", "lineRange": [1, 137], "summary": "اعتبارسنجی برنامه درسی `seed.yaml` و ۶۰ اسکلت `topics/skeletons/` بر اساس اسکیماها، کدهای `MSC2020`، یکتایی نام‌ها، منابع و وجود فایل نود. (۱۵٬۱۷۷ آیتم در اجرای فعلی، ۰ خطا.)", "tags": ["python", "validator", "curriculum"], "complexity": "moderate"}, {"id": "script:check-reviews", "type": "file", "name": ".github/scripts/check_reviews.py", "filePath": ".github/scripts/check_reviews.py", "lineRange": [1, 69], "summary": "بررسی ساختاری فایل‌های `reviews/` با `schema/review.v1.json`، تطابق شارد/شناسه، وجود نود هدف و ثبت بودن نام بازبین در `registers/reviewers.reg`.", "tags": ["python", "validator", "reviews"], "complexity": "simple"}, {"id": "script:gen-edges", "type": "file", "name": ".github/scripts/gen_edges.py", "filePath": ".github/scripts/gen_edges.py", "lineRange": [1, 50], "summary": "تولید یا بررسی به‌روز بودن `schema/edges.md` از روی لیست `x-m2-edges` داخل `schema/node.v1.json`.", "tags": ["python", "generator", "schema"], "complexity": "simple"}, {"id": "script:tests", "type": "file", "name": ".github/scripts/test_*.py (41 tests)", "filePath": ".github/scripts/test_check_nodes.py", "summary": "مجموعه تست‌های واحد پایتون (`test_check_nodes.py`، `test_check_curricula.py`، `test_check_reviews.py`، `test_macros.py`، `test_schema.py`). در محیط فعلی هر ۴۱ تست در ۰.۲۹ ثانیه پاس شدند.", "tags": ["python", "tests", "hub"], "complexity": "moderate"}, {"id": "script:link-items", "type": "file", "name": "scripts/link_items.py", "filePath": "scripts/link_items.py", "lineRange": [1, 143], "summary": "تطبیق هوشمند آیتم‌های بدون `node` در `seed.yaml` و اسکلت‌ها با فایل‌های موجود در `nodes/` بر اساس نام نرمال‌شده/alias (بدون تکیه بر عنوان ویکی‌پدیا).", "tags": ["python", "automation", "linking"], "complexity": "moderate"}, {"id": "script:deploy-cf", "type": "file", "name": "scripts/deploy-cloudflare.sh", "filePath": "scripts/deploy-cloudflare.sh", "lineRange": [1, 76], "summary": "اسکریپت شل انتشار خودکار ویکی `math2.tamnd.com` روی Cloudflare Pages (قابل اجرا هر ۵ دقیقه با cron) همراه با کش رندر ریاضی و محدودیت حافظه `GOMEMLIMIT=2GiB`.", "tags": ["shell", "deploy", "cloudflare"], "complexity": "moderate"}, {"id": "wf:check", "type": "pipeline", "name": ".github/workflows/check.yml", "filePath": ".github/workflows/check.yml", "summary": "گیت اصلی CI روی هر PR و push به `main`: اجرای چک‌های پایتون، `m2 audit -changed` (در PR) یا audit کامل (در `main`) و گیت عدم وجود شناسه موقت (`tags`).", "tags": ["ci", "github-actions", "gate"], "complexity": "complex"}, {"id": "wf:mint", "type": "pipeline", "name": ".github/workflows/mint.yml", "filePath": ".github/workflows/mint.yml", "summary": "اجرای دستی توسط نگه‌دارنده پس از بازبینی PR: با `m2 mint` شناسه‌های موقت `~xxxxxxxx` را به تگ‌های دائمی تبدیل و در `registers/tags.reg` ثبت می‌کند.", "tags": ["ci", "mint", "tags"], "complexity": "moderate"}, {"id": "wf:audit-import", "type": "pipeline", "name": "audit.yml & import.yml", "filePath": ".github/workflows/import.yml", "summary": "اتوماسیون روزانه و هفتگی: `audit.yml` گزارش audit را در `reports/audit/` به‌روز می‌کند؛ `import.yml` هر دوشنبه منابع خارجی (`m2 ingest`/`m2 corpus import`) را در PR وارد می‌کند.", "tags": ["ci", "scheduled", "inventory"], "complexity": "complex"}, {"id": "wf:pages-release", "type": "pipeline", "name": "pages.yml & release.yml", "filePath": ".github/workflows/release.yml", "summary": "انتشار ویکی روی Cloudflare Pages و آینه GitHub Pages (`pages.yml`) و برش/بازسازی/تگ‌گذاری انتشارهای تقویمی ماهانه `YYYY.MM` (`release.yml`).", "tags": ["ci", "release", "pages"], "complexity": "complex"}, {"id": "wf:bump-compute", "type": "pipeline", "name": "bump.yml & compute.yml", "filePath": ".github/workflows/bump.yml", "summary": "ارتقای هفتگی نسخه Lean/Mathlib (`bump.yml`) و اجرای/تأیید گواهی محاسبات سندباکس‌شده (`compute.yml`).", "tags": ["ci", "lean", "compute"], "complexity": "moderate"}, {"id": "action:m2-lean", "type": "pipeline", "name": ".github/actions/{m2,lean,arxiv-records}", "filePath": ".github/actions/m2/action.yml", "summary": "سه Composite Action مشترک برای نصب نسخه پین‌شده `m2` از `manifests/releases/next.yaml`، راه‌اندازی Lean و دریافت رکوردهای arXiv.", "tags": ["ci", "reusable-action"], "complexity": "moderate"}, {"id": "lean:pkg", "type": "module", "name": "lean/ (Lean 4 + Mathlib)", "filePath": "lean/Math2.lean", "summary": "پکیج Lean 4 (`lakefile.toml`، `lean-toolchain`) شامل ویژگی `@[m2 \"TAG\"]` (`Math2/Meta/Attr.lean`)، تطبیق‌گر (`Match.lean`) و گواهی‌های `Interval.lean`، `LRAT.lean` و `Pratt.lean`.", "tags": ["lean4", "mathlib", "formal"], "complexity": "complex"}, {"id": "compute:sample", "type": "module", "name": "compute/AAY/AAYEQE/{check.py,main.g}", "filePath": "compute/AAY/AAYEQE/check.py", "summary": "نمونه ماژول محاسباتی همراه با اسکریپت بررسی (`check.py`) و کد GAP (`main.g`) برای شواهد سطح `E4 certified`.", "tags": ["compute", "certificate", "python"], "complexity": "simple"}, {"id": "topic:seed", "type": "resource", "name": "topics/curricula/seed.yaml", "filePath": "topics/curricula/seed.yaml", "summary": "برنامه درسی هسته کارشناسی (۱۴ درس، ۲٬۴۱۶ آیتم): ۱٬۷۷۱ آیتم دارای `decl` در Mathlib هستند و تنها **۱۳ آیتم** هنوز نود (`node`) ندارند — یکی از بهترین نقاط شروع مشارکت.", "tags": ["curriculum", "seed", "yaml"], "complexity": "moderate"}, {"id": "topic:skeletons", "type": "resource", "name": "topics/skeletons/ (60 MSC classes)", "filePath": "topics/skeletons/20.yaml", "summary": "۶۰ اسکلت پیش‌نویس برای کلاس‌های سطح بالای `MSC2020` (۱۲٬۷۶۱ آیتم، ۶۱ مورد بدون `node`، ۲٬۳۲۴ دارای `decl`). هیچ‌کدام هنوز توسط متخصص انسانی بازبینی نشده‌اند.", "tags": ["skeletons", "msc2020", "yaml"], "complexity": "complex"}, {"id": "topic:msc", "type": "resource", "name": "topics/msc2020.yaml & areas.yaml", "filePath": "topics/msc2020.yaml", "summary": "منبع مرجع کدهای رده‌بندی ریاضی `MSC2020` و نگاشت حوزه‌های موضوعی که توسط `check_curricula.py` برای اعتبارسنجی اسکلت‌ها استفاده می‌شود.", "tags": ["taxonomy", "msc2020"], "complexity": "simple"}, {"id": "notation:register", "type": "config", "name": "notation/ & macros/", "filePath": "notation/global.yaml", "summary": "رجیستر نمادهای ریاضی (`global.yaml` و `conventions.yaml`). خروجی‌های `macros/m2.sty` و `macros/m2.katex.json` توسط `m2 notation build` تولید می‌شوند و نباید دستی ویرایش شوند.", "tags": ["notation", "latex", "katex"], "complexity": "moderate"}, {"id": "manifest:sources", "type": "config", "name": "manifests/sources.yaml & ingest/*.yaml", "filePath": "manifests/sources.yaml", "summary": "تعریف منابع خارجی، مجوزها، اسنپ‌شات‌ها و ۲۸ فایل تنظیمات ورود داده (`wikidata`, `mathlib_*`, `arxiv`, `imo`, `open_logic`, ...).", "tags": ["manifests", "sources", "ingest"], "complexity": "moderate"}, {"id": "manifest:next", "type": "config", "name": "manifests/releases/next.yaml", "filePath": "manifests/releases/next.yaml", "summary": "نسخه دقیق ابزار `m2` که CI استفاده می‌کند (`m2: v0.6.33`) — همان نسخه‌ای که در این محیط نصب و تست شد.", "tags": ["manifests", "release", "pin"], "complexity": "simple"}, {"id": "data:sharded-external", "type": "service", "name": "Sharded Data Stores (excluded from AST)", "filePath": "nodes/", "summary": "لایه عظیم داده شاردشده (خارج از این تحلیل سبک برای سرعت بالا): `records/` (۱۴۴٬۵۳۵ فایل)، `registers/` (۴۱٬۱۴۳ فایل)، `nodes/` (۲۹٬۳۹۱ نود) و `prov/` (۷٬۵۵۸ فایل).", "tags": ["data-plane", "sharded", "excluded"], "complexity": "complex", "domainMeta": {"entryPoint": "m2 check / m2 audit", "entryType": "cli", "entities": ["nodes/ (29,391)", "records/ (144,535)", "registers/ (41,143)", "prov/ (7,558)"]}}], "edges": [{"source": "doc:readme", "target": "doc:contributing", "type": "related", "direction": "forward", "weight": 0.9, "description": "ارجاع مستقیم برای شروع مشارکت"}, {"source": "doc:readme", "target": "doc:curation", "type": "related", "direction": "forward", "weight": 0.7, "description": "راهنمای تصمیم‌گیری هم‌ترازی"}, {"source": "doc:contributing", "target": "wf:mint", "type": "documents", "direction": "forward", "weight": 0.9, "description": "توضیح تبدیل شناسه موقت به تگ دائمی"}, {"source": "doc:contributing", "target": "script:check-nodes", "type": "documents", "direction": "forward", "weight": 0.85, "description": "بررسی جایگزین بدون m2"}, {"source": "doc:reviews-guide", "target": "schema:review", "type": "documents", "direction": "forward", "weight": 0.85, "description": "ساختار فایل بازبینی وفاداری"}, {"source": "schema:node", "target": "schema:edges", "type": "transforms", "direction": "forward", "weight": 0.95, "description": "لیست x-m2-edges منبع تولید edges.md است"}, {"source": "script:gen-edges", "target": "schema:node", "type": "reads_from", "direction": "forward", "weight": 0.95, "description": "خواندن x-m2-edges"}, {"source": "script:gen-edges", "target": "schema:edges", "type": "writes_to", "direction": "forward", "weight": 0.95, "description": "بازتولید schema/edges.md"}, {"source": "script:check-nodes", "target": "schema:node", "type": "validates", "direction": "forward", "weight": 1.0, "description": "اعتبارسنجی front matter نودها"}, {"source": "script:check-curricula", "target": "schema:curriculum", "type": "validates", "direction": "forward", "weight": 0.95, "description": "اعتبارسنجی seed.yaml"}, {"source": "script:check-curricula", "target": "schema:skeleton", "type": "validates", "direction": "forward", "weight": 0.95, "description": "اعتبارسنجی ۶۰ اسکلت MSC"}, {"source": "script:check-curricula", "target": "topic:msc", "type": "reads_from", "direction": "forward", "weight": 0.9, "description": "تطابق کدهای MSC2020"}, {"source": "script:check-reviews", "target": "schema:review", "type": "validates", "direction": "forward", "weight": 0.95, "description": "اعتبارسنجی فایل‌های reviews/"}, {"source": "script:check-curricula", "target": "script:check-nodes", "type": "imports", "direction": "forward", "weight": 0.85, "description": "استفاده مشترک از YAML Loader"}, {"source": "script:check-reviews", "target": "script:check-nodes", "type": "imports", "direction": "forward", "weight": 0.9, "description": "فراخوانی read_register() و Loader"}, {"source": "script:tests", "target": "script:check-nodes", "type": "tested_by", "direction": "backward", "weight": 0.95, "description": "تست قوانین نود، تگ و پیوندها"}, {"source": "script:tests", "target": "script:check-curricula", "type": "tested_by", "direction": "backward", "weight": 0.85, "description": "تست برنامه درسی و اسکلت‌ها"}, {"source": "script:tests", "target": "script:check-reviews", "type": "tested_by", "direction": "backward", "weight": 0.8, "description": "تست اسکیما و رجیستر بازبین‌ها"}, {"source": "script:link-items", "target": "topic:seed", "type": "transforms", "direction": "forward", "weight": 0.9, "description": "پر کردن فیلد node برای آیتم‌های بی‌نود"}, {"source": "script:link-items", "target": "topic:skeletons", "type": "transforms", "direction": "forward", "weight": 0.9, "description": "پیونددهی آیتم‌های اسکلت به نودها"}, {"source": "script:link-items", "target": "data:sharded-external", "type": "reads_from", "direction": "forward", "weight": 0.85, "description": "جستجو در نام/alias نودهای موجود"}, {"source": "wf:check", "target": "script:check-nodes", "type": "triggers", "direction": "forward", "weight": 1.0, "description": "اعتبارسنجی پایتون و --no-provisional"}, {"source": "wf:check", "target": "script:check-curricula", "type": "triggers", "direction": "forward", "weight": 0.9, "description": "بررسی seed و اسکلت‌ها"}, {"source": "wf:check", "target": "action:m2-lean", "type": "calls", "direction": "forward", "weight": 0.95, "description": "نصب m2 برای audit"}, {"source": "action:m2-lean", "target": "manifest:next", "type": "reads_from", "direction": "forward", "weight": 0.95, "description": "خواندن نسخه پین‌شده m2: v0.6.33"}, {"source": "wf:mint", "target": "action:m2-lean", "type": "calls", "direction": "forward", "weight": 0.9, "description": "اجرای m2 mint"}, {"source": "wf:mint", "target": "data:sharded-external", "type": "writes_to", "direction": "forward", "weight": 0.95, "description": "تغییر شناسه موقت و ثبت در tags.reg"}, {"source": "wf:audit-import", "target": "manifest:sources", "type": "reads_from", "direction": "forward", "weight": 0.9, "description": "فهرست منابع هفتگی"}, {"source": "wf:audit-import", "target": "data:sharded-external", "type": "writes_to", "direction": "forward", "weight": 0.85, "description": "به‌روزرسانی records/ و inventory"}, {"source": "wf:bump-compute", "target": "lean:pkg", "type": "validates", "direction": "forward", "weight": 0.9, "description": "ارتقای Mathlib و تست"}, {"source": "wf:bump-compute", "target": "compute:sample", "type": "validates", "direction": "forward", "weight": 0.8, "description": "تأیید گواهی محاسبه"}, {"source": "wf:pages-release", "target": "script:deploy-cf", "type": "related", "direction": "forward", "weight": 0.8, "description": "مسیر جایگزین انتشار روی Cloudflare Pages"}, {"source": "wf:pages-release", "target": "notation:register", "type": "reads_from", "direction": "forward", "weight": 0.8, "description": "استفاده از ماکروهای KaTeX در سایت"}, {"source": "lean:pkg", "target": "data:sharded-external", "type": "validates", "direction": "forward", "weight": 0.85, "description": "پیوند @[m2 \"TAG\"] به نودها"}], "layers": [{"id": "layer-docs", "name": "مستندات و حاکمیت (Docs & Governance)", "description": "نقطه شروع برای مشارکت‌کنندگان، قوانین مجوز، بازبینی وفاداری و کیوریتوری هم‌ترازی.", "nodeIds": ["doc:readme", "doc:contributing", "doc:curation", "doc:reviews-guide", "doc:reuse"]}, {"id": "layer-schemas", "name": "اسکیماها و قرارداد داده (Schemas & Contracts)", "description": "تعریف ساختاری نودها، یال‌ها، برنامه‌های درسی، اسکلت‌ها و بازبینی‌ها (منبع واحد حقیقت).", "nodeIds": ["schema:node", "schema:edges", "schema:curriculum", "schema:skeleton", "schema:review", "schema:cards", "schema:volume-comp"]}, {"id": "layer-scripts", "name": "اسکریپت‌های اعتبارسنجی و انتشار (Python & Shell)", "description": "ابزارهای سبک بدون نیاز به Go/m2 برای بررسی صحت مخزن، لینک‌دهی آیتم‌ها و انتشار ویکی.", "nodeIds": ["script:check-nodes", "script:check-curricula", "script:check-reviews", "script:gen-edges", "script:tests", "script:link-items", "script:deploy-cf"]}, {"id": "layer-ci", "name": "گردش‌کارهای خودکار (CI/CD & GitHub Actions)", "description": "گیت بررسی PR، تبدیل تگ‌ها (`mint`)، ورود هفتگی منابع، انتشار ویکی و برش رلیز ماهانه.", "nodeIds": ["wf:check", "wf:mint", "wf:audit-import", "wf:pages-release", "wf:bump-compute", "action:m2-lean"]}, {"id": "layer-formal", "name": "لایه رسمی و محاسباتی (Lean 4 & Compute)", "description": "تعریف‌های رسمی Lean 4/Mathlib برای شواهد E5 و گواهی‌های محاسباتی برای شواهد E4.", "nodeIds": ["lean:pkg", "compute:sample"]}, {"id": "layer-taxonomy", "name": "رده‌بندی، نمادگذاری و مانیفست‌ها (Taxonomy & Manifests)", "description": "فهرست درس‌های پایه (`seed.yaml`)، ۶۰ اسکلت MSC2020، رجیستر نمادها، منابع ورودی و اشاره به لایه داده شاردشده.", "nodeIds": ["topic:seed", "topic:skeletons", "topic:msc", "notation:register", "manifest:sources", "manifest:next", "data:sharded-external"]}], "tour": [{"order": 1, "title": "تصویر بزرگ و قواعد بازی", "description": "اول `README.md` و `REUSE.toml` را بخوانید تا بفهمید هر نود یک فایل Markdown با تگ ۶ کاراکتری Crockford base32 است و سه منطقه مجوز (`CC BY-SA 4.0`، `Apache-2.0` و `CC0 1.0`) دارد.", "nodeIds": ["doc:readme", "doc:reuse"]}, {"order": 2, "title": "مسیر ارسال اولین تغییر (از پیش‌نویس تا Merge)", "description": "`CONTRIBUTING.md` را مرور کنید: نود جدید با شناسه موقت (`~xxxxxxxx`) ساخته می‌شود، چک‌های `check.yml` اجرا می‌شوند و در پایان نگه‌دارنده با `mint.yml` تگ دائمی می‌زند.", "nodeIds": ["doc:contributing", "wf:check", "wf:mint"]}, {"order": 3, "title": "قراردادهای ساختاری و اسکیماها", "description": "`schema/node.v1.json` قلب قرارداد داده است و حتی `schema/edges.md` به‌صورت خودکار از بخش `x-m2-edges` آن تولید می‌شود.", "nodeIds": ["schema:node", "schema:edges", "script:gen-edges"]}, {"order": 4, "title": "اعتبارسنجی پایتون و هسته وابستگی‌ها", "description": "`check_nodes.py` مرکز لایه اسکریپت‌هاست؛ `check_curricula.py` و `check_reviews.py` هر دو از آن `Loader` و `read_register()` را می‌خوانند. قبل از PR همیشه ۴۱ تست واحد را اجرا کنید.", "nodeIds": ["script:check-nodes", "script:check-curricula", "script:check-reviews", "script:tests"]}, {"order": 5, "title": "پیدا کردن تسک واقعی برای شروع", "description": "`topics/curricula/seed.yaml` فقط ۱۳ آیتم بدون نود دارد و ۶۰ اسکلت `topics/skeletons/` هنوز بازبینی انسانی نشده‌اند. همچنین `reviews/PRACTICE.md` نقطه شروع بازبینی وفاداری است.", "nodeIds": ["topic:seed", "topic:skeletons", "doc:reviews-guide"]}, {"order": 6, "title": "اتصال به موتور `m2` و لایه رسمی Lean", "description": "`manifests/releases/next.yaml` نسخه ابزار `m2` (`v0.6.33`) را پین می‌کند و `lean/` ویژگی `@[m2 \"TAG\"]` را به شواهد رسمی Mathlib وصل می‌کند.", "nodeIds": ["manifest:next", "action:m2-lean", "lean:pkg"]}]};
-const nodeMap = new Map(DATA.nodes.map(n => [n.id, n]));
-let activeComplexity = "all";
-let selectedNodeId = "script:check-nodes";
+const NODES = [{"id": "doc:readme", "type": "document", "name": "README.md", "filePath": "README.md", "summary": "معرفی کلی Math 2.0، ساختار فایل نودها، شناسه تگ‌های Crockford base32، سطوح شواهد (E0–E5) و وفاداری (F0–F3)، و نمای کلی گردش‌کار انتشار. (نکته: بخش وضعیت هنوز از M1 / دو نود اول یاد می‌کند در حالی که مخزن اکنون ۲۹٬۳۹۱ نود دارد.)", "tags": ["entry-point", "documentation", "onboarding"], "complexity": "simple", "rationale": "نقطه شروع همه خوانندگان؛ ساختار تگ‌های ۶ کاراکتری Crockford base32 و سطوح E0–E5 / F0–F3 را توضیح می‌دهد.", "failureMode": "بخش وضعیت README هنوز به M1 و دو نود اولیه اشاره دارد در حالی که ۲۹٬۳۹۱ نود واقعی در مخزن هست."}, {"id": "doc:contributing", "type": "document", "name": "CONTRIBUTING.md", "filePath": "CONTRIBUTING.md", "summary": "راهنمای گام‌به‌گام مشارکت: ایجاد نود با شناسه موقت (`~<8 hex>`)، قواعد نگارش و LaTeX، پیشنهاد ماکرو در notation، فرآیند `mint` قبل از مرج، و سیاست استفاده از ابزارهای هوش مصنوعی.", "tags": ["entry-point", "onboarding", "workflow"], "complexity": "simple", "rationale": "قرارداد همکاری مشارکت‌کنندگان جدید: ساخت نود با شناسه موقت ~<8 hex> در nodes/~/ پیش از mint توسط نگهداری‌کننده.", "invariants": ["Rule T03: هیچ شناسه موقت نباید به main مرج شود."], "tests": ["python .github/scripts/check_nodes.py --no-provisional"]}, {"id": "doc:curation", "type": "document", "name": "CURATION.md", "filePath": "CURATION.md", "summary": "راهنمای تصمیم‌گیری انسانی درباره پیشنهادهای هم‌ترازی (`same_as`، `close_to`، `aligned`، `duplicate`) تولیدشده توسط `m2 align` و نقش‌های تایید/کیوریتور.", "tags": ["curation", "alignment", "governance"], "complexity": "moderate"}, {"id": "doc:reviews-guide", "type": "document", "name": "reviews/README.md & PRACTICE.md", "filePath": "reviews/PRACTICE.md", "summary": "راهنمای بازبینی وفاداری (Fidelity Review) که تطابق بیان غیررسمی و تعریف Lean را بررسی می‌کند. هر تغییر در `reviews/` باید با امضای دیجیتال کامیت شود.", "tags": ["reviews", "fidelity", "onboarding"], "complexity": "simple", "rationale": "راهنمای عملی برای بازبین‌های وفاداری (F0–F3) روی شواهد نمونه؛ بهترین نقطه ورود مشارکت با ۰ بازبینی ثبت‌شده فعلی.", "invariants": ["هر کامیت تغییردهنده reviews/ باید امضای تأییدشده گیت‌هاب داشته باشد."]}, {"id": "doc:reuse", "type": "config", "name": "REUSE.toml", "filePath": "REUSE.toml", "summary": "تعیین سه منطقه مجوز مخزن: `nodes/topics/reviews` با CC BY-SA 4.0، کدهای `lean/compute/.github` با Apache-2.0، و فراداده‌های `manifests/registers/prov/schema` با CC0 1.0.", "tags": ["licensing", "governance"], "complexity": "simple"}, {"id": "schema:node", "type": "schema", "name": "schema/node.v1.json", "filePath": "schema/node.v1.json", "summary": "اسکیمای مرکزی (۴۲ کیلوبایت) برای اعتبارسنجی front matter و ساختار ۱۱ نوع نود ریاضی (`concept`, `definition`, `statement`, `proof`, ...). همچنین فهرست `x-m2-edges` را نگه می‌دارد که `edges.md` از آن تولید می‌شود.", "tags": ["schema", "core", "json-schema"], "complexity": "complex", "rationale": "اسکیمای ۴۲ کیلوبایتی Draft 2020-12 که ساختار ۱۱ نوع نود، ۲۵ یال، فیلدهای ممنوعه و بخش‌های اجباری بدنه Markdown را قفل می‌کند.", "failureMode": "هر تغییر ناسازگار در این فایل بلافاصله باعث شکست check_nodes.py و gen_edges.py --check می‌شود.", "tests": ["python -m unittest discover -s .github/scripts", "python .github/scripts/gen_edges.py --check"]}, {"id": "schema:edges", "type": "document", "name": "schema/edges.md", "filePath": "schema/edges.md", "summary": "مستند تولیدشده به‌صورت خودکار از `x-m2-edges` در `schema/node.v1.json` توسط اسکریپت `gen_edges.py` برای توصیف روابط مجاز میان نودها.", "tags": ["schema", "generated", "edges"], "complexity": "simple"}, {"id": "schema:curriculum", "type": "schema", "name": "schema/curriculum.v1.json", "filePath": "schema/curriculum.v1.json", "summary": "اسکیمای اعتبارسنجی فایل‌های برنامه درسی (`topics/curricula/*.yaml`) شامل منابع، درس‌ها، ترتیب آموزشی و فیلدهای اختیاری `decl` و `node`.", "tags": ["schema", "curriculum", "json-schema"], "complexity": "moderate"}, {"id": "schema:skeleton", "type": "schema", "name": "schema/skeleton.v1.json", "filePath": "schema/skeleton.v1.json", "summary": "اسکیمای اعتبارسنجی ۶۰ اسکلت موضوعی `MSC2020` در `topics/skeletons/NN.yaml` برای سنجش پوشش `C2`.", "tags": ["schema", "msc2020", "json-schema"], "complexity": "moderate"}, {"id": "schema:review", "type": "schema", "name": "schema/review.v1.json", "filePath": "schema/review.v1.json", "summary": "اسکیمای فایل‌های بازبینی وفاداری (`reviews/<shard>/<tag>.yaml`) متصل به هش بیان غیررسمی و نوع Lean.", "tags": ["schema", "reviews", "json-schema"], "complexity": "simple"}, {"id": "schema:cards", "type": "schema", "name": "schema/cards.v1.yaml & outcomes.v1.yaml", "filePath": "schema/cards.v1.yaml", "summary": "تعریف کارت‌های کیفی نود (بخش‌ها و یال‌های لازم برای هر سطح نگارش `W1..W4`) و قوانین تصمیم‌گیری خودکار روی ردیف‌های inventory.", "tags": ["schema", "quality", "inventory"], "complexity": "moderate"}, {"id": "schema:volume-comp", "type": "schema", "name": "schema/volume.v1.json & computation.v1.json", "filePath": "schema/volume.v1.json", "summary": "اسکیمای بسته‌بندی جلدهای درسی (`volumes/`) و گواهی محاسبات (`compute/`).", "tags": ["schema", "volumes", "compute"], "complexity": "simple"}, {"id": "script:check-nodes", "type": "file", "name": ".github/scripts/check_nodes.py", "filePath": ".github/scripts/check_nodes.py", "lineRange": [1, 267], "summary": "هسته اعتبارسنجی بدون نیاز به `m2` (۲۶۷ خط): تگ‌ها، شاردها، `schema/node.v1.json`، بخش‌های بدنه، پیوندهای شکسته، رجیستر `registers/tags.reg` و پرچم `--no-provisional` برای گیت PR.", "tags": ["python", "validator", "hub"], "complexity": "complex", "languageNotes": "شامل کلاس `Loader` و تابع `read_register()` که توسط `check_curricula.py` و `check_reviews.py` نیز به‌طور مشترک استفاده می‌شوند.", "rationale": "هاب مرکزی اعتبارسنجی پایتون (fan_in=15 روی تابع check) که Loader امن YAML، regexهای TAG/PROVISIONAL/SHARD_LEN و read_register را برای سایر اسکریپت‌ها فراهم می‌کند.", "invariants": ["نام فایل باید برابر meta['tag'] باشد و فقط پسوند .md در nodes/ مجاز است.", "هر تگ دایمی باید در شارد nodes/<first3>/ و هر شناسه موقت در nodes/~/ قرار گیرد.", "هر لینک داخلی باید به نودی اشاره کند که در مجموعه ids وجود دارد.", "registers/tags.reg دقیقاً ۳ ستون مرتب (tag, commit, kind) دارد."], "failureMode": "شکستن امضای Loader یا read_register باعث از کار افتادن هم‌زمان check_curricula.py و check_reviews.py می‌شود.", "tests": ["python -m unittest .github/scripts/test_check_nodes.py", "python .github/scripts/check_nodes.py"]}, {"id": "script:check-curricula", "type": "file", "name": ".github/scripts/check_curricula.py", "filePath": ".github/scripts/check_curricula.py", "lineRange": [1, 137], "summary": "اعتبارسنجی برنامه درسی `seed.yaml` و ۶۰ اسکلت `topics/skeletons/` بر اساس اسکیماها، کدهای `MSC2020`، یکتایی نام‌ها، منابع و وجود فایل نود. (۱۵٬۱۷۷ آیتم در اجرای فعلی، ۰ خطا.)", "tags": ["python", "validator", "curriculum"], "complexity": "moderate", "rationale": "اعتبارسنجی seed.yaml (۱۴ درس، ۲٬۴۱۶ آیتم) و ۶۰ اسکلت پیش‌نویس MSC2020 در برابر اسکیمای curriculum/skeleton و نودهای واقعی.", "tests": ["python -m unittest .github/scripts/test_check_curricula.py", "python .github/scripts/check_curricula.py"]}, {"id": "script:check-reviews", "type": "file", "name": ".github/scripts/check_reviews.py", "filePath": ".github/scripts/check_reviews.py", "lineRange": [1, 69], "summary": "بررسی ساختاری فایل‌های `reviews/` با `schema/review.v1.json`، تطابق شارد/شناسه، وجود نود هدف و ثبت بودن نام بازبین در `registers/reviewers.reg`.", "tags": ["python", "validator", "reviews"], "complexity": "simple", "rationale": "اعتبارسنجی فایل‌های JSONL بازبینی با استفاده از Loader و read_register از check_nodes.py و بررسی فهرست بازبین‌ها.", "tests": ["python -m unittest .github/scripts/test_check_reviews.py", "python .github/scripts/check_reviews.py"]}, {"id": "script:gen-edges", "type": "file", "name": ".github/scripts/gen_edges.py", "filePath": ".github/scripts/gen_edges.py", "lineRange": [1, 50], "summary": "تولید یا بررسی به‌روز بودن `schema/edges.md` از روی لیست `x-m2-edges` داخل `schema/node.v1.json`.", "tags": ["python", "generator", "schema"], "complexity": "simple", "rationale": "تولیدکننده و بررسی‌کننده هم‌گامی schema/edges.md از روی schema/node.v1.json تا مستندات یال‌ها هیچ‌گاه از قرارداد عقب نمانند.", "tests": ["python .github/scripts/gen_edges.py --check"]}, {"id": "script:tests", "type": "file", "name": ".github/scripts/test_*.py (41 tests)", "filePath": ".github/scripts/test_check_nodes.py", "summary": "مجموعه تست‌های واحد پایتون (`test_check_nodes.py`، `test_check_curricula.py`، `test_check_reviews.py`، `test_macros.py`، `test_schema.py`). در محیط فعلی هر ۴۱ تست در ۰.۲۹ ثانیه پاس شدند.", "tags": ["python", "tests", "hub"], "complexity": "moderate"}, {"id": "script:link-items", "type": "file", "name": "scripts/link_items.py", "filePath": "scripts/link_items.py", "lineRange": [1, 143], "summary": "تطبیق هوشمند آیتم‌های بدون `node` در `seed.yaml` و اسکلت‌ها با فایل‌های موجود در `nodes/` بر اساس نام نرمال‌شده/alias (بدون تکیه بر عنوان ویکی‌پدیا).", "tags": ["python", "automation", "linking"], "complexity": "moderate", "rationale": "اتصال خودکار آیتم‌های فاقد نود در seed.yaml و اسکلت‌های MSC2020 به نودهای موجود بر پایه کلید نرمال‌شده نام و نام‌مستعار (نه عنوان ویکی‌پدیا).", "invariants": ["تطبیق املای colour/color و -ise/-ize و حذف the/'s و جمع s انجام می‌شود؛ فقط خطوط بدون فیلد node ویرایش می‌شوند."]}, {"id": "script:deploy-cf", "type": "file", "name": "scripts/deploy-cloudflare.sh", "filePath": "scripts/deploy-cloudflare.sh", "lineRange": [1, 76], "summary": "اسکریپت شل انتشار خودکار ویکی `math2.tamnd.com` روی Cloudflare Pages (قابل اجرا هر ۵ دقیقه با cron) همراه با کش رندر ریاضی و محدودیت حافظه `GOMEMLIMIT=2GiB`.", "tags": ["shell", "deploy", "cloudflare"], "complexity": "moderate"}, {"id": "wf:check", "type": "pipeline", "name": ".github/workflows/check.yml", "filePath": ".github/workflows/check.yml", "summary": "گیت اصلی CI روی هر PR و push به `main`: اجرای چک‌های پایتون، `m2 audit -changed` (در PR) یا audit کامل (در `main`) و گیت عدم وجود شناسه موقت (`tags`).", "tags": ["ci", "github-actions", "gate"], "complexity": "complex", "rationale": "گیت اصلی CI روی push به main، PR و merge_group با ۷ جاب: node files، signed reviews، tags (Rule T03)، lean build، reuse lint، workflow lint و m2 audit.", "invariants": ["permissions: contents: read — هیچ جاب check.yml اجازه نوشتن در مخزن را ندارد."]}, {"id": "wf:mint", "type": "pipeline", "name": ".github/workflows/mint.yml", "filePath": ".github/workflows/mint.yml", "summary": "اجرای دستی توسط نگه‌دارنده پس از بازبینی PR: با `m2 mint` شناسه‌های موقت `~xxxxxxxx` را به تگ‌های دائمی تبدیل و در `registers/tags.reg` ثبت می‌کند.", "tags": ["ci", "mint", "tags"], "complexity": "moderate"}, {"id": "wf:audit-import", "type": "pipeline", "name": "audit.yml & import.yml", "filePath": ".github/workflows/import.yml", "summary": "اتوماسیون روزانه و هفتگی: `audit.yml` گزارش audit را در `reports/audit/` به‌روز می‌کند؛ `import.yml` هر دوشنبه منابع خارجی (`m2 ingest`/`m2 corpus import`) را در PR وارد می‌کند.", "tags": ["ci", "scheduled", "inventory"], "complexity": "complex"}, {"id": "wf:pages-release", "type": "pipeline", "name": "pages.yml & release.yml", "filePath": ".github/workflows/release.yml", "summary": "انتشار ویکی روی Cloudflare Pages و آینه GitHub Pages (`pages.yml`) و برش/بازسازی/تگ‌گذاری انتشارهای تقویمی ماهانه `YYYY.MM` (`release.yml`).", "tags": ["ci", "release", "pages"], "complexity": "complex"}, {"id": "wf:bump-compute", "type": "pipeline", "name": "bump.yml & compute.yml", "filePath": ".github/workflows/bump.yml", "summary": "ارتقای هفتگی نسخه Lean/Mathlib (`bump.yml`) و اجرای/تأیید گواهی محاسبات سندباکس‌شده (`compute.yml`).", "tags": ["ci", "lean", "compute"], "complexity": "moderate"}, {"id": "action:m2-lean", "type": "pipeline", "name": ".github/actions/{m2,lean,arxiv-records}", "filePath": ".github/actions/m2/action.yml", "summary": "سه Composite Action مشترک برای نصب نسخه پین‌شده `m2` از `manifests/releases/next.yaml`، راه‌اندازی Lean و دریافت رکوردهای arXiv.", "tags": ["ci", "reusable-action"], "complexity": "moderate"}, {"id": "lean:pkg", "type": "module", "name": "lean/ (Lean 4 + Mathlib)", "filePath": "lean/Math2.lean", "summary": "پکیج Lean 4 (`lakefile.toml`، `lean-toolchain`) شامل ویژگی `@[m2 \"TAG\"]` (`Math2/Meta/Attr.lean`)، تطبیق‌گر (`Match.lean`) و گواهی‌های `Interval.lean`، `LRAT.lean` و `Pratt.lean`.", "tags": ["lean4", "mathlib", "formal"], "complexity": "complex", "rationale": "کتابخانه اصلی Lean 4 (نسخه v4.35.0) با autoImplicit=false و relaxedAutoImplicit=false و تست‌های طلایی Math2Test.", "invariants": ["ممیزی اکسیوم فقط propext، Classical.choice و Quot.sound را مجاز می‌داند."], "tests": ["lake build --wfail && lake test"]}, {"id": "compute:sample", "type": "module", "name": "compute/AAY/AAYEQE/{check.py,main.g}", "filePath": "compute/AAY/AAYEQE/check.py", "summary": "نمونه ماژول محاسباتی همراه با اسکریپت بررسی (`check.py`) و کد GAP (`main.g`) برای شواهد سطح `E4 certified`.", "tags": ["compute", "certificate", "python"], "complexity": "simple"}, {"id": "topic:seed", "type": "resource", "name": "topics/curricula/seed.yaml", "filePath": "topics/curricula/seed.yaml", "summary": "برنامه درسی هسته کارشناسی (۱۴ درس، ۲٬۴۱۶ آیتم): ۱٬۷۷۱ آیتم دارای `decl` در Mathlib هستند و تنها **۱۳ آیتم** هنوز نود (`node`) ندارند — یکی از بهترین نقاط شروع مشارکت.", "tags": ["curriculum", "seed", "yaml"], "complexity": "moderate"}, {"id": "topic:skeletons", "type": "resource", "name": "topics/skeletons/ (60 MSC classes)", "filePath": "topics/skeletons/20.yaml", "summary": "۶۰ اسکلت پیش‌نویس برای کلاس‌های سطح بالای `MSC2020` (۱۲٬۷۶۱ آیتم، ۶۱ مورد بدون `node`، ۲٬۳۲۴ دارای `decl`). هیچ‌کدام هنوز توسط متخصص انسانی بازبینی نشده‌اند.", "tags": ["skeletons", "msc2020", "yaml"], "complexity": "complex"}, {"id": "topic:msc", "type": "resource", "name": "topics/msc2020.yaml & areas.yaml", "filePath": "topics/msc2020.yaml", "summary": "منبع مرجع کدهای رده‌بندی ریاضی `MSC2020` و نگاشت حوزه‌های موضوعی که توسط `check_curricula.py` برای اعتبارسنجی اسکلت‌ها استفاده می‌شود.", "tags": ["taxonomy", "msc2020"], "complexity": "simple"}, {"id": "notation:register", "type": "config", "name": "notation/ & macros/", "filePath": "notation/global.yaml", "summary": "رجیستر نمادهای ریاضی (`global.yaml` و `conventions.yaml`). خروجی‌های `macros/m2.sty` و `macros/m2.katex.json` توسط `m2 notation build` تولید می‌شوند و نباید دستی ویرایش شوند.", "tags": ["notation", "latex", "katex"], "complexity": "moderate"}, {"id": "manifest:sources", "type": "config", "name": "manifests/sources.yaml & ingest/*.yaml", "filePath": "manifests/sources.yaml", "summary": "تعریف منابع خارجی، مجوزها، اسنپ‌شات‌ها و ۲۸ فایل تنظیمات ورود داده (`wikidata`, `mathlib_*`, `arxiv`, `imo`, `open_logic`, ...).", "tags": ["manifests", "sources", "ingest"], "complexity": "moderate"}, {"id": "manifest:next", "type": "config", "name": "manifests/releases/next.yaml", "filePath": "manifests/releases/next.yaml", "summary": "نسخه دقیق ابزار `m2` که CI استفاده می‌کند (`m2: v0.6.33`) — همان نسخه‌ای که در این محیط نصب و تست شد.", "tags": ["manifests", "release", "pin"], "complexity": "simple"}, {"id": "data:sharded-external", "type": "service", "name": "Sharded Data Stores (excluded from AST)", "filePath": "nodes/", "summary": "لایه عظیم داده شاردشده (خارج از این تحلیل سبک برای سرعت بالا): `records/` (۱۴۴٬۵۳۵ فایل)، `registers/` (۴۱٬۱۴۳ فایل)، `nodes/` (۲۹٬۳۹۱ نود) و `prov/` (۷٬۵۵۸ فایل).", "tags": ["data-plane", "sharded", "excluded"], "complexity": "complex", "domainMeta": {"entryPoint": "m2 check / m2 audit", "entryType": "cli", "entities": ["nodes/ (29,391)", "records/ (144,535)", "registers/ (41,143)", "prov/ (7,558)"]}, "rationale": "لایه عظیم ۲۲۲٬۶۲۷ فایلی خارج از اسکوپ AST (شامل ۱۴۴٬۵۳۵ رکورد، ۴۱٬۱۴۳ رجیستر، ۲۹٬۳۹۱ نود و ۷٬۵۵۸ فایل اثبات/منشأ).", "failureMode": "ایندکس مستقیم این دایرکتوری‌ها بدون shard-filtering باعث مصرف حافظه بسیار بالا و کندشدن ابزارهای گراف می‌شود."}, {"id": "wf:compute", "type": "pipeline", "name": "compute.yml", "filePath": ".github/workflows/compute.yml", "summary": "اجرای بازتولیدپذیر نودهای محاسباتی روی هر دو معماری amd64 و arm64 داخل sandbox ایزوله gVisor (runsc 20261019)، بررسی دایجست ایمیج‌های Nix و اجرای قوانین C01 تا C05.", "rationale": "ضمانت می‌کند نتایج محاسباتی به معماری CPU یا شبکه وابسته نباشند و ایمیج‌های ساخته‌شده از tamnd/math2-agent دقیقاً با manifests/images.yaml مطابقت داشته باشند.", "invariants": ["دایجست Docker Image روی هر دو معماری باید با manifests/images.yaml برابر باشد (Rule C02)."], "failureMode": "تغییر دایجست یا خطای gVisor مانع عبور قوانین C01–C05 می‌شود.", "tags": ["ci", "reproducibility", "gvisor", "nix"], "complexity": "complex"}, {"id": "wf:codeql-scorecard", "type": "pipeline", "name": "codeql.yml + scorecard.yml", "filePath": ".github/workflows/codeql.yml", "summary": "پایش امنیتی پیوسته کد (CodeQL) و زنجیره تأمین (OpenSSF Scorecard) در کنار actionlint و zizmor در check.yml.", "rationale": "جلوگیری از تزریق دستور در workflowها، اکشن‌های سنجاق‌نشده و آسیب‌پذیری‌های پایتون/اسکریپت‌ها.", "tags": ["security", "ci", "supply-chain"], "complexity": "moderate"}, {"id": "lean:attr", "type": "module", "name": "Math2/Meta/Attr.lean", "filePath": "lean/Math2/Meta/Attr.lean", "summary": "تعریف attribute متابرنامه‌نویسی m2 در Lean 4 برای نگاشت تگ‌های نود به قضایای رسمی و مطابقت با Match.lean.", "rationale": "هسته پل رسمی بین گراف دانش Markdown و کدهای Lean 4؛ در تحلیل tree-sitter ابزار codebase-memory-mcp به‌صورت partial-parse علامت خورده است چون نحو metaprogramming Lean 4 بسیار پویاست.", "failureMode": "تحلیل‌گرهای غیر از کامپایلر Lean ممکن است ارجاعات داخلی این فایل را ناقص بخوانند؛ مرجع نهایی lake build --wfail و leanchecker است.", "tags": ["lean4", "metaprogramming", "partial-parse-caveat"], "complexity": "complex"}, {"id": "lean:cert", "type": "module", "name": "Math2/Cert/{Interval,LRAT,Pratt}.lean", "filePath": "lean/Math2/Cert/LRAT.lean", "summary": "ماژول‌های بررسی گواهی‌های محاسباتی (Interval arithmetic، اثبات SAT به قالب LRAT و گواهی اول‌بودن Pratt) همراه با تست‌های Math2Test/Cert.lean.", "rationale": "اجازه می‌دهد ادعاهای محاسباتی با گواهی‌های قابل بازبینی هسته Lean 4 اعتبارسنجی شوند.", "tags": ["lean4", "certificates", "formal-verification"], "complexity": "complex"}, {"id": "schema:computation", "type": "schema", "name": "computation.v1.json", "filePath": "schema/computation.v1.json", "summary": "قرارداد JSON Schema برای نودهای محاسباتی شامل نام ایمیج Nix، checker، ورودی/خروجی و گواهی‌ها.", "rationale": "اتصال مستقیم میان لایه اسکیما و پایپلاین اجرای gVisor در compute.yml.", "tags": ["schema", "compute", "contract"], "complexity": "moderate"}, {"id": "doc:attribution", "type": "document", "name": "ATTRIBUTION.md", "filePath": "ATTRIBUTION.md", "summary": "قواعد انتساب منابع بیرونی (ویکی‌پدیا، arXiv، Mathlib و سایر منابع لیست‌شده در manifests/sources.yaml) و هماهنگی با REUSE.toml.", "rationale": "تضمین حقوقی استفاده مجدد از داده‌ها در سه منطقه مجوز مخزن.", "tags": ["license", "attribution", "governance"], "complexity": "simple"}];
+const LAYERS = [{"id": "layer-docs", "name": "مستندات و حاکمیت (Docs & Governance)", "description": "نقطه شروع برای مشارکت‌کنندگان، قوانین مجوز، بازبینی وفاداری و کیوریتوری هم‌ترازی.", "nodeIds": ["doc:readme", "doc:contributing", "doc:curation", "doc:reviews-guide", "doc:reuse", "doc:attribution"], "rationale": "تعریف هویت پروژه، قوانین مشارکت، استانداردهای تراز/هم‌ترازی (CURATION)، راهنمای بازبینی وفاداری (F0–F3) و سه منطقه مجوز REUSE.", "boundary": "ورودی انسانی و قراردادی مخزن؛ بدون کد اجرایی ولی مرجع قوانین CI و lint مجوزها.", "keyInvariant": "هر فایل جدید باید تحت یکی از سه منطقه مجوز REUSE.toml قرار بگیرد (CC BY-SA 4.0 / Apache-2.0 / CC0 1.0)."}, {"id": "layer-schemas", "name": "اسکیماها و قرارداد داده (Schemas & Contracts)", "description": "تعریف ساختاری نودها، یال‌ها، برنامه‌های درسی، اسکلت‌ها و بازبینی‌ها (منبع واحد حقیقت).", "nodeIds": ["schema:node", "schema:edges", "schema:curriculum", "schema:skeleton", "schema:review", "schema:cards", "schema:volume-comp", "schema:computation"], "rationale": "منبع واحد حقیقت (Single Source of Truth) برای اعتبارسنجی JSON Schema (Draft 2020-12) روی ۱۱ نوع نود، ۲۵ نوع یال، برنامه‌های درسی، اسکلت‌های MSC2020، بازبینی‌ها و محاسبات.", "boundary": "تغییر در این لایه مستقیماً توسط test_schema.py و gen_edges.py --check بررسی می‌شود.", "keyInvariant": "schema/edges.md باید خروجی دقیق و بازتولیدپذیر schema/node.v1.json از طریق gen_edges.py باشد."}, {"id": "layer-scripts", "name": "اسکریپت‌های اعتبارسنجی و انتشار (Python & Shell)", "description": "ابزارهای سبک بدون نیاز به Go/m2 برای بررسی صحت مخزن، لینک‌دهی آیتم‌ها و انتشار ویکی.", "nodeIds": ["script:check-nodes", "script:check-curricula", "script:check-reviews", "script:gen-edges", "script:tests", "script:link-items", "script:deploy-cf"], "rationale": "اعتبارسنجی سریع پایتون که قبل و در کنار باینری Go (m2 v0.6.33) روی هر PR اجرا می‌شود؛ check_nodes.py هسته مشترک بارگذار YAML و قواعد تگ/ثبت است.", "boundary": "بدون وابستگی به سرویس بیرونی یا LLM؛ تنها نیازمند پکیج‌های هش‌شده در .github/scripts/requirements.txt.", "keyInvariant": "هیچ شناسه موقتی (~<8 hex>) نباید پس از pass کردن job تگ‌ها به شاخه main راه یابد (Rule T03)."}, {"id": "layer-ci", "name": "گردش‌کارهای خودکار (CI/CD & GitHub Actions)", "description": "گیت بررسی PR، تبدیل تگ‌ها (`mint`)، ورود هفتگی منابع، انتشار ویکی و برش رلیز ماهانه.", "nodeIds": ["wf:check", "wf:mint", "wf:audit-import", "wf:pages-release", "wf:bump-compute", "action:m2-lean", "wf:compute", "wf:codeql-scorecard"], "rationale": "شبکه اعتماد خودکار گیت‌هاب شامل check.yml (۷ جاب موازی)، compute.yml (گزاره بازتولیدپذیری دو معماری با gVisor)، mint.yml، import.yml، release.yml و امنیت زنجیره تأمین (CodeQL و Scorecard).", "boundary": "در check.yml هیچ جابی مجوز نوشتن در مخزن ندارد (permissions: contents: read)؛ فقط mint/import/bump/release در جریان‌های کنترل‌شده تغییر می‌سازند.", "keyInvariant": "کامیت‌هایی که reviews/ را تغییر می‌دهند در PR باید امضای تأییدشده گیت‌هاب داشته باشند (signed reviews job)."}, {"id": "layer-formal", "name": "لایه رسمی و محاسباتی (Lean 4 & Compute)", "description": "تعریف‌های رسمی Lean 4/Mathlib برای شواهد E5 و گواهی‌های محاسباتی برای شواهد E4.", "nodeIds": ["lean:pkg", "compute:sample", "lean:attr", "lean:cert"], "rationale": "لایه اثبات رسمی Lean 4 / Mathlib v4.35.0 و گواهی‌های محاسباتی اجراشده داخل sandbox امن gVisor (runsc) روی هر دو معماری amd64 و arm64.", "boundary": "تحت ممیزی اکسیوم (propext, Classical.choice, Quot.sound) و بررسی تطابق دایجست ایمیج‌های Nix در manifests/images.yaml.", "keyInvariant": "Mathlib فقط باید به تگ ریلیز (v4.35.0) سنجاق شود، نه شاخه، و با --wfail و leanchecker بیلد شود."}, {"id": "layer-taxonomy", "name": "رده‌بندی، نمادگذاری و مانیفست‌ها (Taxonomy & Manifests)", "description": "فهرست درس‌های پایه (`seed.yaml`)، ۶۰ اسکلت MSC2020، رجیستر نمادها، منابع ورودی و اشاره به لایه داده شاردشده.", "nodeIds": ["topic:seed", "topic:skeletons", "topic:msc", "notation:register", "manifest:sources", "manifest:next", "data:sharded-external"], "rationale": "رده‌بندی علمی MSC2020، لیست ۱۴ درس پایه (seed.yaml)، ۶۰ اسکلت پیش‌نویس، ثبت نمادگذاری جهانی و مانیفست منابع/نسخه m2.", "boundary": "پل ارتباطی میان لایه اسناد/مباحث و نودهای ۲۹٬۳۹۱گانه داخل دایرکتوری‌های shard شده.", "keyInvariant": "تطبیق آیتم‌ها در link_items.py بر پایه کلید نرمال‌شده نام/نام‌مستعار انجام می‌شود، نه عنوان ویکی‌پدیا یا Wikidata."}];
+const EDGES = [{"source": "doc:readme", "target": "doc:contributing", "type": "related", "direction": "forward", "weight": 0.9, "description": "ارجاع مستقیم برای شروع مشارکت"}, {"source": "doc:readme", "target": "doc:curation", "type": "related", "direction": "forward", "weight": 0.7, "description": "راهنمای تصمیم‌گیری هم‌ترازی"}, {"source": "doc:contributing", "target": "wf:mint", "type": "documents", "direction": "forward", "weight": 0.9, "description": "توضیح تبدیل شناسه موقت به تگ دائمی"}, {"source": "doc:contributing", "target": "script:check-nodes", "type": "documents", "direction": "forward", "weight": 0.85, "description": "بررسی جایگزین بدون m2"}, {"source": "doc:reviews-guide", "target": "schema:review", "type": "documents", "direction": "forward", "weight": 0.85, "description": "ساختار فایل بازبینی وفاداری"}, {"source": "schema:node", "target": "schema:edges", "type": "transforms", "direction": "forward", "weight": 0.95, "description": "لیست x-m2-edges منبع تولید edges.md است"}, {"source": "script:gen-edges", "target": "schema:node", "type": "reads_from", "direction": "forward", "weight": 0.95, "description": "خواندن x-m2-edges"}, {"source": "script:gen-edges", "target": "schema:edges", "type": "writes_to", "direction": "forward", "weight": 0.95, "description": "بازتولید schema/edges.md"}, {"source": "script:check-nodes", "target": "schema:node", "type": "validates", "direction": "forward", "weight": 1.0, "description": "اعتبارسنجی front matter نودها"}, {"source": "script:check-curricula", "target": "schema:curriculum", "type": "validates", "direction": "forward", "weight": 0.95, "description": "اعتبارسنجی seed.yaml"}, {"source": "script:check-curricula", "target": "schema:skeleton", "type": "validates", "direction": "forward", "weight": 0.95, "description": "اعتبارسنجی ۶۰ اسکلت MSC"}, {"source": "script:check-curricula", "target": "topic:msc", "type": "reads_from", "direction": "forward", "weight": 0.9, "description": "تطابق کدهای MSC2020"}, {"source": "script:check-reviews", "target": "schema:review", "type": "validates", "direction": "forward", "weight": 0.95, "description": "اعتبارسنجی فایل‌های reviews/"}, {"source": "script:check-curricula", "target": "script:check-nodes", "type": "imports", "direction": "forward", "weight": 0.85, "description": "استفاده مشترک از YAML Loader"}, {"source": "script:check-reviews", "target": "script:check-nodes", "type": "imports", "direction": "forward", "weight": 0.9, "description": "فراخوانی read_register() و Loader"}, {"source": "script:tests", "target": "script:check-nodes", "type": "tested_by", "direction": "backward", "weight": 0.95, "description": "تست قوانین نود، تگ و پیوندها"}, {"source": "script:tests", "target": "script:check-curricula", "type": "tested_by", "direction": "backward", "weight": 0.85, "description": "تست برنامه درسی و اسکلت‌ها"}, {"source": "script:tests", "target": "script:check-reviews", "type": "tested_by", "direction": "backward", "weight": 0.8, "description": "تست اسکیما و رجیستر بازبین‌ها"}, {"source": "script:link-items", "target": "topic:seed", "type": "transforms", "direction": "forward", "weight": 0.9, "description": "پر کردن فیلد node برای آیتم‌های بی‌نود"}, {"source": "script:link-items", "target": "topic:skeletons", "type": "transforms", "direction": "forward", "weight": 0.9, "description": "پیونددهی آیتم‌های اسکلت به نودها"}, {"source": "script:link-items", "target": "data:sharded-external", "type": "reads_from", "direction": "forward", "weight": 0.85, "description": "جستجو در نام/alias نودهای موجود"}, {"source": "wf:check", "target": "script:check-nodes", "type": "triggers", "direction": "forward", "weight": 1.0, "description": "اعتبارسنجی پایتون و --no-provisional"}, {"source": "wf:check", "target": "script:check-curricula", "type": "triggers", "direction": "forward", "weight": 0.9, "description": "بررسی seed و اسکلت‌ها"}, {"source": "wf:check", "target": "action:m2-lean", "type": "calls", "direction": "forward", "weight": 0.95, "description": "نصب m2 برای audit"}, {"source": "action:m2-lean", "target": "manifest:next", "type": "reads_from", "direction": "forward", "weight": 0.95, "description": "خواندن نسخه پین‌شده m2: v0.6.33"}, {"source": "wf:mint", "target": "action:m2-lean", "type": "calls", "direction": "forward", "weight": 0.9, "description": "اجرای m2 mint"}, {"source": "wf:mint", "target": "data:sharded-external", "type": "writes_to", "direction": "forward", "weight": 0.95, "description": "تغییر شناسه موقت و ثبت در tags.reg"}, {"source": "wf:audit-import", "target": "manifest:sources", "type": "reads_from", "direction": "forward", "weight": 0.9, "description": "فهرست منابع هفتگی"}, {"source": "wf:audit-import", "target": "data:sharded-external", "type": "writes_to", "direction": "forward", "weight": 0.85, "description": "به‌روزرسانی records/ و inventory"}, {"source": "wf:bump-compute", "target": "lean:pkg", "type": "validates", "direction": "forward", "weight": 0.9, "description": "ارتقای Mathlib و تست"}, {"source": "wf:bump-compute", "target": "compute:sample", "type": "validates", "direction": "forward", "weight": 0.8, "description": "تأیید گواهی محاسبه"}, {"source": "wf:pages-release", "target": "script:deploy-cf", "type": "related", "direction": "forward", "weight": 0.8, "description": "مسیر جایگزین انتشار روی Cloudflare Pages"}, {"source": "wf:pages-release", "target": "notation:register", "type": "reads_from", "direction": "forward", "weight": 0.8, "description": "استفاده از ماکروهای KaTeX در سایت"}, {"source": "lean:pkg", "target": "data:sharded-external", "type": "validates", "direction": "forward", "weight": 0.85, "description": "پیوند @[m2 \"TAG\"] به نودها"}, {"source": "wf:compute", "target": "schema:computation", "type": "validates", "direction": "forward", "weight": 0.85, "description": "قواعد نود محاسباتی و checkerها را مطابق computation.v1.json بررسی می‌کند"}, {"source": "wf:compute", "target": "compute:sample", "type": "executes", "direction": "forward", "weight": 0.85, "description": "اجرای نمونه‌های محاسباتی داخل sandbox ایزوله gVisor روی amd64 و arm64"}, {"source": "wf:compute", "target": "manifest:next", "type": "depends_on", "direction": "forward", "weight": 0.85, "description": "نسخه باینری m2 (v0.6.33) را برای اجرای m2 compute verify می‌خواند"}, {"source": "wf:check", "target": "wf:codeql-scorecard", "type": "complements", "direction": "forward", "weight": 0.85, "description": "همراه actionlint و zizmor امنیت workflow و کد را تضمین می‌کند"}, {"source": "wf:check", "target": "doc:reviews-guide", "type": "enforces", "direction": "forward", "weight": 0.85, "description": "جاب signed reviews امضای تأییدشده گیت‌هاب را برای کامیت‌های reviews/ اجباری می‌کند"}, {"source": "lean:pkg", "target": "lean:attr", "type": "contains", "direction": "forward", "weight": 0.85, "description": "attribute متابرنامه‌نویسی m2 برای اتصال نودها به Lean 4"}, {"source": "lean:pkg", "target": "lean:cert", "type": "contains", "direction": "forward", "weight": 0.85, "description": "ماژول‌های بررسی گواهی Interval، LRAT و Pratt"}, {"source": "lean:attr", "target": "schema:node", "type": "maps_to", "direction": "forward", "weight": 0.85, "description": "نگاشت تگ‌های Crockford base32 تعریف‌شده در اسکیما به اعلانات رسمی"}, {"source": "doc:attribution", "target": "doc:reuse", "type": "aligns_with", "direction": "forward", "weight": 0.85, "description": "هماهنگی قواعد انتساب با مناطق سه‌گانه مجوز REUSE.toml"}, {"source": "doc:attribution", "target": "manifest:sources", "type": "documents", "direction": "forward", "weight": 0.85, "description": "مستندسازی انتساب ۳۶ منبع بیرونی لیست‌شده در manifests/sources.yaml"}, {"source": "script:link-items", "target": "topic:seed", "type": "updates", "direction": "forward", "weight": 0.85, "description": "تکمیل فیلد node برای آیتم‌های نامتصل seed.yaml با کلید نرمال‌شده"}, {"source": "script:link-items", "target": "topic:skeletons", "type": "updates", "direction": "forward", "weight": 0.85, "description": "تکمیل فیلد node برای ۶۰ اسکلت پیش‌نویس MSC2020 بدون تکیه بر عنوان ویکی‌پدیا"}];
+const TOUR = [{"order": 1, "title": "تصویر بزرگ، سه منطقه مجوز و انتساب", "description": "با README.md، REUSE.toml و ATTRIBUTION.md شروع کنید تا ساختار نودهای Crockford base32 و سه منطقه مجوز (CC BY-SA 4.0، Apache-2.0 و CC0 1.0) را بشناسید.", "nodeIds": ["doc:readme", "doc:reuse", "doc:attribution"]}, {"order": 2, "title": "مسیر ارسال اولین تغییر (Provisional → Mint → Merge)", "description": "نودهای جدید با شناسه موقت ~<8 hex> در nodes/~/ ساخته می‌شوند. جاب tags در check.yml مانع مرج شدن شناسه موقت می‌شود تا نگهداری‌کننده mint.yml را اجرا کند.", "nodeIds": ["doc:contributing", "wf:check", "wf:mint"]}, {"order": 3, "title": "قراردادهای ساختاری و ۲۵ یال گراف", "description": "schema/node.v1.json (۴۲ کیلوبایت) مرجع واحد ۱۱ نوع نود و ۲۵ نوع یال است؛ هر تغییر باید از gen_edges.py --check عبور کند تا schema/edges.md هم‌گام بماند.", "nodeIds": ["schema:node", "schema:edges", "script:gen-edges"]}, {"order": 4, "title": "هاب اعتبارسنجی پایتون و وابستگی‌ها", "description": "check_nodes.py (هسته با fan_in=15 روی check) بارگذار YAML و read_register را برای check_curricula.py و check_reviews.py تأمین می‌کند. همه ۴۱ تست پایتون زیر ۰٫۳ ثانیه اجرا می‌شوند.", "nodeIds": ["script:check-nodes", "script:check-curricula", "script:check-reviews", "script:tests"]}, {"order": 5, "title": "شروع واقعی با curricula و اسکلت‌های MSC2020", "description": "در seed.yaml (۱۴ درس، ۲٬۴۱۶ آیتم) ۱۳ آیتم بدون نود و در ۶۰ اسکلت MSC2020 (۱۲٬۷۶۱ آیتم) ۶۱ آیتم بدون نود وجود دارد؛ scripts/link_items.py اتصال کلیدمحور آن‌ها را تسهیل می‌کند.", "nodeIds": ["topic:seed", "topic:skeletons", "script:link-items"]}, {"order": 6, "title": "بازبینی وفاداری (F0–F3) و امضای اجباری کامیت", "description": "فعلاً ۰ بازبینی وفاداری در reviews/ ثبت شده است. راهنمای PRACTICE.md بهترین نقطه شروع است و هر کامیت تغییردهنده reviews/ باید امضای تأییدشده گیت‌هاب داشته باشد.", "nodeIds": ["doc:reviews-guide", "schema:review", "wf:check"]}, {"order": 7, "title": "لایه محاسبات بازتولیدپذیر و gVisor", "description": "compute.yml ایمیج‌های Nix سنجاق‌شده را روی هر دو معماری amd64 و arm64 می‌سازد، دایجست‌ها را با manifests/images.yaml چک می‌کند و درون gVisor (runsc) قوانین C01–C05 را می‌آزماید.", "nodeIds": ["wf:compute", "schema:computation", "compute:sample"]}, {"order": 8, "title": "لایه رسمی Lean 4 / Mathlib v4.35.0 و ممیزی اکسیوم", "description": "پکیج Lean 4 با --wfail، leanchecker و ممیزی اکسیوم (propext، Classical.choice، Quot.sound) ساخته می‌شود. متابرنامه‌نویسی Attr.lean در ابزارهای tree-sitter به‌صورت partial-parse دیده می‌شود.", "nodeIds": ["manifest:next", "action:m2-lean", "lean:pkg", "lean:attr", "lean:cert"]}];
+const FLOWS = [{"id": "flow-node-pr", "title": "جریان ثبت نود جدید تا Merge", "steps": ["ایجاد فایل Markdown با شناسه موقت ~<8 hex> در nodes/~/", "عبور از unittest، gen_edges.py --check و check_nodes.py در check.yml", "توقف کنترل‌شده در جاب tags (Rule T03) تا اجرای mint.yml توسط نگهداری‌کننده", "تبدیل شناسه موقت به تگ ۶ کاراکتری Crockford base32 و ثبت در registers/tags.reg", "اجرای m2 check، m2 pack و m2 audit و سپس merge به main"]}, {"id": "flow-compute-verify", "title": "جریان تأیید محاسبات بازتولیدپذیر (C01–C05)", "steps": ["استخراج نام ایمیج‌های Nix از فایل‌های nodes/ با grep", "ساخت ایمیج‌ها از tamnd/math2-agent (IMAGES_REV) و تطابق دایجست با manifests/images.yaml", "اجرای m2 compute verify -runtime runsc -all درون gVisor روی amd64 و arm64", "مقایسه خروجی هر دو معماری و اجرای m2 audit -rule C01,C02,C03,C04,C05"]}, {"id": "flow-review-sign", "title": "جریان بازبینی وفاداری و امضای دیجیتال", "steps": ["مطالعه reviews/PRACTICE.md و بررسی نمونه 2026-11-arxiv.jsonl", "ثبت رکورد مطابق schema/review.v1.json و اعتبارسنجی با check_reviews.py", "امضای دیجیتال تمام کامیت‌هایی که reviews/ را تغییر می‌دهند", "تأیید خودکار امضا توسط جاب signed reviews از طریق GitHub API"]}, {"id": "flow-curriculum-link", "title": "جریان اتصال برنامه درسی و اسکلت‌های MSC2020", "steps": ["خواندن نودها و ساخت ایندکس کلید نرمال‌شده از نام و نام‌های مستعار", "تطبیق آیتم‌های فاقد فیلد node در seed.yaml و topics/skeletons/*.yaml با link_items.py", "اعتبارسنجی نهایی ساختار و لینک‌ها توسط check_curricula.py"]}];
+const INVARIANTS = ["Rule T03: هیچ شناسه موقت (~<8 hex>) نباید به شاخه main وارد شود.", "هر کامیت PR که دایرکتوری reviews/ را تغییر می‌دهد باید امضای تأییدشده گیت‌هاب داشته باشد.", "schema/edges.md باید همواره خروجی دقیق gen_edges.py از روی schema/node.v1.json باشد.", "ممیزی اکسیوم در Lean 4 فقط propext، Classical.choice و Quot.sound را مجاز می‌داند.", "دایجست ایمیج‌های محاسباتی روی amd64 و arm64 باید با manifests/images.yaml مطابقت دقیق داشته باشد.", "هر فایل مخزن باید تحت یکی از سه منطقه مجوز REUSE.toml پوشش داده شود."];
 
-const complexityLabel = { simple: "ساده", moderate: "متوسط", complex: "پیچیده" };
+const nodeToLayer = {};
+LAYERS.forEach(l => (l.nodeIds || []).forEach(id => { nodeToLayer[id] = l.id; }));
+const layerNames = {};
+LAYERS.forEach(l => { layerNames[l.id] = l.name; });
 
-document.getElementById("commit-hash").textContent = DATA.project.gitCommitHash;
-document.getElementById("header-stats").innerHTML = `
-  <span class="pill"><strong>${DATA.layers.length}</strong> لایه</span>
-  <span class="pill"><strong>${DATA.nodes.length}</strong> گره</span>
-  <span class="pill"><strong>${DATA.edges.length}</strong> یال</span>
-  <span class="pill"><strong>${DATA.tour.length}</strong> مرحله تور</span>
-`;
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
-// Tabs
-document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    const t = btn.dataset.tab;
-    ["layers", "tour", "edges"].forEach(id => {
-      document.getElementById("tab-" + id).classList.toggle("hidden", id !== t);
-    });
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
   });
 });
 
-// Complexity filters
-const cf = document.getElementById("complexity-filters");
-[["all","همه"],["simple","ساده"],["moderate","متوسط"],["complex","پیچیده"]].forEach(([k,label]) => {
-  const b = document.createElement("button");
-  b.className = "filter-chip" + (k === "all" ? " active" : "");
-  b.textContent = label;
-  b.onclick = () => {
-    activeComplexity = k;
-    cf.querySelectorAll(".filter-chip").forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    renderLayers();
-  };
-  cf.appendChild(b);
+// Layers
+document.getElementById('layers-grid').innerHTML = LAYERS.map(l => `
+  <div class="card">
+    <h3>${esc(l.name)}</h3>
+    <div class="meta">${(l.nodeIds || []).length} گره · <code>${esc(l.id)}</code></div>
+    <p style="margin:6px 0;font-size:0.88rem;">${esc(l.description || '')}</p>
+    ${l.rationale ? `<div class="detail"><strong>چرا مهم است:</strong> ${esc(l.rationale)}</div>` : ''}
+    ${l.boundary ? `<div class="detail"><strong>مرز لایه:</strong> ${esc(l.boundary)}</div>` : ''}
+    ${l.keyInvariant ? `<div class="detail warn"><strong>ناوردای کلیدی:</strong> ${esc(l.keyInvariant)}</div>` : ''}
+  </div>
+`).join('');
+
+// Invariants
+document.getElementById('invariants-list').innerHTML =
+  '<ul class="flow-list">' + INVARIANTS.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>';
+
+// Filter chips
+let activeLayer = 'all';
+const chipBar = document.getElementById('layer-chips');
+chipBar.innerHTML = `<button class="filter-chip active" data-layer="all">همه (${NODES.length})</button>` +
+  LAYERS.map(l => `<button class="filter-chip" data-layer="${esc(l.id)}">${esc(l.name.split('(')[0].trim())} (${(l.nodeIds||[]).length})</button>`).join('');
+
+chipBar.querySelectorAll('.filter-chip').forEach(ch => {
+  ch.addEventListener('click', () => {
+    chipBar.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    ch.classList.add('active');
+    activeLayer = ch.dataset.layer;
+    renderNodes();
+  });
 });
 
-document.getElementById("search-box").addEventListener("input", renderLayers);
+document.getElementById('search-input').addEventListener('input', renderNodes);
 
-function renderInspector(id) {
-  selectedNodeId = id;
-  const n = nodeMap.get(id);
-  if (!n) return;
-  const outEdges = DATA.edges.filter(e => e.source === id);
-  const inEdges = DATA.edges.filter(e => e.target === id);
-  const el = document.getElementById("inspector");
-  el.innerHTML = `
-    <h3 class="ltr">${n.name}</h3>
-    <div class="node-meta" style="margin-bottom:10px">
-      <span class="badge ltr">${n.type}</span>
-      <span class="badge c-${n.complexity}">${complexityLabel[n.complexity] || n.complexity}</span>
-      ${n.filePath ? `<span class="badge ltr">${n.filePath}</span>` : ""}
-    </div>
-    <p style="font-size:0.9rem;margin:8px 0">${n.summary}</p>
-    ${n.languageNotes ? `<p style="font-size:0.84rem;color:var(--amber);margin:8px 0">${n.languageNotes}</p>` : ""}
-    <h4 style="margin:14px 0 6px;font-size:0.88rem;color:var(--muted)">یال‌های خروجی (${outEdges.length})</h4>
-    <ul class="edge-list">${outEdges.length ? outEdges.map(e => `<li><span class="ltr">${e.type}</span> → <strong class="ltr">${(nodeMap.get(e.target)||{}).name || e.target}</strong><br><span style="color:var(--muted)">${e.description || ""}</span></li>`).join("") : "<li>—</li>"}</ul>
-    <h4 style="margin:14px 0 6px;font-size:0.88rem;color:var(--muted)">یال‌های ورودی (${inEdges.length})</h4>
-    <ul class="edge-list">${inEdges.length ? inEdges.map(e => `<li><strong class="ltr">${(nodeMap.get(e.source)||{}).name || e.source}</strong> → <span class="ltr">${e.type}</span><br><span style="color:var(--muted)">${e.description || ""}</span></li>`).join("") : "<li>—</li>"}</ul>
-  `;
-}
-
-function renderLayers() {
-  const q = document.getElementById("search-box").value.trim().toLowerCase();
-  const container = document.getElementById("layers-container");
-  container.innerHTML = "";
-  DATA.layers.forEach(layer => {
-    const items = layer.nodeIds
-      .map(id => nodeMap.get(id))
-      .filter(Boolean)
-      .filter(n => activeComplexity === "all" || n.complexity === activeComplexity)
-      .filter(n => !q || [n.name, n.summary, n.filePath || "", ...(n.tags||[])].join(" ").toLowerCase().includes(q));
-    if (!items.length) return;
-    const sec = document.createElement("div");
-    sec.className = "layer-section";
-    sec.innerHTML = `
-      <div class="layer-header">
-        <h2>${layer.name}</h2>
-        <span class="badge">${items.length} گره</span>
-      </div>
-      <p class="layer-desc">${layer.description}</p>
-      <div class="node-grid"></div>
-    `;
-    const grid = sec.querySelector(".node-grid");
-    items.forEach(n => {
-      const card = document.createElement("div");
-      card.className = "node-card" + (n.id === selectedNodeId ? " selected" : "");
-      card.innerHTML = `
-        <div class="node-title ltr">${n.name}</div>
-        <div class="node-meta">
-          <span class="badge ltr">${n.type}</span>
-          <span class="badge c-${n.complexity}">${complexityLabel[n.complexity] || n.complexity}</span>
-        </div>
-      `;
-      card.onclick = () => {
-        document.querySelectorAll(".node-card").forEach(c => c.classList.remove("selected"));
-        card.classList.add("selected");
-        renderInspector(n.id);
-      };
-      grid.appendChild(card);
-    });
-    container.appendChild(sec);
+function renderNodes() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const filtered = NODES.filter(n => {
+    if (activeLayer !== 'all' && nodeToLayer[n.id] !== activeLayer) return false;
+    if (!q) return true;
+    const hay = [n.name, n.filePath, n.summary, n.rationale, n.failureMode, ...(n.tags||[]), ...(n.invariants||[]), ...(n.tests||[])].join(' ').toLowerCase();
+    return hay.includes(q);
   });
-  renderInspector(selectedNodeId);
-}
-
-function renderTour() {
-  const el = document.getElementById("tab-tour");
-  el.innerHTML = DATA.tour.map(step => `
-    <div class="tour-card">
-      <div class="step-num">${step.order}</div>
-      <div>
-        <h3 style="margin:0 0 6px;color:var(--accent)">${step.title}</h3>
-        <p style="margin:0 0 10px;font-size:0.93rem">${step.description}</p>
-        <div class="node-meta">${step.nodeIds.map(id => `<span class="badge ltr">${(nodeMap.get(id)||{}).name || id}</span>`).join("")}</div>
+  document.getElementById('nodes-count').textContent = `نمایش ${filtered.length} از ${NODES.length} گره`;
+  document.getElementById('nodes-grid').innerHTML = filtered.map(n => `
+    <div class="card">
+      <h3><code>${esc(n.name)}</code></h3>
+      <div class="meta"><code>${esc(n.filePath || n.id)}</code></div>
+      <div style="margin-bottom:6px;">
+        <span class="tag">${esc(n.type)}</span>
+        <span class="tag ${esc(n.complexity||'')}">${esc(n.complexity || 'normal')}</span>
+        ${(n.tags||[]).slice(0,3).map(t => `<span class="tag">${esc(t)}</span>`).join('')}
       </div>
+      <p style="margin:6px 0;font-size:0.87rem;">${esc(n.summary || '')}</p>
+      ${n.rationale ? `<div class="detail"><strong>دلیل طراحی:</strong> ${esc(n.rationale)}</div>` : ''}
+      ${n.failureMode ? `<div class="detail warn"><strong>ریسک تغییر:</strong> ${esc(n.failureMode)}</div>` : ''}
+      ${n.invariants && n.invariants.length ? `<div class="detail"><strong>ناورداها:</strong> ${n.invariants.map(esc).join(' · ')}</div>` : ''}
+      ${n.tests && n.tests.length ? `<div class="detail"><strong>تست‌های پیشنهادی:</strong> ${n.tests.map(t => `<code>${esc(t)}</code>`).join(' ')}</div>` : ''}
     </div>
-  `).join("");
+  `).join('');
 }
+renderNodes();
 
-function renderEdges() {
-  const el = document.getElementById("tab-edges");
-  el.innerHTML = `
-    <div class="layer-section scroll-box">
-      <table class="edge-table">
-        <thead><tr><th>مبدأ</th><th>نوع یال</th><th>مقصد</th><th>توضیح</th></tr></thead>
-        <tbody>
-          ${DATA.edges.map(e => `
-            <tr>
-              <td class="ltr">${(nodeMap.get(e.source)||{}).name || e.source}</td>
-              <td class="ltr" style="color:var(--accent)">${e.type}</td>
-              <td class="ltr">${(nodeMap.get(e.target)||{}).name || e.target}</td>
-              <td>${e.description || ""}</td>
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    </div>
-  `;
-}
+// Flows
+document.getElementById('flows-list').innerHTML = FLOWS.map((f, idx) => `
+  <div class="step">
+    <h3><span class="step-num">${idx+1}</span>${esc(f.title)}</h3>
+    <ol class="flow-list">${f.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+  </div>
+`).join('');
 
-renderLayers();
-renderTour();
-renderEdges();
+// Edges
+document.getElementById('edges-list').innerHTML = EDGES.map(e => `
+  <div class="card">
+    <div class="meta"><code>${esc(e.source)}</code> ← <strong>${esc(e.type)}</strong> ← <code>${esc(e.target)}</code></div>
+    <p style="margin:4px 0;font-size:0.85rem;">${esc(e.description || '')}</p>
+  </div>
+`).join('');
+
+// Tour
+document.getElementById('tour-list').innerHTML = TOUR.map(t => `
+  <div class="step">
+    <h3><span class="step-num">${t.order}</span>${esc(t.title)}</h3>
+    <p style="margin:6px 0;font-size:0.9rem;">${esc(t.description)}</p>
+    <div>${(t.nodeIds||[]).map(id => `<span class="tag"><code>${esc(id)}</code></span>`).join('')}</div>
+  </div>
+`).join('');
 </script>
 </body>
 </html>
