@@ -63,5 +63,108 @@
       "caller": "check_nodes.check",
       "hop": 2
     }
-  ]
+  ],
+  "enrichment_depth": "deep-llm-synthesized",
+  "unresolved_calls_note": "All 7 unresolved calls reported by tree-sitter are pathlib.Path.__truediv__ (`/`) operator expressions (`operator_method_not_in_registry`) across check_nodes.py (1), check_curricula.py (3), and check_reviews.py (3). They are harmless static-analysis false positives, NOT missing symbols.",
+  "hotspot_analysis": [
+    {
+      "symbol": "check_nodes.check",
+      "fan_in": 15,
+      "file": ".github/scripts/check_nodes.py",
+      "why_it_matters": "نقطه مرکزی اعتبارسنجی تمام نودهای مخزن: بررسی نام/پسوند .md، مکان شاردینگ (nodes/<first3>/ یا nodes/~/), front matter YAML، تطابق meta['tag'] با نام فایل، JSON Schema (Draft 2020-12)، بخش‌های اجباری بدنه، تمام لینک‌های داخلی و صحت registers/tags.reg.",
+      "breaks_on_change": "شکستن امضا یا منطق آن مستقیماً تست‌های test_check_nodes.py، جاب node files در check.yml و اعتبارسنجی همه ۲۹٬۳۹۱ نود را می‌شکند.",
+      "tests_to_run": [
+        "python -m unittest .github/scripts/test_check_nodes.py",
+        "python .github/scripts/check_nodes.py"
+      ]
+    },
+    {
+      "symbol": "check_nodes.provisional_errors",
+      "fan_in": 3,
+      "file": ".github/scripts/check_nodes.py",
+      "why_it_matters": "پیاده‌سازی Rule T03: مانع ورود هر شناسه موقت (~<8 hex>) به شاخه main می‌شود تا نگهداری‌کننده workflow mint.yml را اجرا کند.",
+      "breaks_on_change": "هر گونه خطای regex در PROVISIONAL_IN_TEXT یا CONTENT_DIRS باعث نشت شناسه موقت به main یا مسدودشدن اشتباه PRهای سالم می‌شود.",
+      "tests_to_run": [
+        "python .github/scripts/check_nodes.py --no-provisional"
+      ]
+    },
+    {
+      "symbol": "compute.AAY.AAYEQE.check.main",
+      "fan_in": 3,
+      "file": "compute/AAY/AAYEQE/check.py",
+      "why_it_matters": "بررسی‌کننده محاسباتی مستقل برای نود AAYEQE (زیرگروه‌ها و جایگشت‌ها) که خروجی محاسبه main.g را تأیید می‌کند.",
+      "breaks_on_change": "خرابی آن باعث شکست بررسی گواهی محاسباتی در compute.yml و قوانین C01–C05 می‌شود.",
+      "tests_to_run": [
+        "python compute/AAY/AAYEQE/check.py",
+        "m2 compute verify -runtime runsc -all"
+      ]
+    },
+    {
+      "symbol": "link_items.key",
+      "fan_in": 2,
+      "file": "scripts/link_items.py",
+      "why_it_matters": "کلید نرمال‌سازی برای اتصال آیتم‌های seed.yaml و ۶۰ اسکلت MSC2020 به نودها (حذف the، 's، جمع s، یکسان‌سازی colour/color و -ise/-ize).",
+      "breaks_on_change": "تغییر آن می‌تواند باعث تطبیق غلط یا نادیده‌گرفتن ده‌ها آیتم بدون نود در seed.yaml و اسکلت‌های MSC2020 شود.",
+      "tests_to_run": [
+        "python scripts/link_items.py --dry-run topics/curricula/seed.yaml"
+      ]
+    },
+    {
+      "symbol": "check_curricula.item_errors",
+      "fan_in": 2,
+      "file": ".github/scripts/check_curricula.py",
+      "why_it_matters": "بررسی تک‌تک آیتم‌های seed.yaml (۲٬۴۱۶ آیتم) و اسکلت‌ها (۱۲٬۷۶۱ آیتم) در برابر منابع و اعلانات Mathlib.",
+      "breaks_on_change": "خطای منطقی در آن باعث پذیرش ارجاع‌های خراب به منابع یا Mathlib declهای ناموجود می‌شود.",
+      "tests_to_run": [
+        "python -m unittest .github/scripts/test_check_curricula.py",
+        "python .github/scripts/check_curricula.py"
+      ]
+    },
+    {
+      "symbol": "check_curricula.schema_errors",
+      "fan_in": 2,
+      "file": ".github/scripts/check_curricula.py",
+      "why_it_matters": "اعتبارسنجی Draft202012Validator برای فایل‌های برنامه درسی و اسکلت‌های MSC2020.",
+      "breaks_on_change": "باعث عبور ساختارهای YAML نامعتبر در topics/curricula/ یا topics/skeletons/ می‌شود.",
+      "tests_to_run": [
+        "python -m unittest .github/scripts/test_check_curricula.py",
+        "python -m unittest .github/scripts/test_schema.py"
+      ]
+    }
+  ],
+  "read_register_trace_note": {
+    "symbol": "check_nodes.read_register",
+    "callers": [
+      {
+        "caller": "check_nodes.register_errors",
+        "hop": 1,
+        "impact": "اعتبارسنجی registers/tags.reg و retired.reg (۳ ستون دقیق: tag, commit, kind)."
+      },
+      {
+        "caller": "check_reviews.main",
+        "hop": 1,
+        "impact": "بارگذاری فهرست بازبین‌های مجاز در check_reviews.py."
+      },
+      {
+        "caller": "check_nodes.check",
+        "hop": 2,
+        "impact": "در صورت تغییر فرمت خروجی (line_number, fields)، کل چرخه check_nodes.py و check_reviews.py می‌شکند."
+      }
+    ]
+  },
+  "lean_partial_parse_implications": {
+    "file": "lean/Math2/Meta/Attr.lean",
+    "flagged_ranges": [
+      "1-3",
+      "17",
+      "40",
+      "54",
+      "57",
+      "68",
+      "70-86",
+      "87"
+    ],
+    "cause": "نحو متابرنامه‌نویسی Lean 4 (macro/elab/attribute registration) برای پارسر tree-sitter به‌طور کامل تعریف نشده و در این ۷ فایل partial-parse گزارش می‌شود (4.2%).",
+    "implication": "هیچ ادعای «کد مرده» یا «فراخوانی گم‌شده» نباید بر پایه نتایج AST روی ماژول‌های lean/ مطرح شود. مرجع قطعی صحت تنها کامپایلر رسمی Lean 4 است: `lake build --wfail && lake test` همراه با `leanchecker Math2` و ممیزی اکسیوم (propext, Classical.choice, Quot.sound)."
+  }
 }
