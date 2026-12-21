@@ -2,165 +2,149 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Mem0 Local Memory Dashboard — tamnd/math2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mem0 — tamnd/math2 (Local + Cloud)</title>
 <style>
   :root {
     --bg: #0b1020; --panel: #131a30; --panel-2: #19223d; --border: #2a355b;
-    --text: #e8ecf7; --muted: #9aa7c7; --accent: #6aa9ff; --green: #3ddc97; --amber: #f7b955;
-  }
-  body.light {
-    --bg: #f4f6fb; --panel: #ffffff; --panel-2: #eef2fa; --border: #d5dceb;
-    --text: #161d2e; --muted: #52607e; --accent: #2563eb; --green: #0d9488; --amber: #b45309;
+    --text: #e8ecf7; --muted: #9aa7c7; --accent: #6aa9ff; --green: #3ddc97;
+    --amber: #f7b955;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.65;
+  html, body {
+    margin: 0; padding: 0; max-width: 100%; overflow-x: hidden;
+    font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
   }
-  .ltr { direction: ltr; unicode-bidi: embed; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  a { color: var(--accent); }
+  code, .ltr {
+    direction: ltr; unicode-bidi: embed;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  code {
+    background: #1b2544; padding: 1px 6px; border-radius: 5px;
+    font-size: 0.85em; word-break: break-word; overflow-wrap: anywhere;
+  }
   header {
-    padding: 20px 22px; border-bottom: 1px solid var(--border); background: var(--panel);
-    display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+    padding: 18px 16px; border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #10172b 0%, #162140 100%);
   }
-  header h1 { margin: 0; font-size: 1.3rem; }
-  .sub { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
-  .btn {
-    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-    padding: 7px 12px; border-radius: 9px; cursor: pointer; text-decoration: none; font-size: 0.84rem; font-family: inherit;
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 1.25rem; }
+  header .sub { color: var(--muted); font-size: 0.88rem; margin: 0 0 12px; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: var(--panel-2); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 999px; font-size: 0.8rem;
   }
-  main { max-width: 1080px; margin: 0 auto; padding: 20px 18px 48px; }
-  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+  .pill strong { color: var(--accent); }
+  .pill.cloud { border-color: #3ddc9766; color: var(--green); }
+  .back { display: inline-block; margin-bottom: 8px; font-size: 0.86rem; text-decoration: none; }
+  main { padding: 18px 16px 48px; }
+  .banner {
+    background: var(--panel); border: 1px solid var(--border);
+    border-right: 4px solid var(--green); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 16px; font-size: 0.88rem;
+  }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
   input[type="search"] {
-    background: var(--panel); color: var(--text); border: 1px solid var(--border);
-    border-radius: 10px; padding: 10px 14px; min-width: 220px; flex: 1; font-family: inherit;
+    width: 100%; min-width: 0; background: var(--panel); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+    font-family: inherit; font-size: 0.92rem;
   }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .chip-bar { display: flex; gap: 6px; flex-wrap: wrap; width: 100%; }
   .chip {
     background: var(--panel); color: var(--muted); border: 1px solid var(--border);
-    border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: 0.8rem; font-family: inherit;
+    border-radius: 999px; padding: 6px 12px; cursor: pointer;
+    font-size: 0.8rem; font-family: inherit; min-height: 36px;
   }
-  .chip.active { background: rgba(106,169,255,0.18); color: var(--accent); border-color: var(--accent); font-weight: 700; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+  .chip.active { background: #23335d; color: var(--accent); border-color: var(--accent); }
   .card {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 15px;
-    display: flex; flex-direction: column; gap: 10px;
-  }
-  .memory-text { margin: 0; font-size: 0.92rem; line-height: 1.6; }
-  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tag {
-    font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;
-    background: var(--panel-2); border: 1px solid var(--border); color: var(--accent);
-  }
-  details {
-    background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
-    padding: 7px 10px; font-size: 0.78rem; color: var(--muted);
-  }
-  details summary { cursor: pointer; color: var(--text); font-weight: 600; }
-  .kv { display: grid; grid-template-columns: 78px 1fr; gap: 4px 8px; margin-top: 8px; word-break: break-all; }
-
-  /* Mobile 375px horizontal overflow fix */
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { max-width: 100%; overflow-x: hidden; }
-  header, main, .toolbar, .chips, .grid, .card, details, .kv {
-    min-width: 0;
-    max-width: 100%;
-  }
-  header, .toolbar, .chips, .tags { flex-wrap: wrap; }
-  pre, code {
-    white-space: pre-wrap;
-    word-break: break-word;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; margin-bottom: 10px; min-width: 0;
     overflow-wrap: anywhere;
-    max-width: 100%;
   }
-  a, .ltr, .tag, .memory-text, .kv {
-    overflow-wrap: anywhere;
-    word-break: break-word;
+  .card h3 { margin: 0 0 6px; font-size: 0.98rem; }
+  .cat {
+    display: inline-block; background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 1px 7px; font-size: 0.74rem; color: var(--amber); margin-left: 6px;
   }
-  input[type="search"] { min-width: 0; width: 100%; }
-  .grid { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
-  @media (max-width: 600px) {
-    header { padding: 14px; }
-    main { padding: 14px 12px 40px; }
-    .card { padding: 12px; }
-    .kv { grid-template-columns: 70px minmax(0, 1fr); }
+  .mem-text { direction: ltr; text-align: left; font-size: 0.88rem; color: #dbe3f8; margin: 6px 0 0; }
+  .meta { color: var(--muted); font-size: 0.8rem; margin-bottom: 10px; }
+  footer {
+    border-top: 1px solid var(--border); padding: 16px;
+    text-align: center; color: var(--muted); font-size: 0.8rem;
   }
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <h1>Mem0 Local Store — <span class="ltr">tamnd/math2</span></h1>
-    <div class="sub">۱۲ حافظه محلی تأییدشده · همگام‌شده با ۱۶ حافظه اتمی در Mem0 Cloud (<span class="ltr">user_id: math2-repo</span>)</div>
-  </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn" id="theme-btn">تغییر تم</button>
-    <a class="btn" href="https://app.mem0.ai/dashboard" target="_blank" rel="noopener">داشبورد ابری (16 memories)</a>
-    <a class="btn ltr" href="memories.json">memories.json</a>
-    <a class="btn" href="../index.html">بازگشت به هاب</a>
+  <div class="wrap">
+    <a class="back" href="../">→ بازگشت به هاب اصلی math2-intel</a>
+    <h1>Mem0 (Local + Cloud) — <span class="ltr">tamnd/math2</span></h1>
+    <p class="sub">حافظه‌های اتمی تأییدشده معماری (بدون هیچ کلید API، توکن یا ایمیل شخصی) برای کامیت <code>35d5da104</code></p>
+    <div class="badge-row">
+      <span class="pill"><strong>20</strong> فکت محلی</span>
+      <span class="pill cloud"><strong>24</strong> حافظه اتمی در Mem0 Cloud</span>
+      <span class="pill"><code>user_id: math2-repo</code></span>
+      <span class="pill">SQLite: <a href="mem0_local.db"><code>mem0_local.db</code></a></span>
+    </div>
   </div>
 </header>
-<main>
-<div id="local-mem0-badge" style="background:rgba(106,169,255,0.10);border:1px solid rgba(106,169,255,0.38);border-radius:10px;padding:9px 14px;font-size:0.84rem;margin-bottom:14px">
-  <strong>نمای استاتیک محلی:</strong> این صفحه داده‌های آفلاین <code class="ltr" dir="ltr">mem0/memories.json</code> و <code class="ltr" dir="ltr">mem0/mem0_local.db</code> را نمایش می‌دهد؛ برای مدیریت زنده حافظه‌های ابری (<code class="ltr" dir="ltr">user_id: math2-repo</code>) از <a class="ltr" style="color:var(--accent)" href="https://app.mem0.ai/dashboard" target="_blank" rel="noopener">app.mem0.ai/dashboard</a> استفاده کنید.
-</div>
-  <div class="toolbar">
-    <input type="search" id="search" placeholder="جستجو در متن حافظه، دسته‌بندی یا metadata..." />
-    <span class="sub" id="count"></span>
+
+<main class="wrap">
+  <div class="banner">
+    این نمایشگر استاتیک RTL روی <a href="memories.json"><code>mem0/memories.json</code></a> و <a href="mem0_local.db"><code>mem0/mem0_local.db</code></a> کار می‌کند. نسخه زنده ابری در <a href="https://app.mem0.ai/dashboard" target="_blank" rel="noopener"><strong>Mem0 Cloud Dashboard</strong></a> تحت شناسه <code>user_id: math2-repo</code> هم‌گام شده است.
   </div>
-  <div class="chips" id="chips"></div>
-  <div class="grid" id="grid"></div>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="جست‌وجو در حافظه‌های معماری..." />
+    <div id="chips" class="chip-bar"></div>
+  </div>
+  <p class="meta" id="cnt"></p>
+  <div id="list"></div>
 </main>
+
+<footer>
+  خروجی بدون اطلاعات حساس — یادداشت نامرتبط احراز هویت CLI حذف شده است.
+</footer>
+
 <script>
-const DATA = {"user_id": "F1uxionF1uent", "repo": "tamnd/math2", "results": [{"id": "a0ede800-54fb-434f-8417-6a6ca51880fd", "memory": "tamnd/math2 is a versioned knowledge graph of mathematics (HEAD 35d5da104) with 29,391 nodes in nodes/, 144,535 files in records/, 41,143 in registers/, and 7,558 in prov/.", "hash": "a5acb17d18452e8e8b0062e344fb2105", "user_id": "F1uxionF1uent", "agent_id": "math2-explorer", "categories": ["architecture", "repo"], "metadata": {"layer": "data-plane", "source": "git/fs"}, "created_at": "2026-12-19T17:16:54.213881+00:00", "updated_at": "2026-12-19T17:16:54.213881+00:00"}, {"id": "86e53b14-836e-44ab-963f-5270f172f1e3", "memory": "The Go toolchain m2 v0.6.33 (pinned in manifests/releases/next.yaml) builds and checks math2; Go 1.27.5 and m2 v0.6.33 are installed in this workspace and `m2 check` passes all 29,391 files with 0 findings.", "hash": "233407bfce7726d1f0dda73138f7b561", "user_id": "F1uxionF1uent", "agent_id": "math2-explorer", "categories": ["tooling", "m2"], "metadata": {"layer": "toolchain", "source": "manifests/releases/next.yaml"}, "created_at": "2026-12-19T17:16:54.220510+00:00", "updated_at": "2026-12-19T17:16:54.220510+00:00"}, {"id": "90187164-73c7-48f3-ae45-1e9b91388c2e", "memory": "README.md still states the repo is at milestone M1 with 'its first two nodes', which is outdated relative to the 29,391 live node files in nodes/.", "hash": "aa189864bce533b4724e110211217bba", "user_id": "F1uxionF1uent", "agent_id": "math2-explorer", "categories": ["docs", "bug"], "metadata": {"layer": "docs", "source": "README.md"}, "created_at": "2026-12-19T17:16:54.227064+00:00", "updated_at": "2026-12-19T17:16:54.227064+00:00"}, {"id": "21a55479-3a1a-4e02-97d3-91675d1aa1fb", "memory": "CONTRIBUTING.md requires new nodes to use provisional ids (~<8 hex>) in nodes/~/; the `tags` CI check intentionally fails until a maintainer runs the `mint` workflow to assign permanent Crockford base32 tags in registers/tags.reg.", "hash": "c0bd80e3e41e58b327ed7d6748d0f0d5", "user_id": "F1uxionF1uent", "agent_id": "math2-explorer", "categories": ["workflow", "contributing"], "metadata": {"layer": "ci", "source": "CONTRIBUTING.md"}, "created_at": "2026-12-19T17:16:54.234036+00:00", "updated_at": "2026-12-19T17:16:54.234036+00:00"}, {"id": "1351c8d6-1569-45d6-9b49-fa73d92b4794", "memory": "The repo uses three license zones defined in REUSE.toml: nodes/topics/reviews (CC BY-SA 4.0), lean/compute/.github (Apache-2.0), and manifests/registers/prov/schema (CC0 1.0).", "hash": "3c41120a8a2498f36111f28b99546cec", "user_id": "F1uxionF1uent", "agent_id": "math2-explorer", "categories": ["licensing", "governance"], "metadata": {"layer": "governance", "source": "REUSE.toml"}, "created_at": "2026-12-19T17:16:54.239737+00:00", "updated_at": "2026-12-19T17:16:54.239737+00:00"}, {"id": "32f4ec77-9b15-4436-a58a-a6b2afc44b9d", "memory": ".github/scripts/check_nodes.py is the core Python validator hub; both check_curricula.py and check_reviews.py share its YAML Loader and check_reviews.py calls read_register(). All 41 Python unit tests pass in 0.292s.", "hash": "02b6bd659760f7e81995035c75c2cf21", "user_id": "F1uxionF1uent", "agent_id": "math2-explorer", "categories": ["python", "validation", "hub"], "metadata": {"layer": "scripts", "source": "graphify"}, "created_at": "2026-12-19T17:16:54.245647+00:00", "updated_at": "2026-12-19T17:16:54.245647+00:00"}, {"id": "c657497f-0d40-4780-994b-dfada655ff7f", "memory": "schema/node.v1.json (42 KB) is the single source of truth for the 11 node kinds and the x-m2-edges list, from which .github/scripts/gen_edges.py generates schema/edges.md.", "hash": "257d0cc0ebba79a3245eb77306a70232", "user_id": "F1uxionF1uent", "agent_id": "math2-explorer", "categories": ["schema", "edges"], "metadata": {"layer": "schemas", "source": "schema/node.v1.json"}, "created_at": "2026-12-19T17:16:54.252198+00:00", "updated_at": "2026-12-19T17:16:54.252198+00:00"}, {"id": "6ce8a851-64fb-4a16-9446-cd9bba907a22", "memory": "topics/curricula/seed.yaml has 14 undergraduate courses and 2,416 items: 1,771 have Mathlib declarations (decl) and only 13 items are missing a `node` field (11 of those already have decl + Wikipedia links).", "hash": "ed0423b176c75431031c7426f76793ca", "user_id": "F1uxionF1uent", "agent_id": "math2-explorer", "categories": ["curriculum", "seed", "tasks"], "metadata": {"layer": "taxonomy", "source": "topics/curricula/seed.yaml"}, "created_at": "2026-12-19T17:16:54.258121+00:00", "updated_at": "2026-12-19T17:16:54.258121+00:00"}, {"id": "5a02f76f-7576-4152-9e3f-d9532fd4a276", "memory": "topics/skeletons/ has 60 draft MSC2020 skeletons totaling 12,761 items (61 missing node, 2,324 with Mathlib decl). None of the 60 skeletons have been reviewed by a domain human yet.", "hash": "fc151b234c2ac0e74b54864a65af1529", "user_id": "F1uxionF1uent", "agent_id": "math2-explorer", "categories": ["skeletons", "msc2020", "tasks"], "metadata": {"layer": "taxonomy", "source": "README.md"}, "created_at": "2026-12-19T17:16:54.263886+00:00", "updated_at": "2026-12-19T17:16:54.263886+00:00"}, {"id": "a6d1d9df-c556-436f-a36d-931ec0686cba", "memory": "Open beginner-friendly issues in tamnd/math2 include #6 (Test the contribution guide with a new contributor), #418-#421 (Rewrite logic/model/group theory areas in textbook prose), and #230 (review row F7D2CCQPDW).", "hash": "06a6e598da37f30e55414951803ab494", "user_id": "F1uxionF1uent", "agent_id": "math2-explorer", "categories": ["issues", "onboarding", "tasks"], "metadata": {"layer": "github", "source": "github-api"}, "created_at": "2026-12-19T17:16:54.270256+00:00", "updated_at": "2026-12-19T17:16:54.270256+00:00"}, {"id": "0586006e-901b-4516-8af0-1080b46ea29a", "memory": "tamnd/math2 has 0 fidelity reviews in reviews/ right now; new reviewers start with reviews/PRACTICE.md and every commit touching reviews/ must be digitally signed.", "hash": "82bcce44f3fb52b93458b79abeb0cf1e", "user_id": "F1uxionF1uent", "agent_id": "math2-explorer", "categories": ["reviews", "fidelity"], "metadata": {"layer": "reviews", "source": "reviews/PRACTICE.md"}, "created_at": "2026-12-19T17:16:54.278244+00:00", "updated_at": "2026-12-19T17:16:54.278244+00:00"}, {"id": "bbd9bec8-854f-4d9e-bf38-1ed71034d7cb", "memory": "GitHub CLI gh v2.108.0 is authenticated as F1uxionF1uent with scopes read:org, repo, workflow; permission on tamnd/math2 is READ (fork + PR workflow), and no fork exists yet.", "hash": "c5d9a8c762a76b6e2093babdc8c7b280", "user_id": "F1uxionF1uent", "agent_id": "math2-explorer", "categories": ["github", "auth"], "metadata": {"layer": "auth", "source": "gh auth status"}, "created_at": "2026-12-19T17:16:54.286279+00:00", "updated_at": "2026-12-19T17:16:54.286279+00:00"}]};
-const items = DATA.results || [];
-let activeCat = "all";
+const MEMORIES = [{"id": "9a9b7365-602e-52b9-af53-387e5bc4fe6c", "category": "architecture", "title": "Repository Scale & Commit", "memory": "tamnd/math2 (pinned commit 35d5da104) is a versioned knowledge graph of mathematics with 29,391 nodes in nodes/, 144,535 records in records/, 41,143 registers in registers/, and 7,558 provenance files in prov/ (222,627 sharded files total outside the AST index scope).", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "796d8b6c-c710-5ffc-abb0-ea97ec072e3c", "category": "tooling", "title": "Go Toolchain m2 v0.6.33", "memory": "The external Go toolchain m2 v0.6.33 (pinned in manifests/releases/next.yaml, built from tamnd/math2-agent) handles full audit (m2 audit), tag minting (m2 mint), volume pack checks (PC1-PC10), compute verification, and wiki builds.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "0030f7ce-5f21-5d8c-aa14-cac9808e2803", "category": "caveat", "title": "README Status Drift", "memory": "README.md still states that tamnd/math2 is at milestone M1 with 'its first two nodes', whereas the live repository at commit 35d5da104 actually contains 29,391 node files.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "299de20c-4f41-5370-8335-72d1ac8b7f58", "category": "workflow", "title": "Provisional IDs & Rule T03", "memory": "CONTRIBUTING.md requires new nodes to use provisional ids matching ~<8 hex> in nodes/~/. Rule T03 (enforced by check_nodes.py --no-provisional in check.yml's tags job) blocks merging any provisional id to main until a maintainer runs mint.yml to assign a permanent 6-char Crockford base32 tag.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "3b908061-6675-5e1e-8aa4-aab428985353", "category": "governance", "title": "Three License Zones (REUSE.toml)", "memory": "REUSE.toml enforces three license zones across every file in tamnd/math2: nodes/topics/reviews (CC BY-SA 4.0), scripts/tooling/lean/compute (Apache-2.0), and data/schemas/registers (CC0 1.0). Checked continuously by fsfe/reuse-action in check.yml.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "2a1a34b9-0c0e-5c40-85a1-a8a4457e5a28", "category": "validation", "title": "Python Validator Hub (check_nodes.py)", "memory": ".github/scripts/check_nodes.py is the core Python validator hub (check has fan_in=15). Both check_curricula.py and check_reviews.py import its safe YAML Loader, TAG/SHARD_LEN constants, and read_register(). All 41 Python unit tests pass in 0.292 seconds with zero Go dependency.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "32b39377-84f6-58ce-9a23-55f89355bf35", "category": "schema", "title": "Single Source of Truth (node.v1.json)", "memory": "schema/node.v1.json (42 KB, Draft 2020-12) is the single source of truth for the 11 node kinds and 25 edge types. .github/scripts/gen_edges.py --check verifies that schema/edges.md stays strictly synchronized with node.v1.json.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "8004001a-7dc4-5f08-aba0-ce991b22d51f", "category": "taxonomy", "title": "Seed Curriculum (seed.yaml)", "memory": "topics/curricula/seed.yaml defines 14 undergraduate courses and 2,416 items: 1,771 map to Mathlib declarations and 13 items are currently missing node links.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "ad0201e9-7291-5836-b9ca-cbeaee41259a", "category": "taxonomy", "title": "MSC2020 Draft Skeletons", "memory": "topics/skeletons/ contains 60 draft MSC2020 skeletons totaling 12,761 items, with 61 items currently missing node links (open starter contribution candidates).", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "d50fe7fe-c43a-50bd-8ba1-3ef20d06f8ef", "category": "contributing", "title": "Open Starter Issues", "memory": "Open beginner-friendly issues in tamnd/math2 include #6 (Test the contribution guide), linking the 13 missing seed.yaml items, and reviewing/linking the 60 unreviewed MSC2020 skeletons.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "15bff009-7c6d-5219-8ce0-95ee8ae318a3", "category": "reviews", "title": "Fidelity Reviews & Signed Commits", "memory": "tamnd/math2 currently has 0 fidelity reviews in reviews/. New reviewers start with reviews/PRACTICE.md and reviews/samples/2026-11-arxiv.jsonl. Every PR commit touching reviews/ must carry a GitHub-verified signature (enforced by check.yml's signed reviews job).", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "f0512384-4b02-588a-98bd-ea4068c33d9d", "category": "ci-security", "title": "check.yml Read-Only 7-Job Gate", "memory": ".github/workflows/check.yml runs with permissions: contents: read (zero write access) across 7 jobs: node files (Python validators), signed reviews (GitHub API commit verification), tags (Rule T03), lean build, reuse lint, workflow lint (actionlint + zizmor), and m2 audit (when M2_READY == 'true').", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "70571f09-96de-568c-a48d-e53a053665ed", "category": "compute", "title": "Reproducible Compute via gVisor", "memory": ".github/workflows/compute.yml verifies every computation node on both amd64 and arm64 inside gVisor (runsc 20261019), builds Nix images from tamnd/math2-agent pinned by IMAGES_REV, asserts exact image digest equality against manifests/images.yaml, and enforces rules C01-C05 via m2 audit.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "e4316acf-0f3a-5f23-9201-94b1738ba59e", "category": "formal", "title": "Lean 4 / Mathlib v4.35.0 Build Contract", "memory": "lean/lean-toolchain and lean/lakefile.toml pin Lean 4 and Mathlib strictly to release tag v4.35.0 (never a branch) with autoImplicit=false and relaxedAutoImplicit=false. CI runs lean-action with --wfail, leanchecker Math2, lake test (Math2Test), and an axiom audit allowing only propext, Classical.choice, and Quot.sound.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "2cc37731-8101-5164-b1e4-54bd2c7a500c", "category": "tooling", "title": "link_items.py Normalized-Key Matching", "memory": "scripts/link_items.py links unlinked items in seed.yaml and MSC2020 skeletons by normalized name/alias keys (stripping case, accents, punctuation, 'the', possessive 's, plural s, and normalizing colour/color and -ise/-ize). It intentionally avoids matching on Wikipedia titles or Wikidata IDs because many items share broader articles.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "bbf50809-ad35-5fc1-9b92-957f453d0f7a", "category": "validation", "title": "check_nodes.py Core Invariants & Caller Trace", "memory": "check_nodes.check validates .md extension, shard folder placement (nodes/<first3>/ for tags or nodes/~/ for provisional IDs), YAML front matter tag==filename, Draft 2020-12 schema, required body sections, internal link resolution, and 3-column registers/tags.reg format. read_register is called by check_nodes.register_errors (hop 1), check_reviews.main (hop 1), and check_nodes.check (hop 2).", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "b3b81b4e-a1db-52c8-bf12-876c172b101e", "category": "caveat", "title": "Static Analysis False Positives & Lean Partial Parse", "memory": "In codebase-memory-mcp coverage.txt, all 7 unresolved calls are harmless tree-sitter false positives for pathlib.Path.__truediv__ (operator_method_not_in_registry) across check_nodes.py, check_curricula.py, and check_reviews.py. lean/Math2/Meta/Attr.lean is flagged partial-parse (4.2% across 7 files) due to Lean 4 metaprogramming syntax; always verify lean/ with lake build --wfail and leanchecker.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "8dd08915-9994-566e-9970-24909698f492", "category": "validation", "title": "Exact Local Python Validation Commands", "memory": "Contributors can validate non-sharded changes locally without Go using: python -m unittest discover -s .github/scripts && python .github/scripts/gen_edges.py --check && python .github/scripts/check_nodes.py && python .github/scripts/check_curricula.py && python .github/scripts/check_reviews.py && python .github/scripts/check_nodes.py --no-provisional.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "8557e66d-f760-54f9-ac0d-564df1fb7d89", "category": "intel", "title": "Graphify Deep Semantic Enrichment", "memory": "Graphify (0.9.112) on tamnd/math2 merges full tree-sitter AST extraction with a deep semantic pass across 23 non-sharded docs/configs/workflows, yielding 3,131 nodes, 3,326 edges (3,298 EXTRACTED, 28 INFERRED), 397 labeled communities (10 semantic + 387 renamed AST), 22 doc-to-AST cross-links, and 60 MSC2020 skeleton links.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}, {"id": "918edb01-370c-57a5-aeaa-c2025e74e8ad", "category": "intel", "title": "Archify & Understand Anything Enrichment", "memory": "Archify (commit 35d5da104) validates 9/9 artifact checks (0 errors/warnings) across 16 components, 18 connections, 4 focus views (including trust & signed reviews), and 4 cards. Understand Anything covers 40 nodes, 46 semantic edges, 6 architectural layers, 8 onboarding tour steps, 4 domain flows, and 6 hard invariants.", "user_id": "math2-repo", "created_at": "2026-12-21T02:18:05Z", "source": "tamnd/math2@35d5da104"}];
+const CATS = ["architecture", "caveat", "ci-security", "compute", "contributing", "formal", "governance", "intel", "reviews", "schema", "taxonomy", "tooling", "validation", "workflow"];
+let activeCat = 'all';
 
-document.getElementById("theme-btn").onclick = () => document.body.classList.toggle("light");
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
-const cats = Array.from(new Set(items.flatMap(i => i.categories || []))).sort();
-const chipsEl = document.getElementById("chips");
-[["all", "همه"]].concat(cats.map(c => [c, c])).forEach(([val, label]) => {
-  const b = document.createElement("button");
-  b.className = "chip" + (val === "all" ? " active" : "");
-  b.textContent = label;
-  b.onclick = () => {
-    activeCat = val;
-    chipsEl.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
+const chips = document.getElementById('chips');
+chips.innerHTML = `<button class="chip active" data-cat="all">همه (${MEMORIES.length})</button>` +
+  CATS.map(c => `<button class="chip" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+chips.querySelectorAll('.chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    chips.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
     render();
-  };
-  chipsEl.appendChild(b);
+  });
 });
-
-document.getElementById("search").addEventListener("input", render);
+document.getElementById('q').addEventListener('input', render);
 
 function render() {
-  const q = document.getElementById("search").value.trim().toLowerCase();
-  const filtered = items.filter(m => {
-    const catOk = activeCat === "all" || (m.categories || []).includes(activeCat);
-    const hay = [m.memory, ...(m.categories || []), JSON.stringify(m.metadata || {}), m.id, m.hash].join(" ").toLowerCase();
-    return catOk && (!q || hay.includes(q));
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const rows = MEMORIES.filter(m => {
+    if (activeCat !== 'all' && m.category !== activeCat) return false;
+    if (!q) return true;
+    return (m.title + ' ' + m.memory + ' ' + m.category).toLowerCase().includes(q);
   });
-  document.getElementById("count").textContent = `${filtered.length} از ${items.length} حافظه`;
-  document.getElementById("grid").innerHTML = filtered.map(m => `
+  document.getElementById('cnt').textContent = `نمایش ${rows.length} از ${MEMORIES.length} فکت معماری`;
+  document.getElementById('list').innerHTML = rows.map(m => `
     <article class="card">
-      <p class="memory-text ltr">${m.memory}</p>
-      <div class="tags">${(m.categories || []).map(c => `<span class="tag ltr">${c}</span>`).join("")}</div>
-      <details>
-        <summary>جزئیات و metadata</summary>
-        <div class="kv ltr">
-          <span>id</span><span>${m.id}</span>
-          <span>hash</span><span>${m.hash}</span>
-          <span>user</span><span>${m.user_id}</span>
-          <span>agent</span><span>${m.agent_id}</span>
-          <span>layer</span><span>${(m.metadata||{}).layer || "-"}</span>
-          <span>source</span><span>${(m.metadata||{}).source || "-"}</span>
-          <span>created</span><span>${m.created_at}</span>
-        </div>
-      </details>
+      <h3><span class="cat">${esc(m.category)}</span><span class="ltr">${esc(m.title)}</span></h3>
+      <p class="mem-text">${esc(m.memory)}</p>
     </article>
-  `).join("");
+  `).join('');
 }
 render();
 </script>
