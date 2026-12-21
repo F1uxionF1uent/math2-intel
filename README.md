@@ -1,7 +1,7 @@
 # math2-intel
 
 Static, zero-token Codebase Intelligence hub for [`tamnd/math2`](https://github.com/tamnd/math2) (pinned to commit `35d5da104`).
-All artifacts were extracted from the public repository's non-sharded layer (code, schemas, workflows, Lean/compute modules, manifests, taxonomy, and docs) with no secrets, tokens, or personal credentials.
+All artifacts were extracted with **maximum LLM/semantic enrichment** from the public repository's non-sharded layer (code, schemas, workflows, Lean 4/compute modules, manifests, taxonomy, and docs) with zero secrets, tokens, or personal credentials.
 
 ## Browse Online
 
@@ -15,15 +15,15 @@ git clone https://github.com/F1uxionF1uent/math2-intel.git && cd math2-intel && 
 
 Then open `http://localhost:8000`.
 
-## Contents
+## Contents & Deep Enrichment Metrics
 
-| Directory | Tool | Key Files |
+| Directory | Tool | Extraction Depth & Key Metrics |
 |---|---|---|
-| `archify/` | Archify | `index.html` (verified 9/9 interactive architecture diagram), `math2.architecture.json` |
-| `understand-anything/` | Understand Anything | `index.html` (Persian/bilingual 6-layer dashboard + onboarding tour), `knowledge-graph.json` |
-| `graphify/` | Graphify (`0.9.112`) | `graph.html` (interactive AST + deep semantic graph: 3,131 nodes, 3,326 edges, 397 labeled communities), `GRAPH_REPORT.md`, `graph.json` |
-| `codebase-memory/` | `codebase-memory-mcp` (`0.13.0`) | `index.html` (interactive RTL dashboard), `summary.json`, `architecture.txt`, `graph_schema.txt`, `coverage.txt`, `trace_read_register.txt` |
-| `mem0/` | Mem0 (local + [Cloud Dashboard](https://app.mem0.ai/dashboard)) | `index.html` (interactive RTL dashboard), `memories.json`, `mem0_local.db` (12 local facts / **16 atomic cloud memories** under `user_id: math2-repo`) |
+| `archify/` | Archify | **Verified 9/9 checks (0 errors/warnings):** 16 components, 18 connections, 4 focus views (incl. Trust & Signed Reviews), 4 cards (`math2.architecture.json` + `index.html`) |
+| `understand-anything/` | Understand Anything | **Deep LLM semantic graph:** 40 nodes, 46 semantic edges, 6 architectural layers, 8-step onboarding tour, 4 domain flows, 6 hard invariants (`knowledge-graph.json` + `index.html`) |
+| `graphify/` | Graphify (`0.9.112`) | **AST + deep semantic pass:** 3,131 nodes, 3,326 edges (3,298 `EXTRACTED`, 28 `INFERRED`), 397 labeled communities (10 semantic + 387 renamed AST), 22 doc↔AST cross-links, 60 MSC2020 skeleton links (`graph.html`, `GRAPH_REPORT.md`, `graph.json`) |
+| `codebase-memory/` | `codebase-memory-mcp` (`0.13.0`) | **C index + deep impact synthesis:** 166 indexed files, 8,195 nodes, 8,854 edges, 6 deep hotspot impact analyses (`check_nodes.check` `fan_in=15`), `read_register` caller trace, 7 `Path.__truediv__` false positives explained, Lean 4 `Attr.lean` partial-parse implications (`index.html`, `summary.json`, `*.txt`) |
+| `mem0/` | Mem0 (Local + [Cloud Dashboard](https://app.mem0.ai/dashboard)) | **Atomic distilled facts:** 20 curated local facts (`memories.json`, `mem0_local.db`) / **24 atomic cloud memories** under `user_id: math2-repo` (stray non-arch auth note removed) |
 
 ## Static vs. Official Local Dashboards (داشبوردهای استاتیک در برابر رسمیِ محلی)
 
